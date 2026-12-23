@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "title": "Dr. Ahmed Samir Bashandy | Orthopedic, Foot & Ankle Consultant",
+    "description": "Consultant in orthopedic, foot and ankle surgery, specialized in sports injuries, fractures and bone deformities."
+  },
+  "brand": {
+    "name": "Dr. Ahmed Samir Bashandy",
+    "tagline": "Foot Ankle consultant",
+    "home": "Home page"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About Us",
+    "services": "Services",
+    "articles": "Articles",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "header": {
+    "callNow": "Call us now"
+  },
+  "language": {
+    "switchTo": "التبديل إلى العربية",
+    "short": "ع"
+  },
+  "common": {
+    "imagePlaceholder": "Placeholder image",
+    "whatsappMessage": "Hello Dr. Ahmed, I would like to book an appointment."
+  },
+  "hero": {
+    "eyebrow": "Dr. Ahmed Samir Bashandy — Lecturer of Orthopedic, Foot & Ankle Surgery",
+    "title": "Specialized care for your bones, <accent>getting you moving with confidence.</accent>",
+    "description": "Complete care in orthopedic, foot and ankle surgery and sports injuries, using the latest treatments to help you recover and get back to your normal life.",
+    "cta": "Book an appointment",
+    "whatsapp": "Chat on WhatsApp",
+    "badgePain": "Every step closer to a pain-free life",
+    "badgeExperience": "years of experience",
+    "doctorImageAlt": "Dr. Ahmed Samir Bashandy at the clinic",
+    "secondaryImageAlt": "Reviewing a foot and ankle X-ray"
+  },
+  "whyUs": {
+    "eyebrow": "Why choose us",
+    "title": "Why Dr. Ahmed Samir Bashandy",
+    "subtitle": "We make sure you get the help and medical care you need, to the highest standards.",
+    "items": {
+      "expertise": {
+        "title": "Specialized expertise",
+        "text": "Experience in orthopedic, foot and ankle surgery with proven results in complex procedures."
+      },
+      "technology": {
+        "title": "Latest technology",
+        "text": "Modern medical technology for accurate diagnosis and faster recovery."
+      },
+      "care": {
+        "title": "Complete care",
+        "text": "Step-by-step follow-up before and after surgery until full recovery."
+      },
+      "personal": {
+        "title": "Personal attention",
+        "text": "A consultation and treatment plan tailored to every case."
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "Medical expertise... with a human touch",
+    "description": "Dr. Ahmed Samir Bashandy is a consultant in orthopedic, foot and ankle surgery. He diagnoses and treats bone, joint and ligament conditions and injuries, sports injuries, fractures and bone deformities, as well as precise joint surgery.",
+    "cta": "Learn more about us",
+    "imageAlt": "Dr. Ahmed Samir examining a patient",
+    "highlights": {
+      "rehab": "Rehabilitation and support after recovery",
+      "normalLife": "Getting patients back to normal life"
+    },
+    "stats": {
+      "label": "Clinic in numbers",
+      "patients": "Patients",
+      "years": "Years of experience",
+      "surgeries": "Successful surgeries"
+    },
+    "page": {
+      "title": "Our patients' health comes first.",
+      "intro": "We keep up with the latest advances in orthopedics worldwide by taking part in conferences and research, so the care we give is always current and reliable.",
+      "body": "At our clinic for orthopedic surgery and sports injuries, patient health comes first. We use the latest medical technology to provide complete care — from accurate diagnosis, through surgical and non-surgical treatment, to rehabilitation and a return to normal life.",
+      "callNow": "Call us now",
+      "primaryImageAlt": "Precise foot joint surgery",
+      "secondaryImageAlt": "Dr. Ahmed Samir explaining an X-ray to a patient"
+    }
+  },
+  "pageHero": {
+    "about": {
+      "eyebrow": "About us",
+      "title": "Medical expertise... with a human touch"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "A complete range of medical services"
+    },
+    "articles": {
+      "eyebrow": "Articles",
+      "title": "Discover the latest medical insights"
+    },
+    "contact": {
+      "eyebrow": "Contact us",
+      "title": "Ready to listen and help"
+    }
+  },
+  "services": {
+    "section": {
+      "eyebrow": "Our services",
+      "title": "A complete range of medical services",
+      "viewAll": "View more"
+    }
+  },
+  "articles": {
+    "section": {
+      "eyebrow": "Articles",
+      "title": "Discover the latest medical insights",
+      "viewAll": "View more"
+    },
+    "empty": "No articles yet."
+  },
+  "form": {
+    "bookingTitle": "Contact us to book this service",
+    "bookingSubtitle": "We will be happy to give you the help and medical care you need.",
+    "name": "Name",
+    "namePlaceholder": "Mostafa Ahmed",
+    "phone": "Mobile number",
+    "phonePlaceholder": "+20 123 456 789",
+    "email": "Email",
+    "emailPlaceholder": "username@mail.com",
+    "notes": "Notes",
+    "notesPlaceholder": "Write your notes...",
+    "submit": "Send",
+    "sending": "Sending...",
+    "successTitle": "We received your request",
+    "successText": "Thank you for contacting us. The clinic team will call you soon.",
+    "errors": {
+      "required": "This field is required.",
+      "nameLength": "Name must be 2 to 60 characters.",
+      "phoneInvalid": "Enter a valid Egyptian mobile number, e.g. 01012345678.",
+      "emailInvalid": "Enter a valid email address.",
+      "notesLength": "Notes must be 1000 characters or fewer.",
+      "generic": "Something went wrong. Please try again or call us directly.",
+      "notConfigured": "Sending is unavailable right now. Please call us directly."
+    }
+  },
+  "share": {
+    "label": "Share",
+    "facebook": "Share on Facebook",
+    "whatsapp": "Share on WhatsApp",
+    "email": "Share by email",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "more": "More sharing options"
+  },
+  "serviceDetail": {
+    "eyebrow": "Service details"
+  },
+  "articleDetail": {
+    "eyebrow": "Article details",
+    "published": "Published",
+    "views": "Views: {count}"
+  },
+  "clinics": {
+    "eyebrow": "Contact us",
+    "title": "Welcome to our clinics",
+    "openMap": "Open {name} on the map"
+  },
+  "help": {
+    "title": "Need help? We are always here",
+    "subtitle": "Dr. Ahmed Samir's clinic team is always ready to answer your questions and book your appointments, and we will be happy to give you the help and care you need.",
+    "form": {
+      "title": "Request online",
+      "text": "Fill in the form on the website and we will contact you after reviewing your request.",
+      "cta": "Send a request"
+    },
+    "phone": {
+      "title": "Request by phone",
+      "text": "Call our main number and place your request with our support team.",
+      "cta": "Call and book"
+    }
+  },
+  "contactPage": {
+    "formTitle": "Reach us easily",
+    "formSubtitle": "We will be happy to give you the help and medical care you need.",
+    "followUs": "Follow us on social media",
+    "bannerAlt": "Dr. Ahmed Samir Bashandy, consultant and lecturer of orthopedic, foot and ankle surgery, Kasr Al-Ainy Faculty of Medicine"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "text": "Join our newsletter for the latest medical news, specialist articles and bone-care tips.",
+    "label": "Your email",
+    "placeholder": "Email address",
+    "submit": "Subscribe",
+    "success": "You are subscribed — thank you!",
+    "errors": {
+      "emailInvalid": "Enter a valid email address.",
+      "generic": "Something went wrong, please try again.",
+      "notConfigured": "Sign-up is unavailable right now."
+    }
+  },
+  "footer": {
+    "bio": "Consultant in orthopedic, foot and ankle surgery, specialized in sports injuries, fractures and bone deformities, as well as precise joint surgery.",
+    "links": "Quick links",
+    "contactInfo": "Contact info",
+    "contactUs": "Contact us",
+    "copyright": "© {year} . All rights reserved."
+  },
+  "floating": {
+    "whatsapp": "Chat with us on WhatsApp",
+    "call": "Call the clinic"
+  },
+  "social": {
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "snapchat": "Snapchat",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp"
+  }
+}

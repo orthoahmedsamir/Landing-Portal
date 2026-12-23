@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Design tokens (PRD §2.1). Exact hex values to be confirmed from the Figma file. */
+@theme {
+  --color-primary-50: #eef7f6;
+  --color-primary-100: #d5ecea;
+  --color-primary-200: #a9d8d5;
+  --color-primary-300: #74c0bb;
+  --color-primary-400: #48a8a3;
+  --color-primary-500: #2e9a96;
+  --color-primary-600: #23807d;
+  --color-primary-700: #1f6664;
+
+  --color-navy-700: #243a4a;
+  --color-navy-800: #1b2b38;
+  --color-navy-900: #132029;
+
+  --color-mint: #e3f0ee;
+  --color-ink: #1f2a33;
+  --color-muted: #6b7a85;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-600: #1fb457;
+
+  --radius-card: 1.5rem;
+  --radius-frame: 2.5rem;
+
+  --shadow-soft: 0 10px 30px -12px rgb(19 32 41 / 0.18);
+  --shadow-button: 0 8px 20px -8px rgb(46 154 150 / 0.65);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-400;
+  }
+}
+
+/* Rounded dark hero frame (PRD §2.3 #3) */
+.hero-frame {
+  background:
+    radial-gradient(90% 110% at 75% 0%, #2d6e72 0%, transparent 60%),
+    radial-gradient(70% 90% at 10% 100%, #1d5258 0%, transparent 65%),
+    linear-gradient(160deg, #1f4c55 0%, #18343f 55%, #132029 100%);
+}
+
+/* Faded "echo" copy of section titles (PRD §2.3 #1) */
+.echo-text {
+  color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    rgb(46 154 150 / 0.22),
+    rgb(46 154 150 / 0) 90%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+.echo-text--dark {
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.16),
+    rgb(255 255 255 / 0) 90%
+  );
+}
+
+/*
+ * Notched card (PRD §2.3 #2): a quarter-circle is cut from the bottom inline-end corner
+ * (bottom-left in RTL, bottom-right in LTR) to hold the round arrow button.
+ */
+.notched {
+  --notch-x: 0%;
+  --notch-r: 3.6rem;
+  -webkit-mask-image: radial-gradient(circle at var(--notch-x) 100%, transparent calc(var(--notch-r) - 0.5px), #000 var(--notch-r));
+  mask-image: radial-gradient(circle at var(--notch-x) 100%, transparent calc(var(--notch-r) - 0.5px), #000 var(--notch-r));
+}
+[dir="ltr"] .notched {
+  --notch-x: 100%;
+}
+
+/*
+ * Footer corner cut-outs (PRD §2.3 #4): small white squares with a transparent quarter-circle
+ * that round off the navy footer where it meets a cut-out.
+ * `corner-start` sits beside the inline-start cut-out, `corner-end` beside the inline-end one.
+ */
+.corner-start,
+.corner-end {
+  --r: 1.5rem;
+  width: var(--r);
+  height: var(--r);
+}
+.corner-start { background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
+.corner-end { background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
+[dir="rtl"] .corner-start { background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
+[dir="rtl"] .corner-end { background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
+
+/* Gentle float animation for hero badges */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: float-y 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-float { animation: none; }
+  html { scroll-behavior: auto; }
+}
