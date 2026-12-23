@@ -4,12 +4,19 @@ import {
   normalizePhone,
   validateContact,
   type ContactFieldErrors,
+  type ContactInput,
 } from "@/lib/contact-validation";
 
 export type ContactFormState =
   | { status: "idle" }
   | { status: "success" }
-  | { status: "error"; errors?: ContactFieldErrors; message?: "generic" | "notConfigured" };
+  | {
+      status: "error";
+      errors?: ContactFieldErrors;
+      message?: "generic" | "notConfigured";
+      /** What the visitor typed, so the form can restore it (React resets forms after an action). */
+      values: ContactInput;
+    };
 
 /**
  * Handles the contact / booking form (PRD FR-2, FR-13).
@@ -28,7 +35,7 @@ export async function submitContact(_prev: ContactFormState, formData: FormData)
 
   const input = { name: get("name"), phone: get("phone"), email: get("email"), notes: get("notes") };
   const errors = validateContact(input);
-  if (Object.keys(errors).length > 0) return { status: "error", errors };
+  if (Object.keys(errors).length > 0) return { status: "error", errors, values: input };
 
   const submission = {
     name: input.name.trim(),
@@ -48,7 +55,7 @@ export async function submitContact(_prev: ContactFormState, formData: FormData)
       return { status: "success" };
     }
     console.error("[contact] CONTACT_WEBHOOK_URL is not configured");
-    return { status: "error", message: "notConfigured" };
+    return { status: "error", message: "notConfigured", values: input };
   }
 
   try {
@@ -61,6 +68,6 @@ export async function submitContact(_prev: ContactFormState, formData: FormData)
     return { status: "success" };
   } catch (err) {
     console.error("[contact] delivery failed:", err);
-    return { status: "error", message: "generic" };
+    return { status: "error", message: "generic", values: input };
   }
 }

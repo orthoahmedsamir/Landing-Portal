@@ -1,3 +1,4 @@
+import { ContactSection } from "@/components/contact/ContactSection";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArticleCard } from "@/components/cards/ArticleCard";
@@ -41,6 +42,7 @@ export default async function ArticlesPage({ params }: Props) {
           </CardGrid>
         )}
       </Container>
+      <ContactSection />
     </main>
   );
 }

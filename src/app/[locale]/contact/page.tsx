@@ -1,0 +1,80 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ActionCard } from "@/components/contact/ActionCard";
+import { ClinicsSection } from "@/components/contact/ClinicsSection";
+import { HelpHeading } from "@/components/contact/HelpCta";
+import { SocialLinks } from "@/components/contact/SocialLinks";
+import { ContactForm } from "@/components/forms/ContactForm";
+import { PageHero } from "@/components/sections/PageHero";
+import { Container } from "@/components/ui/Container";
+import { PhoneChatIcon } from "@/components/ui/icons";
+import { Media } from "@/components/ui/Media";
+import { site } from "@/content/site";
+
+type Props = { params: Promise<{ locale: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "pageHero.contact" });
+  return {
+    title: t("eyebrow"),
+    description: t("title"),
+    alternates: { languages: { ar: "/ar/contact", en: "/en/contact", "x-default": "/ar/contact" } },
+  };
+}
+
+/** Contact page (PRD §4.5). */
+export default async function ContactPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations();
+
+  return (
+    <main>
+      <PageHero eyebrow={t("pageHero.contact.eyebrow")} title={t("pageHero.contact.title")} />
+
+      <section aria-labelledby="clinics-title" className="pt-12 lg:pt-16">
+        <Container>
+          <ClinicsSection showEyebrow={false} />
+        </Container>
+      </section>
+
+      <section className="pb-16 pt-16 lg:pb-24 lg:pt-20">
+        <Container>
+          <HelpHeading title={t("help.title")} subtitle={t("help.subtitle")} />
+
+          <div className="mt-12 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+            {/* Doctor banner, phone card and socials (inline-start); after the form on mobile */}
+            <div className="order-2 flex flex-col gap-4 lg:order-1">
+              <Media
+                src={site.images.contactBanner}
+                alt={t("contactPage.bannerAlt")}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                className="aspect-[16/7] rounded-[var(--radius-card)]"
+              />
+              <ActionCard
+                tone="navy"
+                Icon={PhoneChatIcon}
+                title={t("help.phone.title")}
+                description={t("help.phone.text")}
+                cta={{ label: t("help.phone.cta"), href: site.phone.href }}
+              />
+              <div className="mt-2">
+                <h2 className="text-base font-bold text-ink">{t("contactPage.followUs")}</h2>
+                <SocialLinks only={["instagram", "whatsapp", "linkedin", "facebook", "tiktok"]} className="mt-3" />
+              </div>
+            </div>
+
+            <ContactForm
+              id="contact-form"
+              titleTone="dark"
+              title={t("contactPage.formTitle")}
+              subtitle={t("contactPage.formSubtitle")}
+              className="order-1 scroll-mt-6 lg:order-2"
+            />
+          </div>
+        </Container>
+      </section>
+    </main>
+  );
+}

@@ -1,3 +1,4 @@
+import { ContactSection } from "@/components/contact/ContactSection";
 import { setRequestLocale } from "next-intl/server";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ArticlesSection } from "@/components/sections/ArticlesSection";
@@ -9,8 +10,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Still to come on Home (PRD §4.1): recovery methods, conferences, testimonials, partners,
-  // contact section and footer.
+  // Still to come on Home (PRD §4.1): recovery methods, conferences, testimonials, partners.
   return (
     <main>
       <HomeHero />
@@ -18,6 +18,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <AboutSection variant="home" />
       <ServicesSection />
       <ArticlesSection />
+      <ContactSection />
     </main>
   );
 }

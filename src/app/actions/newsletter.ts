@@ -3,7 +3,7 @@
 export type NewsletterState =
   | { status: "idle" }
   | { status: "success" }
-  | { status: "error"; message: "emailInvalid" | "generic" | "notConfigured" };
+  | { status: "error"; message: "emailInvalid" | "generic" | "notConfigured"; email: string };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -16,7 +16,7 @@ export async function subscribeNewsletter(_prev: NewsletterState, formData: Form
   if (formData.get("website")) return { status: "success" }; // honeypot
 
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  if (!EMAIL.test(email)) return { status: "error", message: "emailInvalid" };
+  if (!EMAIL.test(email)) return { status: "error", message: "emailInvalid", email };
 
   const payload = { email, locale: String(formData.get("locale") ?? "ar"), subscribedAt: new Date().toISOString() };
   const webhook = process.env.NEWSLETTER_WEBHOOK_URL;
@@ -27,7 +27,7 @@ export async function subscribeNewsletter(_prev: NewsletterState, formData: Form
       return { status: "success" };
     }
     console.error("[newsletter] NEWSLETTER_WEBHOOK_URL is not configured");
-    return { status: "error", message: "notConfigured" };
+    return { status: "error", message: "notConfigured", email };
   }
 
   try {
@@ -40,6 +40,6 @@ export async function subscribeNewsletter(_prev: NewsletterState, formData: Form
     return { status: "success" };
   } catch (err) {
     console.error("[newsletter] delivery failed:", err);
-    return { status: "error", message: "generic" };
+    return { status: "error", message: "generic", email };
   }
 }

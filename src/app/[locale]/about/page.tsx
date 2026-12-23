@@ -1,3 +1,4 @@
+import { ContactSection } from "@/components/contact/ContactSection";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -26,6 +27,7 @@ export default async function AboutPage({ params }: Props) {
       <PageHero eyebrow={t("eyebrow")} title={t("title")} />
       <AboutSection variant="page" />
       <WhyChooseUs variant="band" />
+      <ContactSection />
     </main>
   );
 }

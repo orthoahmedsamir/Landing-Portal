@@ -15,13 +15,15 @@ type Props = {
   service?: string;
   /** Anchor id so CTAs can link to the form (e.g. "#book"). */
   id?: string;
+  /** "teal" (booking form, default) or "dark" (Contact page) heading colour. */
+  titleTone?: "teal" | "dark";
   className?: string;
 };
 
 const initialState: ContactFormState = { status: "idle" };
 
 /** Contact / booking form (PRD §5.15). */
-export function ContactForm({ title, subtitle, service, id, className }: Props) {
+export function ContactForm({ title, subtitle, service, id, titleTone = "teal", className }: Props) {
   const t = useTranslations("form");
   const locale = useLocale();
   const pathname = usePathname();
@@ -31,6 +33,8 @@ export function ContactForm({ title, subtitle, service, id, className }: Props) 
   const headingId = `contact-form-title${service ? `-${service}` : ""}`;
 
   const serverErrors = state.status === "error" ? state.errors ?? {} : {};
+  // Restore what the visitor typed after a failed submit (React resets the form after an action).
+  const values = state.status === "error" ? state.values : undefined;
   const errors: ContactFieldErrors = { ...serverErrors, ...clientErrors };
 
   // Move focus to the first invalid field after a failed submit.
@@ -72,7 +76,10 @@ export function ContactForm({ title, subtitle, service, id, className }: Props) 
         if (Object.keys(found).length > 0) e.preventDefault();
       }}
     >
-      <h2 id={headingId} className="text-2xl font-bold text-primary-500 sm:text-3xl">
+      <h2
+        id={headingId}
+        className={cn("text-2xl font-bold sm:text-3xl", titleTone === "dark" ? "text-ink" : "text-primary-500")}
+      >
         {title}
       </h2>
       {subtitle && <p className="mt-2 text-sm text-muted sm:text-base">{subtitle}</p>}
@@ -89,10 +96,10 @@ export function ContactForm({ title, subtitle, service, id, className }: Props) 
       </div>
 
       <div className="mt-7 space-y-6">
-        <Field name="name" required label={t("name")} placeholder={t("namePlaceholder")} Icon={UserIcon} autoComplete="name" error={errors.name && t(`errors.${errors.name}`)} />
-        <Field name="phone" type="tel" latin label={t("phone")} placeholder={t("phonePlaceholder")} Icon={MobileIcon} autoComplete="tel" required error={errors.phone && t(`errors.${errors.phone}`)} />
-        <Field name="email" type="email" latin label={t("email")} placeholder={t("emailPlaceholder")} Icon={AtIcon} autoComplete="email" error={errors.email && t(`errors.${errors.email}`)} />
-        <Field name="notes" multiline label={t("notes")} placeholder={t("notesPlaceholder")} error={errors.notes && t(`errors.${errors.notes}`)} />
+        <Field name="name" defaultValue={values?.name} required label={t("name")} placeholder={t("namePlaceholder")} Icon={UserIcon} autoComplete="name" error={errors.name && t(`errors.${errors.name}`)} />
+        <Field name="phone" defaultValue={values?.phone} type="tel" latin label={t("phone")} placeholder={t("phonePlaceholder")} Icon={MobileIcon} autoComplete="tel" required error={errors.phone && t(`errors.${errors.phone}`)} />
+        <Field name="email" defaultValue={values?.email} type="email" latin label={t("email")} placeholder={t("emailPlaceholder")} Icon={AtIcon} autoComplete="email" error={errors.email && t(`errors.${errors.email}`)} />
+        <Field name="notes" defaultValue={values?.notes} multiline label={t("notes")} placeholder={t("notesPlaceholder")} error={errors.notes && t(`errors.${errors.notes}`)} />
       </div>
 
       {state.status === "error" && state.message && (
@@ -124,10 +131,11 @@ type FieldProps = {
   required?: boolean;
   multiline?: boolean;
   error?: string | false;
+  defaultValue?: string;
 };
 
 /** Input with the label sitting on the border and an icon at the inline end (as in the design). */
-function Field({ name, label, placeholder, Icon, type = "text", latin, autoComplete, required, multiline, error }: FieldProps) {
+function Field({ name, label, placeholder, Icon, type = "text", latin, autoComplete, required, multiline, error, defaultValue }: FieldProps) {
   const id = `field-${name}`;
   const errorId = `${id}-error`;
   const control = cn(
@@ -138,6 +146,7 @@ function Field({ name, label, placeholder, Icon, type = "text", latin, autoCompl
     Icon && "pe-11",
   );
   const common = {
+    defaultValue,
     id,
     name,
     placeholder,

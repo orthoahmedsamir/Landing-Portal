@@ -1,3 +1,4 @@
+import { ContactSection } from "@/components/contact/ContactSection";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -80,6 +81,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
           <ShareBar title={service.title} />
         </div>
       </Container>
+      <ContactSection />
     </main>
   );
 }

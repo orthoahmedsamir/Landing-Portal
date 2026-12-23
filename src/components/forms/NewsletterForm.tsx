@@ -44,6 +44,7 @@ export function NewsletterForm() {
           autoComplete="email"
           required
           placeholder={t("placeholder")}
+          defaultValue={error ? state.email : ""}
           aria-invalid={error || undefined}
           aria-describedby={error ? "newsletter-error" : undefined}
           className="min-w-0 flex-1 bg-transparent px-4 text-sm text-white placeholder:text-white/50 focus:outline-none"
