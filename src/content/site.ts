@@ -37,13 +37,15 @@ export const site = {
       ar: "/images/hero/doctor-ar.png",
       en: "/images/hero/doctor-en.png",
     } as Localized<string>,
-    aboutHome: null as string | null,
-    aboutPagePrimary: null as string | null,
-    aboutPageSecondary: null as string | null,
+    aboutHome: "/images/about/about-home.webp" as string | null,
+    aboutPagePrimary: "/images/about/about-page-primary.webp" as string | null,
+    aboutPageSecondary: "/images/about/about-page-secondary.webp" as string | null,
     /** Doctor banner next to the contact form. */
-    contactBanner: null as string | null,
-    recoveryDoctor: null as string | null,
-    doctorBio: null as string | null,
+    contactBanner: "/images/about/doctor-banner.webp" as string | null,
+    recoveryDoctor: "/images/recovery/doctor.webp" as string | null,
+    doctorBio: "/images/about/doctor-banner.webp" as string | null,
+    /** Poster for the About intro video (portrait). */
+    aboutVideoPoster: "/images/about/video-poster.webp" as string | null,
   },
 } as const;
 

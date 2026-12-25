@@ -36,7 +36,7 @@ export async function DoctorBio() {
             src={site.images.doctorBio}
             alt={t("imageAlt")}
             sizes="(min-width: 1024px) 500px, 100vw"
-            className="order-1 aspect-[16/10] rounded-2xl lg:order-2"
+            className="order-1 aspect-[828/465] rounded-2xl lg:order-2"
           />
         </div>
       </Container>

@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { ArrowIcon } from "./icons";
+import { DesignIcon } from "./DesignIcon";
 
 type Props = {
   href: string;
@@ -44,7 +44,7 @@ export function NotchedCard({ href, label, className, surfaceClassName, external
         aria-hidden="true"
         className="absolute bottom-0 end-0 flex h-11 w-11 items-center justify-center rounded-full bg-navy-800 text-white transition-all duration-300 group-hover:bg-primary-500 group-hover:shadow-[var(--shadow-button)]"
       >
-        <ArrowIcon className="h-5 w-5 ltr:-scale-x-100" />
+        <DesignIcon name="arrow-turn" className="h-[18px] w-[18px] ltr:-scale-x-100" />
       </span>
       {external ? (
         <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className={linkClass} />

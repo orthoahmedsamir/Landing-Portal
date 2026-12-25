@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
-import { ActivityIcon, HeartPulseIcon, PhoneIcon } from "../ui/icons";
+import { DesignIcon } from "../ui/DesignIcon";
 import { Media } from "../ui/Media";
 import { Swirls } from "../ui/Swirls";
 import { StatCounter } from "./StatCounter";
@@ -20,18 +20,18 @@ export async function AboutSection({ variant = "home" }: Props) {
 
 async function Highlights({ stacked }: { stacked?: boolean }) {
   const t = await getTranslations("about.highlights");
+  // Icons exported from Figma ("stethoscope 1", "stethoscope 1_2").
   const items = [
-    { key: "rehab", Icon: ActivityIcon },
-    { key: "normalLife", Icon: HeartPulseIcon },
+    { key: "rehab", icon: "highlight-rehab" },
+    { key: "normalLife", icon: "highlight-normal-life" },
   ];
   return (
     <ul className={cn("flex gap-3", stacked ? "flex-col" : "flex-col sm:flex-row sm:gap-8")}>
-      {items.map(({ key, Icon }) => (
+      {items.map(({ key, icon }) => (
         <li key={key} className="flex items-center gap-3 text-sm font-semibold text-ink sm:text-[15px]">
-          {/* Figma: white rounded tile with a two-tone icon */}
-          <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5">
-            <span aria-hidden="true" className="absolute end-1.5 top-1.5 h-3.5 w-3.5 rounded-full bg-primary-200/80" />
-            <Icon className="relative h-5 w-5 text-navy-800" />
+          {/* Figma: white rounded tile with the illustration icon */}
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5">
+            <DesignIcon name={icon} className="h-7 w-7" />
           </span>
           {t(key)}
         </li>
@@ -108,14 +108,15 @@ async function AboutPage() {
             src={site.images.aboutPagePrimary}
             alt={t("primaryImageAlt")}
             sizes="(min-width: 1024px) 560px, 100vw"
-            className="aspect-[16/10] rounded-[var(--radius-card)]"
+            className="aspect-[703/250] rounded-[var(--radius-card)]"
           />
           <p className="text-sm leading-loose text-muted sm:text-base">{t("body")}</p>
           <Highlights stacked />
           <div>
             <Button href={site.phone.href} variant="whatsapp" size="lg" className="h-auto gap-3 py-2.5 ps-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20">
-                <PhoneIcon className="h-5 w-5" />
+              {/* Figma: WhatsApp logo inside the green call button */}
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
+                <DesignIcon name="whatsapp" className="h-7 w-7" />
               </span>
               <span className="text-start leading-tight">
                 <span className="block text-xs font-medium opacity-90">{t("callNow")}</span>

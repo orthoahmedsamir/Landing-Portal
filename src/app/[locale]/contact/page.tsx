@@ -7,7 +7,6 @@ import { SocialLinks } from "@/components/contact/SocialLinks";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
-import { PhoneChatIcon } from "@/components/ui/icons";
 import { Media } from "@/components/ui/Media";
 import { site } from "@/content/site";
 
@@ -50,11 +49,11 @@ export default async function ContactPage({ params }: Props) {
                 src={site.images.contactBanner}
                 alt={t("contactPage.bannerAlt")}
                 sizes="(min-width: 1024px) 600px, 100vw"
-                className="aspect-[16/7] rounded-[var(--radius-card)]"
+                className="aspect-[828/465] rounded-[var(--radius-card)]"
               />
               <ActionCard
                 tone="navy"
-                Icon={PhoneChatIcon}
+                icon="help-phone"
                 title={t("help.phone.title")}
                 description={t("help.phone.text")}
                 cta={{ label: t("help.phone.cta"), href: site.phone.href }}

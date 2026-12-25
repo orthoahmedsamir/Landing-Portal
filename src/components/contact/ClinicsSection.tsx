@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { clinics, type Clinic } from "@/content/site";
 import { pick } from "@/content/types";
 import { CalendarIcon, MapPinIcon } from "../ui/icons";
+import { DesignIcon } from "../ui/DesignIcon";
 import { NotchedCard } from "../ui/NotchedCard";
 import { SectionHeading } from "../ui/SectionHeading";
 
@@ -33,8 +34,8 @@ function ClinicCard({ clinic, locale, mapLabel }: { clinic: Clinic; locale: stri
   return (
     <NotchedCard href={clinic.mapUrl} external label={mapLabel} surfaceClassName="p-5 pb-6">
       <div className="flex items-center gap-3">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-primary-600 shadow-sm">
-          <MapPinIcon className="h-5 w-5" />
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
+          <DesignIcon name="location-pin" className="h-7 w-7" />
         </span>
         <h3 className="text-base font-bold text-ink sm:text-lg">{pick(clinic.name, locale)}</h3>
       </div>

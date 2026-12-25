@@ -40,7 +40,7 @@ export function SectionHeading({
         className,
       )}
     >
-      {showMark && <LogoMark className={cn("mb-1 h-12 w-12", dark ? "text-white" : "text-navy-800")} />}
+      {showMark && <LogoMark onDark={dark} className="mb-1 h-12" />}
       {eyebrow && (
         <p className={cn("text-base font-semibold sm:text-lg", dark ? "text-primary-300" : "text-primary-500")}>
           {eyebrow}

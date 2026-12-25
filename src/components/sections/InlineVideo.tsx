@@ -12,13 +12,15 @@ type Props = {
   poster?: string | null;
   title: string;
   playLabel: string;
+  /** "contain" shows the whole poster on black (e.g. a portrait poster in a 16:9 frame). */
+  posterFit?: "cover" | "contain";
 };
 
 /**
  * 16:9 video that loads nothing heavy until the visitor presses play (PRD §5.12 "lite embed"):
  * a poster + play button first, then the YouTube iframe or <video> on click.
  */
-export function InlineVideo({ url, poster, title, playLabel }: Props) {
+export function InlineVideo({ url, poster, title, playLabel, posterFit = "cover" }: Props) {
   const [playing, setPlaying] = useState(false);
   const ytId = url ? youtubeId(url) : null;
   const thumb = poster ?? (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : null);
@@ -41,7 +43,12 @@ export function InlineVideo({ url, poster, title, playLabel }: Props) {
     <div className="relative h-full w-full">
       {thumb ? (
         // eslint-disable-next-line @next/next/no-img-element -- external YouTube thumbnail, no need for next/image config
-        <img src={thumb} alt="" className="h-full w-full object-cover" loading="lazy" />
+        <img
+          src={thumb}
+          alt={url ? "" : title}
+          className={posterFit === "contain" ? "h-full w-full bg-black object-contain" : "h-full w-full object-cover"}
+          loading="lazy"
+        />
       ) : (
         <Media src={null} alt={title} tone="dark" className="h-full w-full" />
       )}

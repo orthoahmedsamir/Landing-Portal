@@ -6,8 +6,9 @@ import { site } from "@/content/site";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { Container } from "../ui/Container";
-import { CloseIcon, MenuIcon, PhoneIcon } from "../ui/icons";
-import { LogoMark } from "../ui/LogoMark";
+import { DesignIcon } from "../ui/DesignIcon";
+import { CloseIcon, MenuIcon } from "../ui/icons";
+import { Logo, LogoMark } from "../ui/LogoMark";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const links = [
@@ -38,11 +39,9 @@ export function Header() {
     <header className="relative z-30 text-white">
       <Container className="flex items-center justify-between gap-4 py-4 lg:py-6">
         <Link href="/" aria-label={t("brand.home")} className="flex shrink-0 flex-col items-center">
-          <LogoMark className="h-11 w-11 text-white sm:h-14 sm:w-14" />
-          <span dir="ltr" className="mt-1 hidden text-center leading-tight sm:block">
-            <span className="block text-[11px] font-semibold">{t("brand.name")}</span>
-            <span className="block text-[9px] text-white/70">{t("brand.tagline")}</span>
-          </span>
+          {/* Figma logo: mark only on phones, full logo with the name from sm up */}
+          <LogoMark onDark className="h-11 sm:hidden" />
+          <Logo className="hidden h-[4.5rem] sm:block lg:h-20" />
         </Link>
 
         <nav aria-label={t("nav.label")} className="hidden lg:block">
@@ -69,7 +68,7 @@ export function Header() {
           <a href={site.phone.href} className="group relative hidden items-center gap-3 pb-2 sm:flex">
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-400/70 to-transparent" />
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-500 shadow-[var(--shadow-button)] transition-colors group-hover:bg-primary-400">
-              <PhoneIcon className="h-5 w-5" />
+              <DesignIcon name="phone" className="h-5 w-5" />
             </span>
             <span className="leading-tight">
               <span className="block text-xs text-white/80">{t("header.callNow")}</span>
@@ -113,7 +112,7 @@ export function Header() {
             </ul>
           </nav>
           <a href={site.phone.href} className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary-500 py-3 font-semibold">
-            <PhoneIcon className="h-5 w-5" />
+            <DesignIcon name="phone" className="h-5 w-5" />
             <span dir="ltr">{site.phone.display}</span>
           </a>
         </div>

@@ -17,7 +17,13 @@ export async function VideoShowcase() {
           {/* Screen */}
           <div className="rounded-t-[1.25rem] bg-navy-900 p-2 shadow-[var(--shadow-soft)] ring-1 ring-black/10 sm:rounded-t-[1.75rem] sm:p-3.5">
             <div className="relative aspect-video overflow-hidden rounded-md bg-black sm:rounded-lg">
-              <InlineVideo url={site.aboutVideoUrl} title={t("title")} playLabel={t("play")} />
+              <InlineVideo
+                url={site.aboutVideoUrl}
+                poster={site.images.aboutVideoPoster}
+                posterFit="contain"
+                title={t("title")}
+                playLabel={t("play")}
+              />
             </div>
           </div>
           {/* Base */}

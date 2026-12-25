@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -23,6 +23,11 @@ const preloadFonts: Record<string, string[]> = {
 type Props = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
+};
+
+/** Browser UI colour on mobile (matches the navy header). Favicons live in src/app (icon.svg, favicon.ico, apple-icon.png). */
+export const viewport: Viewport = {
+  themeColor: "#1A3342",
 };
 
 export function generateStaticParams() {

@@ -6,7 +6,7 @@ import { SocialLinks } from "../contact/SocialLinks";
 import { NewsletterForm } from "../forms/NewsletterForm";
 import { Container } from "../ui/Container";
 import { ArrowIcon, MailIcon, MapPinIcon, MobileIcon } from "../ui/icons";
-import { LogoMark } from "../ui/LogoMark";
+import { Logo } from "../ui/LogoMark";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const links = [
@@ -47,11 +47,7 @@ export async function Footer() {
             {/* Brand */}
             <div>
               <Link href="/" aria-label={t("brand.home")} className="inline-flex flex-col items-center">
-                <LogoMark className="h-14 w-14 text-white" />
-                <span dir="ltr" className="mt-1 text-center leading-tight">
-                  <span className="block text-[11px] font-semibold">{t("brand.name")}</span>
-                  <span className="block text-[9px] text-white/60">{t("brand.tagline")}</span>
-                </span>
+                <Logo className="h-20" />
               </Link>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">{t("footer.bio")}</p>
             </div>

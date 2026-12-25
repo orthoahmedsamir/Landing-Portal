@@ -4,3 +4,6 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
+
+# Raw Figma exports (large); processed files live in public/images. Rebuild: node scripts/process-design-assets.mjs
+design-assets/

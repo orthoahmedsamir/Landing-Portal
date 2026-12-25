@@ -1,6 +1,5 @@
 import { getTranslations } from "next-intl/server";
 import { site } from "@/content/site";
-import { ClipboardIcon, PhoneChatIcon } from "../ui/icons";
 import { ActionCard } from "./ActionCard";
 
 /** "Need help? We're always here" heading + two action cards (PRD §5.14). */
@@ -13,14 +12,14 @@ export async function HelpCta() {
       <div className="mx-auto mt-8 grid max-w-[920px] gap-4 sm:grid-cols-2 lg:gap-5">
         <ActionCard
           tone="teal"
-          Icon={ClipboardIcon}
+          icon="help-form"
           title={t("form.title")}
           description={t("form.text")}
           cta={{ label: t("form.cta"), href: "/contact#contact-form" }}
         />
         <ActionCard
           tone="navy"
-          Icon={PhoneChatIcon}
+          icon="help-phone"
           title={t("phone.title")}
           description={t("phone.text")}
           cta={{ label: t("phone.cta"), href: site.phone.href }}

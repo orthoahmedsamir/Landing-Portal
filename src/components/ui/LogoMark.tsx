@@ -1,38 +1,33 @@
+/* eslint-disable @next/next/no-img-element -- small static SVGs; next/image adds nothing here */
 import { cn } from "@/lib/cn";
 
 /**
- * PLACEHOLDER logo mark (stylised "A" + foot curve).
- * TODO: replace with the client's real SVG logo.
+ * The foot "A" logo mark from the Figma file (exported from layer Group 10-6568).
+ * `onDark` uses the white version; otherwise the navy version for light backgrounds.
  */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({ className, onDark = false }: { className?: string; onDark?: boolean }) {
   return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
+    <img
+      src={onDark ? "/images/logo-mark.svg" : "/images/logo-mark-dark.svg"}
+      alt=""
       aria-hidden="true"
-      focusable="false"
-      className={cn("h-10 w-10", className)}
-    >
-      <path
-        d="M8 44 24 5l9 22"
-        stroke="currentColor"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M17 31c6 0 9 3 13 9 2 3 7 4 11 2"
-        stroke="var(--color-primary-400)"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M33 27c2 6 6 10 11 11"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        opacity=".7"
-      />
-    </svg>
+      width={102}
+      height={113}
+      className={cn("h-10 w-auto", className)}
+    />
+  );
+}
+
+/** Full logo with the doctor's name (Figma layer "Layer 1", 10-6567). White — for the dark header/footer. */
+export function Logo({ className }: { className?: string }) {
+  return (
+    <img
+      src="/images/logo.svg"
+      alt=""
+      aria-hidden="true"
+      width={164}
+      height={142}
+      className={cn("h-16 w-auto", className)}
+    />
   );
 }

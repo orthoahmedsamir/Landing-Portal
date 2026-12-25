@@ -1,9 +1,10 @@
-import type { ComponentType, SVGProps } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "../ui/Button";
+import { DesignIcon } from "../ui/DesignIcon";
 
 type Props = {
-  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+  /** Figma icon name in public/images/icons (e.g. "help-form"). */
+  icon: string;
   title: string;
   description: string;
   cta: { label: string; href: string };
@@ -12,7 +13,7 @@ type Props = {
 };
 
 /** Coloured call-to-action card used in the "Need help?" block (PRD §5.14). */
-export function ActionCard({ Icon, title, description, cta, tone, className }: Props) {
+export function ActionCard({ icon, title, description, cta, tone, className }: Props) {
   return (
     <div
       className={cn(
@@ -22,7 +23,7 @@ export function ActionCard({ Icon, title, description, cta, tone, className }: P
       )}
     >
       <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-white shadow-md">
-        <Icon className={cn("h-7 w-7", tone === "teal" ? "text-navy-800" : "text-[#e5484d]")} />
+        <DesignIcon name={icon} className="h-9 w-9" />
       </span>
       <h3 className="mt-4 text-lg font-bold">{title}</h3>
       <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/85">{description}</p>
