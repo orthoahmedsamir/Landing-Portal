@@ -8,6 +8,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Media } from "@/components/ui/Media";
+import { getContactInfo } from "@/content/contact-info";
 import { site } from "@/content/site";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ContactPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations();
+  const [t, { phone }] = await Promise.all([getTranslations(), getContactInfo()]);
 
   return (
     <main>
@@ -56,11 +57,11 @@ export default async function ContactPage({ params }: Props) {
                 icon="help-phone"
                 title={t("help.phone.title")}
                 description={t("help.phone.text")}
-                cta={{ label: t("help.phone.cta"), href: site.phone.href }}
+                cta={{ label: t("help.phone.cta"), href: phone.href }}
               />
               <div className="mt-2">
                 <h2 className="text-base font-bold text-ink">{t("contactPage.followUs")}</h2>
-                <SocialLinks only={["instagram", "whatsapp", "linkedin", "facebook", "tiktok"]} className="mt-3" />
+                <SocialLinks only={["instagram", "facebook", "vezeeta", "whatsapp", "linkedin", "tiktok", "snapchat"]} className="mt-3" />
               </div>
             </div>
 

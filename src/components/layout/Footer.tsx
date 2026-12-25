@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { getContactInfo } from "@/content/contact-info";
 import { site } from "@/content/site";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
@@ -7,7 +8,6 @@ import { NewsletterForm } from "../forms/NewsletterForm";
 import { Container } from "../ui/Container";
 import { ArrowIcon, MailIcon, MapPinIcon, MobileIcon } from "../ui/icons";
 import { Logo } from "../ui/LogoMark";
-import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const links = [
   { href: "/", key: "home" },
@@ -17,11 +17,12 @@ const links = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-const footerSocials = ["facebook", "instagram", "tiktok", "snapchat"] as const;
+// Footer pill: every profile set in Firestore except WhatsApp (it has its own floating button).
+const footerSocials = ["facebook", "instagram", "vezeeta", "tiktok", "snapchat", "linkedin"] as const;
 
 /** Site footer (PRD §3) with the design's cut-out bottom corners on desktop. */
 export async function Footer() {
-  const [t, locale] = await Promise.all([getTranslations(), getLocale()]);
+  const [t, locale, contact] = await Promise.all([getTranslations(), getLocale(), getContactInfo()]);
   const year = new Date().getFullYear();
 
   const contactButton = (
@@ -72,7 +73,7 @@ export async function Footer() {
             <div>
               <h2 className="text-base font-bold text-primary-300">{t("footer.contactInfo")}</h2>
               <ul className="mt-4 space-y-3 text-sm text-white/80">
-                {site.phones.map((p) => (
+                {[contact.phone].map((p) => (
                   <li key={p.href}>
                     <a href={p.href} className="flex items-center gap-2 hover:text-primary-300">
                       <MobileIcon className="h-4 w-4 shrink-0 text-white/60" />
@@ -108,10 +109,7 @@ export async function Footer() {
                 {socialPill}
                 {contactButton}
               </div>
-              <div className="flex items-center gap-4 text-xs text-white/50 sm:text-sm">
-                <p>{t("footer.copyright", { year: String(year) })}</p>
-                <LanguageSwitcher className="h-8 px-3 text-xs" />
-              </div>
+              <p className="text-xs text-white/50 sm:text-sm">{t("footer.copyright", { year: String(year) })}</p>
             </Container>
           </div>
         </div>

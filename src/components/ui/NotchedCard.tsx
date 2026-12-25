@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { DesignIcon } from "./DesignIcon";
+import { AnimatedIcon } from "./AnimatedIcon";
 
 type Props = {
   href: string;
@@ -33,7 +33,9 @@ export function NotchedCard({ href, label, className, surfaceClassName, external
     >
       <div
         className={cn(
-          "notched h-full rounded-[var(--radius-card)] p-3 pb-6 transition-colors duration-300",
+          // Sits above the full-card link but lets clicks through to it (pointer-events-none);
+          // inner links opt back in with pointer-events-auto (e.g. phone numbers on clinic cards).
+          "notched pointer-events-none relative z-[1] h-full rounded-[var(--radius-card)] p-3 pb-6 transition-colors duration-300",
           tone === "white" ? "bg-white group-hover:bg-primary-50" : "bg-mint group-hover:bg-primary-100",
           surfaceClassName,
         )}
@@ -44,7 +46,8 @@ export function NotchedCard({ href, label, className, surfaceClassName, external
         aria-hidden="true"
         className="absolute bottom-0 end-0 flex h-11 w-11 items-center justify-center rounded-full bg-navy-800 text-white transition-all duration-300 group-hover:bg-primary-500 group-hover:shadow-[var(--shadow-button)]"
       >
-        <DesignIcon name="arrow-turn" className="h-[18px] w-[18px] ltr:-scale-x-100" />
+        {/* Animated arrow (points to the inline end; mirrored for LTR) */}
+        <AnimatedIcon name="arrow-turn" size={64} className="h-[18px] w-[18px] ltr:-scale-x-100" />
       </span>
       {external ? (
         <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className={linkClass} />

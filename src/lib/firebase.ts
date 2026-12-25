@@ -69,7 +69,8 @@ export type AnalyticsEvent =
   | "form_submit"
   | "newsletter_subscribe"
   | "share_click"
-  | "language_switch";
+  | "language_switch"
+  | "social_click";
 
 /** Logs an event; a no-op when Analytics is off. Never throws. */
 export async function trackEvent(name: AnalyticsEvent, params: Record<string, string | number | undefined> = {}) {

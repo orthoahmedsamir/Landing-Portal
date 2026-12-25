@@ -5,6 +5,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { FirebaseAnalytics } from "@/components/analytics/FirebaseAnalytics";
 import { FloatingContact } from "@/components/layout/FloatingContact";
+import { ContactInfoProvider } from "@/components/providers/ContactInfoProvider";
+import { getContactInfo } from "@/content/contact-info";
 import { Footer } from "@/components/layout/Footer";
 import { localeDirection, routing } from "@/i18n/routing";
 import "../fonts.css";
@@ -32,6 +34,9 @@ export const viewport: Viewport = {
   themeColor: "#1A3342",
 };
 
+/** Pages are static but re-generated at most every 5 minutes, so Firestore contact changes go live. */
+export const revalidate = 300;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -58,6 +63,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const contactInfo = await getContactInfo();
 
   return (
     <html lang={locale} dir={localeDirection[locale]}>
@@ -68,9 +74,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
       <body>
         <NextIntlClientProvider>
-          {children}
-          <Footer />
-          <FloatingContact />
+          <ContactInfoProvider value={contactInfo}>
+            {children}
+            <Footer />
+            <FloatingContact />
+          </ContactInfoProvider>
         </NextIntlClientProvider>
         {/* Suspense: it reads the URL search params, which must not block static rendering. */}
         <Suspense fallback={null}>

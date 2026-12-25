@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { getContactInfo } from "@/content/contact-info";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Button } from "../ui/Button";
@@ -97,7 +98,7 @@ async function AboutHome() {
 }
 
 async function AboutPage() {
-  const t = await getTranslations("about.page");
+  const [t, { phone }] = await Promise.all([getTranslations("about.page"), getContactInfo()]);
 
   return (
     <section className="py-14 lg:py-20" aria-labelledby="about-page-title">
@@ -113,7 +114,7 @@ async function AboutPage() {
           <p className="text-sm leading-loose text-muted sm:text-base">{t("body")}</p>
           <Highlights stacked />
           <div>
-            <Button href={site.phone.href} variant="whatsapp" size="lg" className="h-auto gap-3 py-2.5 ps-2.5">
+            <Button href={phone.href} variant="whatsapp" size="lg" className="h-auto gap-3 py-2.5 ps-2.5">
               {/* Figma: WhatsApp logo inside the green call button */}
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
                 <DesignIcon name="whatsapp" className="h-7 w-7" />
@@ -121,7 +122,7 @@ async function AboutPage() {
               <span className="text-start leading-tight">
                 <span className="block text-xs font-medium opacity-90">{t("callNow")}</span>
                 <span dir="ltr" className="block text-base font-bold">
-                  {site.phone.display}
+                  {phone.display}
                 </span>
               </span>
             </Button>

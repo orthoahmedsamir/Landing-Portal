@@ -10,8 +10,8 @@ import type { Localized } from "./types";
 export const site = {
   /** Main hotline (header, floating button, CTAs). */
   phone: {
-    display: "010 123 45 678",
-    href: "tel:+201012345678",
+    display: "011 1599 3974",
+    href: "tel:+201115993974",
   },
   /** Extra numbers listed in the footer. */
   phones: [
@@ -20,7 +20,7 @@ export const site = {
   ],
   email: "ahmedsamir@gmail.com",
   city: { ar: "القاهرة، مصر", en: "Cairo, Egypt" } as Localized<string>,
-  whatsappNumber: "201012345678",
+  whatsappNumber: "201115993974",
   /** Doctor intro video on the About page (YouTube or file URL). TODO(client): provide it. */
   aboutVideoUrl: null as string | null,
   stats: [
@@ -83,59 +83,23 @@ export const heroSlides: HeroSlide[] = [
   },
 ];
 
-export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "snapchat" | "linkedin" | "whatsapp";
+export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "snapchat" | "linkedin" | "whatsapp" | "vezeeta";
 
-/** TODO(client): real profile URLs. */
+/**
+ * Fallback only — the live values come from Firestore (social-links/contacts, see contact-info.ts).
+ * Copied from that document on 2026-12-25 so the site stays correct if Firestore is unreachable.
+ */
 export const socials: { platform: SocialPlatform; url: string }[] = [
-  { platform: "facebook", url: "https://www.facebook.com/" },
-  { platform: "instagram", url: "https://www.instagram.com/" },
-  { platform: "tiktok", url: "https://www.tiktok.com/" },
-  { platform: "snapchat", url: "https://www.snapchat.com/" },
-  { platform: "linkedin", url: "https://www.linkedin.com/" },
+  { platform: "facebook", url: "https://www.facebook.com/profile.php?id=61575507786940" },
+  { platform: "instagram", url: "https://www.instagram.com/dr_ahmed_samir_bashandy" },
+  {
+    platform: "vezeeta",
+    url: "https://www.vezeeta.com/ar/dr/%D8%AF%D9%83%D8%AA%D9%88%D8%B1-%D8%A7%D8%AD%D9%85%D8%AF--%D8%B3%D9%85%D9%8A%D8%B1-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B9%D9%85-%D8%B9%D8%B8%D8%A7%D9%85",
+  },
   { platform: "whatsapp", url: `https://wa.me/${site.whatsappNumber}` },
 ];
 
-export type Clinic = {
-  id: string;
-  name: Localized<string>;
-  address: Localized<string>;
-  hours: Localized<string>;
-  mapUrl: string;
-};
-
-/**
- * Clinics (PRD §5.13). The design shows "عيادة فيصل" twice; the doctor's banner also mentions
- * Dar Al-Ezam Hospital in Sheikh Zayed, used here as the second location.
- * TODO(PRD §12 #1): confirm both locations and the second clinic's hours.
- */
-export const clinics: Clinic[] = [
-  {
-    id: "faisal",
-    name: { ar: "عيادة فيصل", en: "Faisal Clinic" },
-    address: {
-      ar: "481 ش الملك فيصل - برج السلام الطبي",
-      en: "481 King Faisal St. — Al Salam Medical Tower",
-    },
-    hours: {
-      ar: "السبت و الاثنين و الخميس من 7 لـ 10 مساء",
-      en: "Sat, Mon & Thu, 7 – 10 PM",
-    },
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=481+King+Faisal+Street+Giza",
-  },
-  {
-    id: "sheikh-zayed",
-    name: { ar: "مستشفى دار العظام - الشيخ زايد", en: "Dar Al-Ezam Hospital — Sheikh Zayed" },
-    address: {
-      ar: "مستشفى دار العظام، الشيخ زايد",
-      en: "Dar Al-Ezam Hospital, Sheikh Zayed",
-    },
-    hours: {
-      ar: "المواعيد بالحجز المسبق",
-      en: "By appointment",
-    },
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Dar+Al+Ezam+Hospital+Sheikh+Zayed",
-  },
-];
+// Clinics now come from Firestore (collection "clinic-info") — see src/content/clinics.ts.
 
 export type StatKey = (typeof site.stats)[number]["key"];
 

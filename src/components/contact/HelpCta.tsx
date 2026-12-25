@@ -1,10 +1,10 @@
 import { getTranslations } from "next-intl/server";
-import { site } from "@/content/site";
+import { getContactInfo } from "@/content/contact-info";
 import { ActionCard } from "./ActionCard";
 
 /** "Need help? We're always here" heading + two action cards (PRD §5.14). */
 export async function HelpCta() {
-  const t = await getTranslations("help");
+  const [t, { phone }] = await Promise.all([getTranslations("help"), getContactInfo()]);
 
   return (
     <div>
@@ -22,7 +22,7 @@ export async function HelpCta() {
           icon="help-phone"
           title={t("phone.title")}
           description={t("phone.text")}
-          cta={{ label: t("phone.cta"), href: site.phone.href }}
+          cta={{ label: t("phone.cta"), href: phone.href }}
         />
       </div>
     </div>

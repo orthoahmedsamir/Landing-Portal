@@ -1,14 +1,16 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { clinics, type Clinic } from "@/content/site";
-import { pick } from "@/content/types";
-import { CalendarIcon, MapPinIcon } from "../ui/icons";
+import { getClinics, type ClinicView } from "@/content/clinics";
+import { Carousel } from "../ui/Carousel";
 import { DesignIcon } from "../ui/DesignIcon";
+import { CalendarIcon, MapPinIcon, PhoneIcon } from "../ui/icons";
 import { NotchedCard } from "../ui/NotchedCard";
 import { SectionHeading } from "../ui/SectionHeading";
 
-/** "We welcome you at our clinics" heading + clinic cards (PRD §5.13). */
+/** "We welcome you at our clinics" heading + clinic cards (PRD §5.13). Data: Firestore "clinic-info". */
 export async function ClinicsSection({ showEyebrow = true }: { showEyebrow?: boolean }) {
   const [t, locale] = await Promise.all([getTranslations("clinics"), getLocale()]);
+  const clinics = await getClinics(locale);
+  if (clinics.length === 0) return null;
 
   return (
     <div>
@@ -19,36 +21,64 @@ export async function ClinicsSection({ showEyebrow = true }: { showEyebrow?: boo
         title={t("title")}
         echo={1}
       />
-      <ul className="mx-auto mt-10 grid max-w-[900px] gap-5 sm:grid-cols-2 lg:gap-8">
+      {/* Slider: two clinics visible on tablet/desktop, one on phones; arrows appear when there are more. */}
+      <Carousel
+        className="mx-auto mt-10 max-w-[900px]"
+        label={t("title")}
+        prevLabel={t("prev")}
+        nextLabel={t("next")}
+        itemClassName="w-full sm:w-[calc((100%-1.5rem)/2)]"
+      >
         {clinics.map((c) => (
-          <li key={c.id}>
-            <ClinicCard clinic={c} locale={locale} mapLabel={t("openMap", { name: pick(c.name, locale) })} />
-          </li>
+          <ClinicCard key={c.id} clinic={c} mapLabel={t("openMap", { name: c.name })} />
         ))}
-      </ul>
+      </Carousel>
     </div>
   );
 }
 
-function ClinicCard({ clinic, locale, mapLabel }: { clinic: Clinic; locale: string; mapLabel: string }) {
+function ClinicCard({ clinic, mapLabel }: { clinic: ClinicView; mapLabel: string }) {
+  // No map link stored → search the clinic by name and address.
+  const mapUrl =
+    clinic.mapUrl ??
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([clinic.name, clinic.address].filter(Boolean).join(" "))}`;
+
   return (
-    <NotchedCard href={clinic.mapUrl} external label={mapLabel} surfaceClassName="p-5 pb-6">
+    <NotchedCard href={mapUrl} external label={mapLabel} surfaceClassName="p-5 pb-6">
       <div className="flex items-center gap-3">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
           <DesignIcon name="location-pin" className="h-7 w-7" />
         </span>
-        <h3 className="text-base font-bold text-ink sm:text-lg">{pick(clinic.name, locale)}</h3>
+        <h3 className="text-base font-bold leading-snug text-ink sm:text-lg">{clinic.name}</h3>
       </div>
       <hr className="my-4 border-primary-200/70" />
-      <ul className="space-y-2.5 ps-12 text-sm text-ink/80">
-        <li className="flex items-start gap-2">
-          <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-500" />
-          {pick(clinic.address, locale)}
-        </li>
-        <li className="flex items-start gap-2">
-          <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-500" />
-          {pick(clinic.hours, locale)}
-        </li>
+      {/* pe-12 keeps the last line clear of the corner arrow */}
+      <ul className="space-y-2.5 pe-12 text-sm leading-relaxed text-ink/80">
+        {clinic.address && (
+          <li className="flex items-start gap-2">
+            <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-500" />
+            {clinic.address}
+          </li>
+        )}
+        {clinic.appointments.map((line) => (
+          <li key={line} className="flex items-start gap-2">
+            <CalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-500" />
+            {line}
+          </li>
+        ))}
+        {clinic.phones.length > 0 && (
+          <li className="flex items-start gap-2">
+            <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-500" />
+            <span className="flex flex-wrap gap-x-3 gap-y-1">
+              {clinic.phones.map((p) => (
+                // pointer-events-auto: tappable even though the card body passes clicks to the map link
+                <a key={p.href} href={p.href} dir="ltr" className="pointer-events-auto font-semibold text-ink hover:text-primary-600">
+                  {p.display}
+                </a>
+              ))}
+            </span>
+          </li>
+        )}
       </ul>
     </NotchedCard>
   );

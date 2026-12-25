@@ -2,11 +2,11 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { site } from "@/content/site";
 import { Link, usePathname } from "@/i18n/navigation";
+import { useContactInfo } from "../providers/ContactInfoProvider";
 import { cn } from "@/lib/cn";
 import { Container } from "../ui/Container";
-import { DesignIcon } from "../ui/DesignIcon";
+import { PhoneRingIcon } from "../ui/PhoneRingIcon";
 import { CloseIcon, MenuIcon } from "../ui/icons";
 import { Logo, LogoMark } from "../ui/LogoMark";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -23,6 +23,7 @@ const links = [
 export function Header() {
   const t = useTranslations();
   const pathname = usePathname();
+  const { phone } = useContactInfo();
   const [open, setOpen] = useState(false);
 
   const isActive = (href: string) =>
@@ -65,15 +66,16 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
-          <a href={site.phone.href} className="group relative hidden items-center gap-3 pb-2 sm:flex">
+          <a href={phone.href} className="group relative hidden items-center gap-3 pb-2 sm:flex">
             <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-400/70 to-transparent" />
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-500 shadow-[var(--shadow-button)] transition-colors group-hover:bg-primary-400">
-              <DesignIcon name="phone" className="h-5 w-5" />
+            {/* Figma: teal circle with the animated ringing phone */}
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-500 shadow-[var(--shadow-button)] transition-colors group-hover:bg-primary-400 lg:h-[3.25rem] lg:w-[3.25rem]">
+              <PhoneRingIcon className="h-8 w-8" />
             </span>
             <span className="leading-tight">
               <span className="block text-xs text-white/80">{t("header.callNow")}</span>
               <span dir="ltr" className="block text-base font-bold text-primary-300">
-                {site.phone.display}
+                {phone.display}
               </span>
             </span>
           </a>
@@ -111,9 +113,9 @@ export function Header() {
               ))}
             </ul>
           </nav>
-          <a href={site.phone.href} className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary-500 py-3 font-semibold">
-            <DesignIcon name="phone" className="h-5 w-5" />
-            <span dir="ltr">{site.phone.display}</span>
+          <a href={phone.href} className="mt-3 flex items-center justify-center gap-2 rounded-full bg-primary-500 py-3 font-semibold">
+            <PhoneRingIcon className="h-6 w-6" />
+            <span dir="ltr">{phone.display}</span>
           </a>
         </div>
       )}

@@ -19,6 +19,19 @@ service cloud.firestore {
       allow read, update, delete: if false;
     }
 
+    // Clinic contact details shown on the website (phone, social links, Vezeeta).
+    // Public read-only: the site reads them; only the Firebase console can change them.
+    match /social-links/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Clinic list shown on the website (name, address, appointments, phones, map link). Public read-only.
+    match /clinic-info/{clinicId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

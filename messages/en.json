@@ -185,7 +185,9 @@
   "clinics": {
     "eyebrow": "Contact us",
     "title": "Welcome to our clinics",
-    "openMap": "Open {name} on the map"
+    "openMap": "Open {name} on the map",
+    "prev": "Previous clinic",
+    "next": "Next clinic"
   },
   "help": {
     "title": "Need help? We are always here",
@@ -237,7 +239,8 @@
     "tiktok": "TikTok",
     "snapchat": "Snapchat",
     "linkedin": "LinkedIn",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "vezeeta": "Book on Vezeeta"
   },
   "recovery": {
     "title": "Ways to recover from injury",

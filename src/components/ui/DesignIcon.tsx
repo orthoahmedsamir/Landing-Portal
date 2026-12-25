@@ -10,7 +10,8 @@ export function DesignIcon({ name, className, alt = "" }: { name: string; classN
       aria-hidden={alt ? undefined : true}
       loading="lazy"
       decoding="async"
-      className={cn("h-10 w-10 object-contain", className)}
+      // The default size only applies when the caller gives none (two Tailwind sizes would clash).
+      className={cn("object-contain", className ?? "h-10 w-10")}
     />
   );
 }
