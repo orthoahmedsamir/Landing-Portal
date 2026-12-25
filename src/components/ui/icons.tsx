@@ -228,6 +228,52 @@ export const PhoneChatIcon = (p: IconProps) => (
   </Base>
 );
 
+/** Points to the inline end in LTR ("next"); flip with `rtl:-scale-x-100`. */
+export const ChevronIcon = (p: IconProps) => (
+  <Base {...p} strokeWidth={2}>
+    <path d="m9 18 6-6-6-6" />
+  </Base>
+);
+
+export const PlayIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...p}>
+    <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+  </svg>
+);
+
+export const StarIcon = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...p}>
+    <path d="m12 2.5 2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17.1l-5.9 3.2 1.3-6.5-4.9-4.5 6.6-.8z" />
+  </svg>
+);
+
+export const DumbbellIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11" />
+  </Base>
+);
+
+export const BedIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M2 20V6M2 14h20v6M22 14v-2a4 4 0 0 0-4-4h-7v6" />
+    <circle cx="6.5" cy="10.5" r="2" />
+  </Base>
+);
+
+export const PillIcon = (p: IconProps) => (
+  <Base {...p}>
+    <rect x="2" y="8" width="20" height="8" rx="4" transform="rotate(-45 12 12)" />
+    <path d="m8.5 8.5 7 7" />
+  </Base>
+);
+
+export const ScalpelIcon = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M20.5 3.5 9 15l-2.5-.5L18 3a1.8 1.8 0 0 1 2.5.5z" />
+    <path d="m9 15-5.5 5.5" />
+  </Base>
+);
+
 export const SparkleIcon = (p: IconProps) => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" {...p}>
     <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z" />

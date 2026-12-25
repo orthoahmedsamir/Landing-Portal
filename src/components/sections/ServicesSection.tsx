@@ -17,7 +17,7 @@ export async function ServicesSection() {
       <CardGrid className="mt-10">
         {services.map((s) => (
           <li key={s.slug}>
-            <ServiceCard service={s} />
+            <ServiceCard service={s} tone="white" />
           </li>
         ))}
       </CardGrid>

@@ -21,22 +21,65 @@ export const site = {
   email: "ahmedsamir@gmail.com",
   city: { ar: "القاهرة، مصر", en: "Cairo, Egypt" } as Localized<string>,
   whatsappNumber: "201012345678",
+  /** Doctor intro video on the About page (YouTube or file URL). TODO(client): provide it. */
+  aboutVideoUrl: null as string | null,
   stats: [
     { key: "patients", value: 250, suffix: "+" },
     { key: "years", value: 6, suffix: "" },
-    // TODO(PRD §12 #2): label of the "80+" stat is unreadable in the design.
-    { key: "surgeries", value: 80, suffix: "+" },
+    { key: "conferences", value: 80, suffix: "+" },
   ],
   images: {
-    heroDoctor: null as string | null,
-    heroSecondary: null as string | null,
+    /**
+     * Hero cut-out photo, mirrored per language so the doctor faces the text
+     * (text is on the right in Arabic, on the left in English).
+     */
+    heroDoctor: {
+      ar: "/images/hero/doctor-ar.png",
+      en: "/images/hero/doctor-en.png",
+    } as Localized<string>,
     aboutHome: null as string | null,
     aboutPagePrimary: null as string | null,
     aboutPageSecondary: null as string | null,
     /** Doctor banner next to the contact form. */
     contactBanner: null as string | null,
+    recoveryDoctor: null as string | null,
+    doctorBio: null as string | null,
   },
 } as const;
+
+export type HeroSlide = {
+  id: string;
+  kind: "video" | "image";
+  /** null renders a placeholder until the asset arrives. */
+  src: string | null;
+  label: Localized<string>;
+};
+
+/**
+ * Slides in the hero media card (silent looping clips or images).
+ * TODO(client): slides 2–3 are placeholders — replace with real clips/photos or remove them.
+ * With a single slide the arrows are hidden automatically.
+ */
+export const heroSlides: HeroSlide[] = [
+  {
+    id: "xray",
+    kind: "video",
+    src: "/videos/hero-xray.mp4",
+    label: { ar: "فحص صورة أشعة للقدم والكاحل", en: "Reviewing a foot and ankle X-ray" },
+  },
+  {
+    id: "surgery",
+    kind: "image",
+    src: null,
+    label: { ar: "جراحة دقيقة للقدم والكاحل", en: "Precise foot and ankle surgery" },
+  },
+  {
+    id: "rehab",
+    kind: "image",
+    src: null,
+    label: { ar: "متابعة وتأهيل بعد العملية", en: "Follow-up and rehab after surgery" },
+  },
+];
 
 export type SocialPlatform = "facebook" | "instagram" | "tiktok" | "snapchat" | "linkedin" | "whatsapp";
 

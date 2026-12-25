@@ -66,7 +66,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
 
         {/* Treatment steps (inline-start) beside a secondary image (inline-end) */}
         <div className="mt-10 grid items-center gap-10 lg:grid-cols-2">
-          <NumberedSections items={service.steps} />
+          <NumberedSections items={service.steps} marker="dash" />
           <Media
             src={service.secondaryImage}
             alt={service.title}

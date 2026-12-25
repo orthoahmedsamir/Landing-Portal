@@ -66,7 +66,8 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
-          <a href={site.phone.href} className="group hidden items-center gap-3 sm:flex">
+          <a href={site.phone.href} className="group relative hidden items-center gap-3 pb-2 sm:flex">
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-400/70 to-transparent" />
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary-500 shadow-[var(--shadow-button)] transition-colors group-hover:bg-primary-400">
               <PhoneIcon className="h-5 w-5" />
             </span>

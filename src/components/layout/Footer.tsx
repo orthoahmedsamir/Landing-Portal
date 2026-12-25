@@ -43,7 +43,7 @@ export async function Footer() {
     <footer className="px-2 pb-2 sm:px-4 sm:pb-4">
       <div className="relative">
         <div className="rounded-[1.75rem] bg-navy-800 text-white sm:rounded-[var(--radius-frame)]">
-          <Container className="grid gap-10 pb-10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.4fr] lg:gap-12 lg:pt-16">
+          <Container className="grid grid-cols-[minmax(0,1fr)] gap-10 pb-10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.4fr] lg:gap-12 lg:pt-16">
             {/* Brand */}
             <div>
               <Link href="/" aria-label={t("brand.home")} className="inline-flex flex-col items-center">

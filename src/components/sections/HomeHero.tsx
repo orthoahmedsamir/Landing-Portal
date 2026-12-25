@@ -1,20 +1,20 @@
-import { getTranslations } from "next-intl/server";
-import { site, whatsappHref } from "@/content/site";
+import Image from "next/image";
+import { getLocale, getTranslations } from "next-intl/server";
+import { heroSlides, site } from "@/content/site";
+import { pick } from "@/content/types";
 import { Header } from "../layout/Header";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
-import { ActivityIcon, HeartPulseIcon, SparkleIcon, WhatsAppIcon } from "../ui/icons";
-import { Media } from "../ui/Media";
+import { ArrowIcon, SparkleIcon } from "../ui/icons";
 import { Swirls } from "../ui/Swirls";
+import { HeroMediaSlider } from "./HeroMediaSlider";
 
 /**
  * Home hero (PRD §5.1). Bottom padding leaves room for <WhyChooseUs variant="overlap">,
  * which is pulled up over the frame's bottom edge.
  */
 export async function HomeHero() {
-  const t = await getTranslations("hero");
-  const tCommon = await getTranslations("common");
-  const years = site.stats.find((s) => s.key === "years")?.value;
+  const [t, locale] = await Promise.all([getTranslations("hero"), getLocale()]);
 
   return (
     <section className="px-2 pt-2 sm:px-4 sm:pt-4">
@@ -22,73 +22,90 @@ export async function HomeHero() {
         <Swirls className="text-white/[0.04]" />
         <Header />
 
-        <Container className="relative grid items-center gap-10 pb-36 pt-4 sm:pb-40 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-48 lg:pt-8">
+        {/* Figma: column of small decorative dots at the hero's inline-start edge */}
+        <div aria-hidden="true" className="absolute start-5 top-1/2 hidden -translate-y-1/2 grid-cols-3 gap-2.5 lg:grid">
+          {Array.from({ length: 18 }, (_, i) => (
+            <span key={i} className="h-1.5 w-1.5 rounded-full bg-white/20" />
+          ))}
+        </div>
+
+        <Container className="relative grid items-center gap-8 pb-36 pt-2 sm:pb-40 lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:pb-48 lg:pt-6">
           {/* Text — first in DOM so it sits on the inline-start side (right in AR, left in EN) */}
-          <div className="order-2 text-center lg:order-1 lg:text-start">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs text-primary-200 ring-1 ring-inset ring-white/15 sm:text-sm">
-              <SparkleIcon className="h-3 w-3 text-primary-300" />
+          <div className="relative z-10 order-2 text-center lg:order-1 lg:text-start">
+            <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-primary-300 ring-1 ring-inset ring-white/10 sm:text-sm">
+              <SparkleIcon className="h-3 w-3" />
               {t("eyebrow")}
             </p>
-            <h1 className="mt-5 text-[1.75rem] font-bold leading-[1.4] sm:text-4xl lg:text-[3.1rem] lg:leading-[1.35] ltr:lg:text-[2.6rem] ltr:lg:leading-[1.25]">
-              {t.rich("title", {
-                accent: (chunks) => <span className="block text-primary-300">{chunks}</span>,
-              })}
+            <h1 className="mt-5 text-[1.85rem] font-bold leading-[1.45] sm:text-4xl lg:text-[3rem] lg:leading-[1.4] ltr:lg:text-[2.6rem] ltr:lg:leading-[1.25]">
+              {t("title")}
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-loose text-white/75 sm:text-base lg:mx-0">
+            <p className="mx-auto mt-5 max-w-xl text-base font-semibold leading-relaxed text-primary-300 sm:text-lg lg:mx-0">
+              {t("lead")}
+            </p>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-loose text-white/65 sm:text-base lg:mx-0">
               {t("description")}
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <Button href="/contact" size="lg">
+            <div className="mt-8 flex justify-center lg:justify-start">
+              <Button href="/about" size="lg" className="min-w-44">
                 {t("cta")}
-              </Button>
-              <Button href={whatsappHref(tCommon("whatsappMessage"))} variant="ghost-light" size="lg">
-                <WhatsAppIcon className="h-5 w-5" />
-                {t("whatsapp")}
+                <ArrowIcon className="h-4 w-4 ltr:-scale-x-100" />
               </Button>
             </div>
           </div>
 
-          {/* Media */}
-          <div className="relative order-1 mx-auto w-full max-w-md lg:order-2 lg:max-w-none">
-            <Media
-              src={site.images.heroDoctor}
+          {/* Media. On desktop it is pulled down to the frame's bottom edge (matching pb-48),
+              so the Why-us card overlaps the laptop as in the design. On mobile the photo fades out at the bottom. */}
+          <div className="relative order-1 mx-auto w-full max-w-sm sm:max-w-md lg:order-2 lg:-mb-48 lg:max-w-none lg:self-end">
+            <div aria-hidden="true" className="absolute inset-x-[15%] bottom-[10%] top-[15%] rounded-full bg-primary-400/20 blur-3xl" />
+            <Image
+              src={pick(site.images.heroDoctor, locale)}
               alt={t("doctorImageAlt")}
+              width={570}
+              height={667}
               priority
-              tone="dark"
-              sizes="(min-width: 1024px) 40vw, 80vw"
-              className="mx-auto aspect-[5/5.4] w-[78%] rounded-t-[12rem] rounded-b-[2rem] ring-1 ring-white/10"
+              sizes="(min-width: 1024px) 520px, (min-width: 640px) 420px, 340px"
+              className="hero-cutout relative mx-auto h-auto w-[90%] [mask-image:linear-gradient(to_bottom,#000_80%,transparent)] lg:w-[92%] lg:[mask-image:none]"
             />
 
-            {/* Secondary image card — inline-end top */}
-            <div className="absolute end-0 top-6 w-[36%]">
-              <Media
-                src={site.images.heroSecondary}
-                alt={t("secondaryImageAlt")}
-                tone="dark"
-                sizes="200px"
-                className="aspect-[4/3] rounded-2xl shadow-2xl ring-4 ring-white/10"
-              />
-            </div>
-
-            {/* Floating badges */}
-            <div className="animate-float absolute start-0 top-[42%] flex items-center gap-2 rounded-full bg-white/15 px-3 py-2 text-xs font-medium shadow-lg ring-1 ring-inset ring-white/25 backdrop-blur-md sm:text-sm">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-500">
-                <HeartPulseIcon className="h-4 w-4" />
+            {/* Outlined note with a glowing dot — inline-end side, beside the head */}
+            <div className="absolute end-0 top-[42%] flex items-center gap-3 lg:end-[6%] lg:top-[33%]">
+              <p className="rounded-full bg-navy-900/85 px-4 py-2 text-xs font-semibold text-white shadow-lg ring-1 ring-inset ring-white/70 sm:px-5 sm:py-2.5 sm:text-sm">
+                {t("badgePain")}
+              </p>
+              <span aria-hidden="true" className="relative flex h-7 w-7 items-center justify-center">
+                <span className="absolute inset-0 animate-ping rounded-full bg-primary-400/30 motion-reduce:animate-none" />
+                <span className="absolute inset-0 rounded-full bg-primary-400/25" />
+                <span className="relative h-3 w-3 rounded-full bg-primary-400" />
               </span>
-              {t("badgePain")}
             </div>
 
-            <div
-              className="animate-float absolute bottom-6 end-2 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-navy-800 shadow-xl"
-              style={{ animationDelay: "1.2s" }}
+            {/* Hand-drawn arrow from the text toward the clip (desktop only) */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 120 110"
+              fill="none"
+              className="absolute start-[2%] top-[27%] hidden w-20 text-primary-300 ltr:-scale-x-100 lg:block"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint text-primary-600">
-                <ActivityIcon className="h-5 w-5" />
-              </span>
-              <span className="leading-tight">
-                <span className="block text-lg font-bold">+{years}</span>
-                <span className="block text-xs text-muted">{t("badgeExperience")}</span>
-              </span>
+              <path
+                d="M108 6c4 30-14 52-34 48-16-3-14-26 2-26 18 0 18 32-4 50-14 11-34 18-58 22"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+              <path d="M26 92 12 100l14 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+
+            {/* Clip slider card — overlaps toward the text on desktop, sits low on mobile */}
+            <div className="absolute bottom-[12%] start-[-2%] w-[58%] lg:bottom-[28%] lg:start-[-1%] lg:w-[50%]">
+              <HeroMediaSlider
+                slides={heroSlides.map((s) => ({ id: s.id, kind: s.kind, src: s.src, label: pick(s.label, locale) }))}
+                labels={{
+                  region: t("slider.label"),
+                  prev: t("slider.prev"),
+                  next: t("slider.next"),
+                  position: t.raw("slider.position") as string,
+                }}
+              />
             </div>
           </div>
         </Container>

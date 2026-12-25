@@ -3,9 +3,9 @@ import { Media } from "../ui/Media";
 import { NotchedCard } from "../ui/NotchedCard";
 
 /** Service card (PRD §5.6): image · title · divider · short description · arrow. */
-export function ServiceCard({ service }: { service: ServiceSummary }) {
+export function ServiceCard({ service, tone = "mint" }: { service: ServiceSummary; tone?: "mint" | "white" }) {
   return (
-    <NotchedCard href={`/services/${service.slug}`} label={service.title}>
+    <NotchedCard href={`/services/${service.slug}`} label={service.title} tone={tone}>
       <Media
         src={service.image}
         alt={service.title}

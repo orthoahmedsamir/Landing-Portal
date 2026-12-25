@@ -1,22 +1,30 @@
-import { ContactSection } from "@/components/contact/ContactSection";
 import { setRequestLocale } from "next-intl/server";
+import { ContactSection } from "@/components/contact/ContactSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ArticlesSection } from "@/components/sections/ArticlesSection";
+import { ConferencesSection } from "@/components/sections/ConferencesSection";
 import { HomeHero } from "@/components/sections/HomeHero";
+import { PartnersStrip } from "@/components/sections/PartnersStrip";
+import { RecoveryMethods } from "@/components/sections/RecoveryMethods";
 import { ServicesSection } from "@/components/sections/ServicesSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 
+/** Home (PRD §4.1) — sections in the design's order. */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Still to come on Home (PRD §4.1): recovery methods, conferences, testimonials, partners.
   return (
     <main>
       <HomeHero />
       <WhyChooseUs variant="overlap" />
       <AboutSection variant="home" />
       <ServicesSection />
+      <RecoveryMethods />
+      <ConferencesSection />
+      <TestimonialsSection />
+      <PartnersStrip />
       <ArticlesSection />
       <ContactSection />
     </main>

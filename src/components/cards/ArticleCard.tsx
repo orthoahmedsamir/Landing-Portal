@@ -3,9 +3,9 @@ import { Media } from "../ui/Media";
 import { NotchedCard } from "../ui/NotchedCard";
 
 /** Article card (PRD §5.11): image · title · 3-line excerpt · arrow. */
-export function ArticleCard({ article }: { article: ArticleSummary }) {
+export function ArticleCard({ article, tone = "mint" }: { article: ArticleSummary; tone?: "mint" | "white" }) {
   return (
-    <NotchedCard href={`/articles/${article.slug}`} label={article.title}>
+    <NotchedCard href={`/articles/${article.slug}`} label={article.title} tone={tone}>
       <Media
         src={article.coverImage}
         alt={article.title}

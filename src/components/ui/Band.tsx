@@ -14,7 +14,7 @@ export function Band({
 }) {
   return (
     <section className={cn("px-2 py-10 sm:px-4 lg:py-14", className)} aria-labelledby={labelledBy}>
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-mint/70 py-14 sm:rounded-[var(--radius-frame)] lg:py-20">
+      <div className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[1.75rem] bg-mint/70 py-14 sm:rounded-[var(--radius-frame)] lg:py-20">
         <Swirls className="text-primary-500/[0.07]" />
         <Container className="relative">{children}</Container>
       </div>

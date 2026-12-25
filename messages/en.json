@@ -30,20 +30,24 @@
     "whatsappMessage": "Hello Dr. Ahmed, I would like to book an appointment."
   },
   "hero": {
-    "eyebrow": "Dr. Ahmed Samir Bashandy — Lecturer of Orthopedic, Foot & Ankle Surgery",
-    "title": "Specialized care for your bones, <accent>getting you moving with confidence.</accent>",
-    "description": "Complete care in orthopedic, foot and ankle surgery and sports injuries, using the latest treatments to help you recover and get back to your normal life.",
-    "cta": "Book an appointment",
-    "whatsapp": "Chat on WhatsApp",
-    "badgePain": "Every step closer to a pain-free life",
-    "badgeExperience": "years of experience",
-    "doctorImageAlt": "Dr. Ahmed Samir Bashandy at the clinic",
-    "secondaryImageAlt": "Reviewing a foot and ankle X-ray"
+    "eyebrow": "Dr. Ahmed Samir — expertise in orthopedic, foot & ankle surgery",
+    "title": "Specialized care for your bones, getting you moving with confidence.",
+    "description": "Orthopedic surgery is the medical specialty that diagnoses and treats conditions and injuries of the bones, joints and muscles — including fractures, ligament and cartilage repair, joint inflammation and bone deformities.",
+    "cta": "Learn more",
+    "badgePain": "Moving again, without pain.",
+    "doctorImageAlt": "Dr. Ahmed Samir Bashandy speaking at a medical conference",
+    "lead": "Expert diagnosis and treatment of bone, foot and ankle conditions and injuries, using the latest medical and surgical methods.",
+    "slider": {
+      "label": "Clips from the clinic",
+      "prev": "Previous clip",
+      "next": "Next clip",
+      "position": "{current} of {total}"
+    }
   },
   "whyUs": {
     "eyebrow": "Why choose us",
     "title": "Why Dr. Ahmed Samir Bashandy",
-    "subtitle": "We make sure you get the help and medical care you need, to the highest standards.",
+    "subtitle": "We are happy to give you the help and medical care you need.",
     "items": {
       "expertise": {
         "title": "Specialized expertise",
@@ -66,8 +70,8 @@
   "about": {
     "eyebrow": "About us",
     "title": "Medical expertise... with a human touch",
-    "description": "Dr. Ahmed Samir Bashandy is a consultant in orthopedic, foot and ankle surgery. He diagnoses and treats bone, joint and ligament conditions and injuries, sports injuries, fractures and bone deformities, as well as precise joint surgery.",
-    "cta": "Learn more about us",
+    "description": "Dr. Ahmed Samir is a consultant in orthopedic, foot and ankle surgery, specialized in sports injuries, fractures and bone deformities, as well as precise joint surgery.",
+    "cta": "Learn more",
     "imageAlt": "Dr. Ahmed Samir examining a patient",
     "highlights": {
       "rehab": "Rehabilitation and support after recovery",
@@ -77,7 +81,7 @@
       "label": "Clinic in numbers",
       "patients": "Patients",
       "years": "Years of experience",
-      "surgeries": "Successful surgeries"
+      "conferences": "Medical conferences"
     },
     "page": {
       "title": "Our patients' health comes first.",
@@ -86,7 +90,22 @@
       "callNow": "Call us now",
       "primaryImageAlt": "Precise foot joint surgery",
       "secondaryImageAlt": "Dr. Ahmed Samir explaining an X-ray to a patient"
-    }
+    },
+    "video": {
+      "title": "Introduction video: Dr. Ahmed Samir Bashandy",
+      "play": "Play the introduction video"
+    },
+    "bio": {
+      "title": "Specialized in orthopedic surgery and sports injuries, we provide complete, modern care that keeps our patients comfortable and gets them back to normal life",
+      "text": "At our clinic for orthopedic surgery and sports injuries, patient health comes first. We use the latest medical technology to provide complete care — from accurate diagnosis, through surgical and non-surgical treatment, to rehabilitation and a return to normal life.",
+      "imageAlt": "Dr. Ahmed Samir Bashandy, consultant and lecturer of orthopedic surgery and foot & ankle surgeon, Kasr Al-Ainy Faculty of Medicine",
+      "points": {
+        "diagnostics": "The latest medical equipment and tests to diagnose accurately and plan the right treatment.",
+        "team": "An outstanding medical team with long experience in orthopedic surgery and sports injuries.",
+        "rehab": "Medical and surgical treatment with rehabilitation programs for the best results."
+      }
+    },
+    "body": "Orthopedic surgery is the medical specialty that diagnoses and treats conditions and injuries of the bones, joints and muscles — including fractures, ligament and cartilage repair, joint inflammation and bone deformities. Its goal is to return patients to normal life, through conservative treatment or advanced surgery, improving movement and relieving pain."
   },
   "pageHero": {
     "about": {
@@ -219,5 +238,52 @@
     "snapchat": "Snapchat",
     "linkedin": "LinkedIn",
     "whatsapp": "WhatsApp"
+  },
+  "recovery": {
+    "title": "Ways to recover from injury",
+    "imageAlt": "A doctor wearing a surgical mask, ready for your treatment",
+    "noteStep": "Every step is closer to a pain-free life",
+    "noteStart": "Start your recovery journey today",
+    "methods": {
+      "physio": {
+        "title": "Physiotherapy",
+        "text": "Exercises and rehab to strengthen muscles, improve flexibility and restore natural movement."
+      },
+      "medication": {
+        "title": "Medication",
+        "text": "Medicines that reduce pain and inflammation to help speed up recovery."
+      },
+      "rest": {
+        "title": "Rest & immobilization",
+        "text": "Giving the body time to heal while keeping the injured area still to reduce movement and pain."
+      },
+      "surgery": {
+        "title": "Surgery",
+        "text": "In complex cases, precise procedures repair ligaments or bones and restore their function."
+      }
+    }
+  },
+  "conferences": {
+    "eyebrow": "Medical conferences",
+    "title": "Achievements that show our lead in orthopedic surgery",
+    "tabs": {
+      "local": "Local conferences",
+      "international": "International conferences"
+    },
+    "prev": "Previous conference",
+    "next": "Next conference"
+  },
+  "testimonials": {
+    "eyebrow": "Patient reviews",
+    "title": "What patients say about Dr. Ahmed",
+    "subtitle": "Our patients' trust is our greatest achievement. Here are some experiences from people who received care and treatment at our clinic.",
+    "play": "Play {name}'s video",
+    "close": "Close video",
+    "rating": "Rated {rating} out of 5",
+    "prev": "Previous review",
+    "next": "Next review"
+  },
+  "partners": {
+    "title": "Trusted by leading hospitals and medical centres"
   }
 }

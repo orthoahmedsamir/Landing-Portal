@@ -2,7 +2,11 @@ import { ContactSection } from "@/components/contact/ContactSection";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AboutSection } from "@/components/sections/AboutSection";
+import { DoctorBio } from "@/components/sections/DoctorBio";
 import { PageHero } from "@/components/sections/PageHero";
+import { PartnersStrip } from "@/components/sections/PartnersStrip";
+import { RecoveryMethods } from "@/components/sections/RecoveryMethods";
+import { VideoShowcase } from "@/components/sections/VideoShowcase";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -21,12 +25,16 @@ export default async function AboutPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("pageHero.about");
 
-  // Remaining About sections (video, doctor bio, recovery methods, partners) come in M4/M5.
+  // About (PRD §4.2) — sections in the design's order.
   return (
     <main>
       <PageHero eyebrow={t("eyebrow")} title={t("title")} />
       <AboutSection variant="page" />
       <WhyChooseUs variant="band" />
+      <VideoShowcase />
+      <DoctorBio />
+      <RecoveryMethods />
+      <PartnersStrip />
       <ContactSection />
     </main>
   );

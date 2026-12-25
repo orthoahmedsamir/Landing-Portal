@@ -11,6 +11,8 @@ type Props = {
   surfaceClassName?: string;
   /** Open `href` (an absolute URL) in a new tab instead of client-side navigation. */
   external?: boolean;
+  /** `mint` on white pages (default); `white` on mint bands, as in the Figma design. */
+  tone?: "mint" | "white";
   children: React.ReactNode;
 };
 
@@ -18,13 +20,21 @@ type Props = {
  * Card with a cut-out corner holding a round arrow button (PRD §2.3 #2).
  * The whole card is one link; the arrow is decorative.
  */
-export function NotchedCard({ href, label, className, surfaceClassName, external, children }: Props) {
+export function NotchedCard({ href, label, className, surfaceClassName, external, tone = "mint", children }: Props) {
   const linkClass = "absolute inset-0 rounded-[var(--radius-card)] focus-visible:outline-offset-4";
   return (
-    <article className={cn("group relative h-full", className)}>
+    // drop-shadow (not box-shadow) so the shadow follows the cut-out shape of the masked surface.
+    <article
+      className={cn(
+        "group relative h-full",
+        tone === "white" && "[filter:drop-shadow(0_8px_18px_rgb(19_32_41/0.07))]",
+        className,
+      )}
+    >
       <div
         className={cn(
-          "notched h-full rounded-[var(--radius-card)] bg-mint p-3 pb-6 transition-colors duration-300 group-hover:bg-primary-100",
+          "notched h-full rounded-[var(--radius-card)] p-3 pb-6 transition-colors duration-300",
+          tone === "white" ? "bg-white group-hover:bg-primary-50" : "bg-mint group-hover:bg-primary-100",
           surfaceClassName,
         )}
       >

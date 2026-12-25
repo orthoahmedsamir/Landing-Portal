@@ -31,21 +31,26 @@ export function RichContent({ blocks, className }: { blocks: Block[]; className?
   );
 }
 
-/** Numbered sub-sections with teal headings ("1. …"). Uses an <ol> so numbering is semantic. */
+/**
+ * Numbered sub-sections with teal headings. Uses an <ol> so numbering is semantic.
+ * Figma: articles use "1. Title", service steps use "1-Title".
+ */
 export function NumberedSections({
   items,
+  marker = "dot",
   className,
 }: {
   items: { title: string; text: string }[];
+  marker?: "dot" | "dash";
   className?: string;
 }) {
   return (
     <ol className={cn("space-y-5", className)}>
       {items.map((item, i) => (
         <li key={item.title}>
-          <h3 className="flex gap-2 text-base font-bold text-primary-500 sm:text-lg">
+          <h3 className={cn("flex text-base font-bold text-primary-500 sm:text-lg", marker === "dot" ? "gap-2" : "gap-0")}>
             <span dir="ltr" aria-hidden="true">
-              {i + 1}.
+              {marker === "dot" ? `${i + 1}.` : `${i + 1}-`}
             </span>
             {item.title}
           </h3>

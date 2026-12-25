@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
-import { Alexandria, Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
 import { localeDirection, routing } from "@/i18n/routing";
+import "../fonts.css";
 import "../globals.css";
 
-// PRD §2.2 / §2.5 — font choices to be confirmed with the designer.
-const arabicFont = Alexandria({
-  subsets: ["arabic", "latin"],
-  display: "swap",
-});
-const latinFont = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
+/*
+ * Fonts are self-hosted from /public/fonts (rules in src/app/fonts.css), so builds and page
+ * loads never depend on Google Fonts. The Figma design uses "Helvetica Neue W23 for SKY"
+ * (commercial); IBM Plex Sans Arabic + Inter stand in for it. With a licence, drop its .woff2
+ * files into public/fonts, point the @font-face rules at them, and update the preloads below.
+ */
+const preloadFonts: Record<string, string[]> = {
+  // The two weights used above the fold on each language.
+  ar: ["/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2", "/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2"],
+  en: ["/fonts/inter-latin-wght-normal.woff2"],
+};
 
 type Props = {
   children: React.ReactNode;
@@ -51,10 +52,13 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const font = locale === "ar" ? arabicFont : latinFont;
-
   return (
-    <html lang={locale} dir={localeDirection[locale]} className={font.className}>
+    <html lang={locale} dir={localeDirection[locale]}>
+      <head>
+        {preloadFonts[locale].map((href) => (
+          <link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
+      </head>
       <body>
         <NextIntlClientProvider>
           {children}

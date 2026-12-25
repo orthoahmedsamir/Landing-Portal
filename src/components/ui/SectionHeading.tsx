@@ -10,6 +10,8 @@ type Props = {
   showMark?: boolean;
   align?: "center" | "start";
   tone?: "light" | "dark";
+  /** Title colour on light backgrounds: dark ink (default) or teal (e.g. Recovery section). */
+  titleTone?: "ink" | "teal";
   as?: "h1" | "h2" | "h3";
   /** id on the heading, for aria-labelledby. */
   id?: string;
@@ -24,6 +26,7 @@ export function SectionHeading({
   showMark = false,
   align = "center",
   tone = "light",
+  titleTone = "ink",
   as: Heading = "h2",
   id,
   className,
@@ -46,8 +49,14 @@ export function SectionHeading({
       <Heading
         id={id}
         className={cn(
-          "mt-1 text-2xl font-bold leading-snug sm:text-3xl lg:text-4xl",
-          dark ? "text-white" : "text-ink",
+          "mt-1 text-2xl font-bold leading-snug sm:text-3xl lg:text-[2.5rem] lg:leading-[1.25] xl:text-[2.85rem]",
+          dark
+            ? Heading === "h1"
+              ? "bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent" // Figma: page-header titles fade white → grey
+              : "text-white"
+            : titleTone === "teal"
+              ? "text-primary-400"
+              : "text-ink",
         )}
       >
         {title}
@@ -57,8 +66,8 @@ export function SectionHeading({
           key={i}
           aria-hidden="true"
           className={cn(
-            "echo-text -mt-2 text-2xl font-bold leading-snug sm:text-3xl lg:text-4xl",
-            dark && "echo-text--dark",
+            "echo-text -mt-2 text-2xl font-bold leading-snug sm:text-3xl lg:text-[2.5rem] lg:leading-[1.25] xl:text-[2.85rem]",
+            dark ? "echo-text--dark" : titleTone === "teal" && "echo-text--teal",
           )}
           style={{ opacity: 1 - i * 0.3 }}
         >

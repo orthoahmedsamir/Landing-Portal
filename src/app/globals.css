@@ -1,23 +1,27 @@
 @import "tailwindcss";
 
-/* Design tokens (PRD §2.1). Exact hex values to be confirmed from the Figma file. */
+/*
+ * Design tokens (PRD §2.1). Base values read from the Figma file:
+ * teal #349494, headings/navy #1A3342, body text #577080 ("Color4").
+ * Lighter/darker steps are derived from those.
+ */
 @theme {
-  --color-primary-50: #eef7f6;
-  --color-primary-100: #d5ecea;
-  --color-primary-200: #a9d8d5;
-  --color-primary-300: #74c0bb;
-  --color-primary-400: #48a8a3;
-  --color-primary-500: #2e9a96;
-  --color-primary-600: #23807d;
-  --color-primary-700: #1f6664;
+  --color-primary-50: #eef7f7;
+  --color-primary-100: #d7eded;
+  --color-primary-200: #afdada;
+  --color-primary-300: #7cc2c2;
+  --color-primary-400: #4ea9a9;
+  --color-primary-500: #349494;
+  --color-primary-600: #2a7b7b;
+  --color-primary-700: #226363;
 
-  --color-navy-700: #243a4a;
-  --color-navy-800: #1b2b38;
-  --color-navy-900: #132029;
+  --color-navy-700: #26475b;
+  --color-navy-800: #1a3342;
+  --color-navy-900: #122633;
 
   --color-mint: #e3f0ee;
-  --color-ink: #1f2a33;
-  --color-muted: #6b7a85;
+  --color-ink: #1a3342;
+  --color-muted: #577080;
   --color-whatsapp: #25d366;
   --color-whatsapp-600: #1fb457;
 
@@ -25,7 +29,7 @@
   --radius-frame: 2.5rem;
 
   --shadow-soft: 0 10px 30px -12px rgb(19 32 41 / 0.18);
-  --shadow-button: 0 8px 20px -8px rgb(46 154 150 / 0.65);
+  --shadow-button: 0 8px 20px -8px rgb(52 148 148 / 0.65);
 }
 
 @layer base {
@@ -48,17 +52,37 @@
     linear-gradient(160deg, #1f4c55 0%, #18343f 55%, #132029 100%);
 }
 
+/* Teal "sticker" outline around the transparent hero cut-out photo */
+.hero-cutout {
+  --o: 2.5px;
+  --c: var(--color-primary-400);
+  filter:
+    drop-shadow(var(--o) 0 0 var(--c))
+    drop-shadow(calc(-1 * var(--o)) 0 0 var(--c))
+    drop-shadow(0 var(--o) 0 var(--c))
+    drop-shadow(0 calc(-1 * var(--o)) 0 var(--c))
+    drop-shadow(0 24px 40px rgb(0 0 0 / 0.35));
+}
+
 /* Faded "echo" copy of section titles (PRD §2.3 #1) */
 .echo-text {
   color: transparent;
+  /* Figma: light grey echo under dark titles */
   background-image: linear-gradient(
     to bottom,
-    rgb(46 154 150 / 0.22),
-    rgb(46 154 150 / 0) 90%
+    rgb(26 51 66 / 0.13),
+    rgb(26 51 66 / 0) 90%
   );
   -webkit-background-clip: text;
   background-clip: text;
   user-select: none;
+}
+.echo-text--teal {
+  background-image: linear-gradient(
+    to bottom,
+    rgb(52 148 148 / 0.35),
+    rgb(52 148 148 / 0) 95%
+  );
 }
 .echo-text--dark {
   background-image: linear-gradient(
@@ -97,6 +121,22 @@
 .corner-end { background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
 [dir="rtl"] .corner-start { background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
 [dir="rtl"] .corner-end { background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
+
+/* Partner logos marquee: the track holds the list twice and slides by half its width. */
+@keyframes marquee {
+  to { transform: translateX(calc(-50% * var(--marquee-dir, 1))); }
+}
+[dir="rtl"] .marquee-track { --marquee-dir: -1; }
+.marquee-track {
+  animation: marquee 35s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
 
 /* Gentle float animation for hero badges */
 @keyframes float-y {

@@ -66,12 +66,12 @@ export default async function ArticleDetailsPage({ params }: Props) {
             alt={article.title}
             priority
             sizes="(min-width: 1200px) 1150px, 100vw"
-            className="mx-auto aspect-[16/9] max-w-[1000px] rounded-[var(--radius-card)] ring-4 ring-white sm:aspect-[21/9] sm:rounded-[2rem]"
+            className="mx-auto aspect-[16/9] max-w-[1140px] rounded-[var(--radius-card)] ring-4 ring-white sm:aspect-[21/9] sm:rounded-[2rem]"
           />
         }
       />
 
-      <Container className="max-w-[1000px]! pb-16 pt-6 lg:pb-20">
+      <Container className="max-w-[1140px]! pb-16 pt-6 lg:pb-20">
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted sm:text-sm">
           <li className="flex items-center gap-1.5">
             <CalendarIcon className="h-4 w-4" />
