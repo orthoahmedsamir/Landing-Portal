@@ -1,0 +1,58 @@
+rules_version = '2';
+
+// Firestore security rules for the clinic website (project: ortho-landing-page).
+// The website only ever CREATES documents. Nothing can be read, changed or deleted from outside;
+// the clinic team views submissions in the Firebase console (which bypasses these rules).
+// Deploy:  firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Contact / booking requests (src/app/actions/contact.ts)
+    match /contactRequests/{requestId} {
+      allow create: if isValidContact(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // Newsletter sign-ups, one document per email (src/app/actions/newsletter.ts)
+    match /newsletterSubscribers/{email} {
+      allow create: if isValidSubscriber(request.resource.data, email);
+      allow read, update, delete: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function optionalString(value, maxLength) {
+      return value == null || (value is string && value.size() <= maxLength);
+    }
+
+    function isValidContact(d) {
+      return d.keys().hasOnly(['name', 'phone', 'email', 'notes', 'service', 'locale', 'page', 'status', 'source', 'createdAt'])
+        && d.keys().hasAll(['name', 'phone', 'locale', 'status', 'source', 'createdAt'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 60
+        && d.phone is string && d.phone.matches('^\\+?[0-9]{10,14}$')
+        && optionalString(d.get('email', null), 254)
+        && optionalString(d.get('notes', null), 1000)
+        && optionalString(d.get('service', null), 80)
+        && optionalString(d.get('page', null), 200)
+        && d.locale in ['ar', 'en']
+        && d.status == 'new'
+        && d.source == 'website'
+        && d.createdAt == request.time;
+    }
+
+    function isValidSubscriber(d, email) {
+      return d.keys().hasOnly(['email', 'locale', 'source', 'createdAt'])
+        && d.keys().hasAll(['email', 'locale', 'source', 'createdAt'])
+        && d.email is string
+        && d.email == email
+        && d.email.size() <= 254
+        && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$')
+        && d.locale in ['ar', 'en']
+        && d.source == 'website'
+        && d.createdAt == request.time;
+    }
+  }
+}

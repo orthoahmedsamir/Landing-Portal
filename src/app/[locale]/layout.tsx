@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Suspense } from "react";
+import { FirebaseAnalytics } from "@/components/analytics/FirebaseAnalytics";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { Footer } from "@/components/layout/Footer";
 import { localeDirection, routing } from "@/i18n/routing";
@@ -70,6 +72,10 @@ export default async function LocaleLayout({ children, params }: Props) {
           <Footer />
           <FloatingContact />
         </NextIntlClientProvider>
+        {/* Suspense: it reads the URL search params, which must not block static rendering. */}
+        <Suspense fallback={null}>
+          <FirebaseAnalytics />
+        </Suspense>
       </body>
     </html>
   );

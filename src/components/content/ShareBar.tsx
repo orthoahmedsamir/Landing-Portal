@@ -51,6 +51,8 @@ export function ShareBar({ title, className }: { title: string; className?: stri
       {links.map(({ key, Icon, href, color }) => (
         <a
           key={key}
+          data-track="share_click"
+          data-track-label={key}
           href={href}
           target={key === "email" ? undefined : "_blank"}
           rel="noopener noreferrer"
@@ -61,12 +63,14 @@ export function ShareBar({ title, className }: { title: string; className?: stri
           <Icon className="h-[18px] w-[18px]" />
         </a>
       ))}
-      <button type="button" onClick={copy} aria-label={copied ? t("copied") : t("copy")} title={t("copy")} className={cn(button, "text-navy-800")}>
+      <button type="button" data-track="share_click" data-track-label="copy" onClick={copy} aria-label={copied ? t("copied") : t("copy")} title={t("copy")} className={cn(button, "text-navy-800")}>
         {copied ? <CheckIcon className="h-[18px] w-[18px] text-primary-500" /> : <LinkIcon className="h-[18px] w-[18px]" />}
       </button>
       {canNativeShare && (
         <button
           type="button"
+          data-track="share_click"
+          data-track-label="native"
           onClick={() => navigator.share({ title, url }).catch(() => {})}
           aria-label={t("more")}
           title={t("more")}

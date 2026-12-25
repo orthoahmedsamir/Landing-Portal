@@ -23,6 +23,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       aria-label={t("switchTo")}
       title={t("switchTo")}
       disabled={pending}
+      data-track="language_switch"
+      data-track-label={next}
       onClick={() => startTransition(() => router.replace(pathname, { locale: next }))}
       className={cn(
         "inline-flex h-10 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white/20 disabled:opacity-60",

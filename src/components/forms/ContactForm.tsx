@@ -6,6 +6,7 @@ import { submitContact, type ContactFormState } from "@/app/actions/contact";
 import { usePathname } from "@/i18n/navigation";
 import { validateContact, type ContactField, type ContactFieldErrors } from "@/lib/contact-validation";
 import { cn } from "@/lib/cn";
+import { trackEvent } from "@/lib/firebase";
 import { AtIcon, CheckIcon, MobileIcon, UserIcon } from "../ui/icons";
 
 type Props = {
@@ -30,6 +31,11 @@ export function ContactForm({ title, subtitle, service, id, titleTone = "teal", 
   const [state, action, pending] = useActionState(submitContact, initialState);
   const [clientErrors, setClientErrors] = useState<ContactFieldErrors>({});
   const formRef = useRef<HTMLFormElement>(null);
+
+  // Analytics (PRD FR-9): one event per successful submission.
+  useEffect(() => {
+    if (state.status === "success") void trackEvent("form_submit", { form: service ? "booking" : "contact", service });
+  }, [state.status, service]);
   const headingId = `contact-form-title${service ? `-${service}` : ""}`;
 
   const serverErrors = state.status === "error" ? state.errors ?? {} : {};

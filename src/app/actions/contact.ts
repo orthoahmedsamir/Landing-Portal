@@ -1,11 +1,13 @@
 "use server";
 
+import { addDoc, collection, serverTimestamp } from "firebase/firestore/lite";
 import {
   normalizePhone,
   validateContact,
   type ContactFieldErrors,
   type ContactInput,
 } from "@/lib/contact-validation";
+import { COLLECTIONS, firestoreCode, getServerFirestore } from "@/lib/firestore-server";
 
 export type ContactFormState =
   | { status: "idle" }
@@ -21,11 +23,12 @@ export type ContactFormState =
 /**
  * Handles the contact / booking form (PRD FR-2, FR-13).
  *
- * Delivery: if CONTACT_WEBHOOK_URL is set, the submission is POSTed there as JSON
- * (e.g. an email service, Zapier/Make, or a CRM). Without it, development logs the
- * submission to the server console and production reports an error so leads are never
- * silently lost. TODO(PRD §12 #7): confirm where submissions should go.
- * TODO: add rate limiting / Turnstile before launch.
+ * Storage: each request is saved to Firestore (collection "contactRequests"), where the clinic
+ * reads it in the Firebase console. firestore.rules only allows creating well-formed documents.
+ * Notification (optional): if CONTACT_WEBHOOK_URL is set, the request is also POSTed there
+ * (e.g. Zapier/Make → email or WhatsApp to the clinic).
+ * The visitor only sees success once at least one of these worked, so leads are never silently lost.
+ * TODO: add rate limiting / App Check (reCAPTCHA) before launch to limit spam.
  */
 export async function submitContact(_prev: ContactFormState, formData: FormData): Promise<ContactFormState> {
   const get = (key: string) => String(formData.get(key) ?? "");
@@ -37,37 +40,57 @@ export async function submitContact(_prev: ContactFormState, formData: FormData)
   const errors = validateContact(input);
   if (Object.keys(errors).length > 0) return { status: "error", errors, values: input };
 
+  // Shape must match firestore.rules (validContact).
   const submission = {
     name: input.name.trim(),
     phone: normalizePhone(input.phone),
     email: input.email.trim() || null,
     notes: input.notes.trim() || null,
-    service: get("service") || null,
-    locale: get("locale") || "ar",
-    page: get("page") || null,
-    submittedAt: new Date().toISOString(),
+    service: get("service").slice(0, 80) || null,
+    locale: get("locale") === "en" ? "en" : "ar",
+    page: get("page").slice(0, 200) || null,
+    status: "new",
+    source: "website",
   };
 
+  const db = getServerFirestore();
   const webhook = process.env.CONTACT_WEBHOOK_URL;
-  if (!webhook) {
+  let saved = false;
+  let notified = false;
+
+  if (db) {
+    try {
+      await addDoc(collection(db, COLLECTIONS.contact), { ...submission, createdAt: serverTimestamp() });
+      saved = true;
+    } catch (err) {
+      console.error(`[contact] Firestore write failed (${firestoreCode(err) ?? "unknown"}):`, err);
+    }
+  }
+
+  if (webhook) {
+    try {
+      const res = await fetch(webhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...submission, submittedAt: new Date().toISOString() }),
+      });
+      if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+      notified = true;
+    } catch (err) {
+      console.error("[contact] webhook failed:", err);
+    }
+  }
+
+  if (saved || notified) return { status: "success" };
+
+  if (!db && !webhook) {
     if (process.env.NODE_ENV !== "production") {
-      console.info(`[contact] submission (no CONTACT_WEBHOOK_URL set): ${JSON.stringify(submission)}`);
+      console.info(`[contact] submission (no Firestore or webhook configured): ${JSON.stringify(submission)}`);
       return { status: "success" };
     }
-    console.error("[contact] CONTACT_WEBHOOK_URL is not configured");
+    console.error("[contact] neither Firestore nor CONTACT_WEBHOOK_URL is configured");
     return { status: "error", message: "notConfigured", values: input };
   }
 
-  try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(submission),
-    });
-    if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
-    return { status: "success" };
-  } catch (err) {
-    console.error("[contact] delivery failed:", err);
-    return { status: "error", message: "generic", values: input };
-  }
+  return { status: "error", message: "generic", values: input };
 }

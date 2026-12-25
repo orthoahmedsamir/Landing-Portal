@@ -1,9 +1,10 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { subscribeNewsletter, type NewsletterState } from "@/app/actions/newsletter";
 import { cn } from "@/lib/cn";
+import { trackEvent } from "@/lib/firebase";
 
 const initialState: NewsletterState = { status: "idle" };
 
@@ -12,6 +13,10 @@ export function NewsletterForm() {
   const t = useTranslations("newsletter");
   const locale = useLocale();
   const [state, action, pending] = useActionState(subscribeNewsletter, initialState);
+
+  useEffect(() => {
+    if (state.status === "success") void trackEvent("newsletter_subscribe");
+  }, [state.status]);
   const error = state.status === "error";
 
   if (state.status === "success") {
