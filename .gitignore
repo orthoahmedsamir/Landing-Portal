@@ -7,3 +7,7 @@ next-env.d.ts
 
 # Raw Figma exports (large); processed files live in public/images. Rebuild: node scripts/process-design-assets.mjs
 design-assets/
+
+# Firebase admin keys (never commit)
+*-firebase-adminsdk-*.json
+*service-account*.json

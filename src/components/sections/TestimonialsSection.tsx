@@ -1,5 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { getTestimonials } from "@/content/home";
+import { getRatings } from "@/content/ratings";
+import { RatingCard } from "../cards/RatingCard";
 import { Carousel } from "../ui/Carousel";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -9,7 +11,8 @@ import { VideoTestimonialCard } from "./VideoTestimonialCard";
 export async function TestimonialsSection() {
   const [t, locale] = await Promise.all([getTranslations("testimonials"), getLocale()]);
   const testimonials = getTestimonials(locale);
-  if (testimonials.length === 0) return null;
+  const ratings = await getRatings(locale);
+  if (testimonials.length === 0 && ratings.length === 0) return null;
 
   // play/rating keep their {name}/{rating} placeholders; the card fills them per item.
   const labels = { play: t.raw("play") as string, close: t("close"), rating: t.raw("rating") as string };
@@ -25,17 +28,37 @@ export async function TestimonialsSection() {
           echo={1}
           subtitle={t("subtitle")}
         />
-        <Carousel
-          className="mx-auto mt-10 max-w-[1000px]"
-          label={t("title")}
-          prevLabel={t("prev")}
-          nextLabel={t("next")}
-          itemClassName="w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
-        >
-          {testimonials.map((item) => (
-            <VideoTestimonialCard key={item.id} testimonial={item} labels={labels} />
-          ))}
-        </Carousel>
+        {testimonials.length > 0 && (
+          <Carousel
+            className="mx-auto mt-10 max-w-[1000px]"
+            label={t("title")}
+            prevLabel={t("prev")}
+            nextLabel={t("next")}
+            itemClassName="w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+          >
+            {testimonials.map((item) => (
+              <VideoTestimonialCard key={item.id} testimonial={item} labels={labels} />
+            ))}
+          </Carousel>
+        )}
+        {ratings.length > 0 && (
+          <Carousel
+            className="mx-auto mt-12 max-w-[1000px]"
+            label={t("reviews")}
+            prevLabel={t("prev")}
+            nextLabel={t("next")}
+            itemClassName="w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+          >
+            {ratings.map((item, i) => (
+              <RatingCard
+                key={item.id}
+                rating={item}
+                look={i % 2 === 0 ? "video" : "focus"}
+                labels={{ rating: labels.rating, readComment: t("readComment") }}
+              />
+            ))}
+          </Carousel>
+        )}
       </Container>
     </section>
   );

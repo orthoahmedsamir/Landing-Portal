@@ -32,6 +32,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Patient ratings shown on the website (patient, comment, rate, date). Public read-only.
+    match /ratings/{ratingId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

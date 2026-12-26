@@ -52,11 +52,8 @@ type TestimonialRecord = {
   poster: string | null;
 };
 
-const testimonials: TestimonialRecord[] = [
-  { id: "t1", name: { ar: "وليد إبراهيم", en: "Waleed Ibrahim" }, rating: 5, videoUrl: null, poster: "/images/testimonials/t1.webp" },
-  { id: "t2", name: { ar: "محمود خالد", en: "Mahmoud Khaled" }, rating: 5, videoUrl: null, poster: "/images/testimonials/t2.webp" },
-  { id: "t3", name: { ar: "مصطفى محمد", en: "Mostafa Mohamed" }, rating: 5, videoUrl: null, poster: "/images/testimonials/t3.webp" },
-];
+/** Real patient videos only — empty hides the video carousel (patient ratings come from Firestore). */
+const testimonials: TestimonialRecord[] = [];
 
 export type Testimonial = { id: string; name: string; rating: number; videoUrl: string | null; poster: string | null };
 

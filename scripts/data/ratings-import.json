@@ -1,0 +1,704 @@
+[
+  {
+    "id": "2",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 5,
+    "date": "2026-10-20T18:18:32+02:00",
+    "comment": {
+      "ar": "الدكتور شاطر جدا ومستمع جيد ومريح نفسيا",
+      "en": "The doctor is very skilled, a good listener, and puts you at ease."
+    }
+  },
+  {
+    "id": "3",
+    "patient": {
+      "ar": "خالد",
+      "en": "Khaled"
+    },
+    "rate": 5,
+    "date": "2026-09-29T17:05:52+02:00",
+    "comment": {
+      "ar": "إنساني.ودود ويهتم بالتفاصيل",
+      "en": "Humane, friendly, and pays attention to detail."
+    }
+  },
+  {
+    "id": "4",
+    "patient": {
+      "ar": "محمد",
+      "en": "Mohamed"
+    },
+    "rate": 5,
+    "date": "2026-09-29T11:51:32+02:00",
+    "comment": {
+      "ar": "دكتور ممتاز جدااا",
+      "en": "An excellent doctor!"
+    }
+  },
+  {
+    "id": "5",
+    "patient": {
+      "ar": "نعمة",
+      "en": "Neama"
+    },
+    "rate": 5,
+    "date": "2026-09-20T15:00:23+02:00",
+    "comment": {
+      "ar": "كويس، وأي حد عنده من أمراض العظام ممكن يروح عنده",
+      "en": "Good — anyone with a bone condition can go to him."
+    }
+  },
+  {
+    "id": "6",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 5,
+    "date": "2026-08-08T23:18:01+02:00",
+    "comment": {
+      "ar": "الدكتور جيد جدا ومستمع جيد ولكن وقت الانتظار طويل جدا اكثر من ساعتين ومكان انتظار المرضي صغير وغير مكيف",
+      "en": "The doctor is very good and a good listener, but the wait is very long — over two hours — and the waiting area is small and not air-conditioned."
+    }
+  },
+  {
+    "id": "7",
+    "patient": {
+      "ar": "نانسي",
+      "en": "Nancy"
+    },
+    "rate": 5,
+    "date": "2026-08-07T00:27:57+02:00",
+    "comment": {
+      "ar": "الانتظار طويل .. الافضل لو كل مريض عمد الحجز يعرف وقت تقريبي لدخوله",
+      "en": "The wait is long. It would be better if each patient got an approximate time for their turn when booking."
+    }
+  },
+  {
+    "id": "8",
+    "patient": {
+      "ar": "بثينة",
+      "en": "Bothaina"
+    },
+    "rate": 5,
+    "date": "2026-06-21T06:19:59+02:00",
+    "comment": {
+      "ar": "دكتور فوق الممتاز ما شاء الله مستمع جيد وشاطر جدا",
+      "en": "An outstanding doctor, mashallah — a good listener and very skilled."
+    }
+  },
+  {
+    "id": "9",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 5,
+    "date": "2026-02-07T06:19:23+02:00",
+    "comment": {
+      "ar": "دكتور ممتاز شاطر وفهم الحاله رغم أن الطفل صغير ولايتكلم",
+      "en": "An excellent, skilled doctor who understood the case even though the child is very young and can't talk yet."
+    }
+  },
+  {
+    "id": "10",
+    "patient": {
+      "ar": "سارة",
+      "en": "Sara"
+    },
+    "rate": 5,
+    "date": "2026-01-23T08:19:13+02:00",
+    "comment": {
+      "ar": "دكتور احمد سمير و مساعده في منتهى الاحترام",
+      "en": "Dr. Ahmed Samir and his assistant are extremely respectful."
+    }
+  },
+  {
+    "id": "11",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 3,
+    "date": "2026-01-17T18:35:09+02:00",
+    "comment": {
+      "ar": "الدكتور لم يشرح الحاله بطريقه كافيه",
+      "en": "The doctor didn't explain the condition clearly enough."
+    }
+  },
+  {
+    "id": "12",
+    "patient": {
+      "ar": "أمل",
+      "en": "Amal"
+    },
+    "rate": 5,
+    "date": "2025-10-10T14:42:12+02:00",
+    "comment": {
+      "ar": "دكتور خلوق جدا و ممتاز ربنا يباركله ومستمع جيد جدا للشكوى المرضية وعنده امانة ولو مش تخصصه بيرجع تمن الكشف للمريض ويرشحله الاخصائى المناسب ..حتى المساعد بيتعامل بهدوء حتى مع المرضى اللى بيخرجوا عن شعورهم ..جزاهم الله خيرا",
+      "en": "A very well-mannered and excellent doctor, God bless him. He listens carefully to your complaint and is honest — if it isn't his specialty, he refunds the consultation fee and recommends the right specialist. Even the assistant stays calm with patients who lose their temper. May God reward them."
+    }
+  },
+  {
+    "id": "13",
+    "patient": {
+      "ar": "منى",
+      "en": "Mona"
+    },
+    "rate": 5,
+    "date": "2025-09-14T21:55:40+02:00",
+    "comment": {
+      "ar": "شكرا دكتور احمد\nيارب العلاج اتحسن عليه\nجزاك الله كل خير",
+      "en": "Thank you, Dr. Ahmed.\nI hope I keep improving with the treatment.\nMay God reward you."
+    }
+  },
+  {
+    "id": "14",
+    "patient": {
+      "ar": "صبري",
+      "en": "Sabry"
+    },
+    "rate": 5,
+    "date": "2025-08-29T21:30:33+02:00",
+    "comment": {
+      "ar": "دكتور خطيير",
+      "en": "An amazing doctor."
+    }
+  },
+  {
+    "id": "15",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 4,
+    "date": "2025-06-03T15:00:01+02:00",
+    "comment": {
+      "ar": "الاستقبال صغير جداً والمرضى لا يجدون كراسي فيضطرون للوقوف\nالدكتور ممتاز ولكن يجب عليه عند التأخير في الوصول إلى العياده الاعتذار للمرضى",
+      "en": "The reception area is very small and patients have to stand because there aren't enough chairs.\nThe doctor is excellent, but he should apologize to patients when he arrives late to the clinic."
+    }
+  },
+  {
+    "id": "16",
+    "patient": {
+      "ar": "عبدالرحيم",
+      "en": "Abdelrahim"
+    },
+    "rate": 5,
+    "date": "2025-03-20T04:11:04+02:00",
+    "comment": {
+      "ar": "دكتور عبقري",
+      "en": "A brilliant doctor."
+    }
+  },
+  {
+    "id": "17",
+    "patient": {
+      "ar": "منصور",
+      "en": "Mansour"
+    },
+    "rate": 5,
+    "date": "2024-11-19T17:18:18+02:00",
+    "comment": {
+      "ar": "بكل صراحة الدكتور محترم وشاطر جدا وطريقة تعامله راقية يستاهل خمسة نجمات 👈🏻🌟🌟🌟🌟🌟",
+      "en": "Honestly, the doctor is respectful, very skilled, and has a refined manner. He deserves five stars 👈🏻🌟🌟🌟🌟🌟"
+    }
+  },
+  {
+    "id": "18",
+    "patient": {
+      "ar": "سلمى",
+      "en": "Salma"
+    },
+    "rate": 5,
+    "date": "2024-06-07T11:28:50+02:00",
+    "comment": {
+      "ar": "انتظرنا مدة وهذا بسبب إن حضرنا للعيادة قبل الموعد بنص ساعة خوفا منا للتأخر نظراً لمجيئنا من مدينة نصر. سعدنا بزيارتنا الأولى للعيادة",
+      "en": "We waited a while, but that's because we arrived half an hour early, worried about being late since we were coming from Nasr City. We were happy with our first visit to the clinic."
+    }
+  },
+  {
+    "id": "19",
+    "patient": {
+      "ar": "عوض",
+      "en": "Awad"
+    },
+    "rate": 4,
+    "date": "2024-05-19T12:09:13+02:00",
+    "comment": {
+      "ar": "الانتظار طويل",
+      "en": "The wait is long."
+    }
+  },
+  {
+    "id": "20",
+    "patient": {
+      "ar": "جميل",
+      "en": "Gamil"
+    },
+    "rate": 1,
+    "date": "2023-12-28T21:40:20+02:00",
+    "comment": {
+      "ar": "دكتور شاطر ومحترم مستمع ممتاز واخلاق عاليه الله يوفقه",
+      "en": "A skilled, respectful doctor, an excellent listener with high morals. May God grant him success."
+    }
+  },
+  {
+    "id": "21",
+    "patient": {
+      "ar": "منى",
+      "en": "Mona"
+    },
+    "rate": 5,
+    "date": "2023-12-10T01:03:46+02:00",
+    "comment": {
+      "ar": "دكتور ممتاز",
+      "en": "An excellent doctor."
+    }
+  },
+  {
+    "id": "22",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 5,
+    "date": "2023-09-20T11:41:54+02:00",
+    "comment": {
+      "ar": "دكتور محترم وامين. ولايعطي وصفات غير ضروريه",
+      "en": "A respectful and honest doctor who doesn't prescribe unnecessary medication."
+    }
+  },
+  {
+    "id": "23",
+    "patient": {
+      "ar": "محمد",
+      "en": "Mohamed"
+    },
+    "rate": 5,
+    "date": "2023-09-05T00:29:48+02:00",
+    "comment": {
+      "ar": "دكتور ممتاز ومستمع جيد ربنا يبارك فيه",
+      "en": "An excellent doctor and a good listener. God bless him."
+    }
+  },
+  {
+    "id": "24",
+    "patient": {
+      "ar": "أحمد",
+      "en": "Ahmed"
+    },
+    "rate": 5,
+    "date": "2023-07-17T05:49:38+02:00",
+    "comment": {
+      "ar": "من أفضل الأطباء الذين قابلتهم في مصر\nدكتور مهذب ومحترم ومهتم بصحه وسلامة المريض ومتواضع .\nمن الناحية العلمية: شاطر جدا ومركز ومتابع جيد\nومجتهد ، وله القدرة علي الشرح المريح.",
+      "en": "One of the best doctors I've met in Egypt.\nPolite, respectful, humble, and cares about the patient's health and safety.\nProfessionally: very skilled, focused, follows up well, hardworking, and explains things in a reassuring way."
+    }
+  },
+  {
+    "id": "25",
+    "patient": {
+      "ar": "أماني",
+      "en": "Amany"
+    },
+    "rate": 5,
+    "date": "2023-07-07T13:55:23+02:00",
+    "comment": {
+      "ar": "دكتور جيد جدًا ومستمع وخلوق",
+      "en": "A very good doctor — a good listener and well-mannered."
+    }
+  },
+  {
+    "id": "26",
+    "patient": {
+      "ar": "رحاب",
+      "en": "Rehab"
+    },
+    "rate": 4,
+    "date": "2023-06-23T20:24:15+02:00",
+    "comment": {
+      "ar": "مستوي جيد",
+      "en": "Good standard of care."
+    }
+  },
+  {
+    "id": "27",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 5,
+    "date": "2023-06-09T01:06:30+02:00",
+    "comment": {
+      "ar": "شخص ذو خلق و متعلم كويس و مستمع جيد",
+      "en": "A well-mannered, knowledgeable person and a good listener."
+    }
+  },
+  {
+    "id": "28",
+    "patient": {
+      "ar": "داليا",
+      "en": "Dalia"
+    },
+    "rate": 5,
+    "date": "2023-05-23T09:09:03+02:00",
+    "comment": {
+      "ar": "من اكتر الأطباء المحترمين الي عرفتهم\nمستمع فوق الوصف ومهتم جدا بالحاله ومش فارق معاه مدة الكشف وقمه في الاحترام",
+      "en": "One of the most respectful doctors I've known.\nAn exceptional listener who truly cares about the case, never rushes the consultation, and is the height of respect."
+    }
+  },
+  {
+    "id": "29",
+    "patient": {
+      "ar": "زينب",
+      "en": "Zeinab"
+    },
+    "rate": 5,
+    "date": "2026-12-25T07:37:48+02:00"
+  },
+  {
+    "id": "30",
+    "patient": {
+      "ar": "سمر",
+      "en": "Samar"
+    },
+    "rate": 5,
+    "date": "2026-12-16T23:06:27+02:00"
+  },
+  {
+    "id": "31",
+    "patient": {
+      "ar": "إيناس",
+      "en": "Enas"
+    },
+    "rate": 5,
+    "date": "2026-12-13T22:17:21+02:00"
+  },
+  {
+    "id": "32",
+    "patient": {
+      "ar": "حسام",
+      "en": "Hossam"
+    },
+    "rate": 4,
+    "date": "2026-12-06T15:45:47+02:00"
+  },
+  {
+    "id": "33",
+    "patient": {
+      "ar": "نيرفانا",
+      "en": "Nirvana"
+    },
+    "rate": 4,
+    "date": "2026-12-06T09:07:51+02:00"
+  },
+  {
+    "id": "34",
+    "patient": {
+      "ar": "تسنيم",
+      "en": "Tasneem"
+    },
+    "rate": 5,
+    "date": "2026-11-01T09:03:55+02:00"
+  },
+  {
+    "id": "35",
+    "patient": {
+      "ar": "محمد",
+      "en": "Mohamed"
+    },
+    "rate": 5,
+    "date": "2026-10-26T22:10:45+02:00"
+  },
+  {
+    "id": "36",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 4,
+    "date": "2026-08-01T10:21:33+02:00"
+  },
+  {
+    "id": "37",
+    "patient": {
+      "ar": "نوح",
+      "en": "Noah"
+    },
+    "rate": 5,
+    "date": "2026-07-12T02:01:56+02:00"
+  },
+  {
+    "id": "38",
+    "patient": {
+      "ar": "نور",
+      "en": "Nour"
+    },
+    "rate": 5,
+    "date": "2026-07-05T01:03:39+02:00"
+  },
+  {
+    "id": "39",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 5,
+    "date": "2026-06-05T22:25:50+02:00"
+  },
+  {
+    "id": "40",
+    "patient": {
+      "ar": "سلمى",
+      "en": "Salma"
+    },
+    "rate": 5,
+    "date": "2026-05-05T01:20:01+02:00"
+  },
+  {
+    "id": "41",
+    "patient": {
+      "ar": "حامد",
+      "en": "Hamed"
+    },
+    "rate": 5,
+    "date": "2026-04-23T21:06:16+02:00"
+  },
+  {
+    "id": "42",
+    "patient": {
+      "ar": "أحمد",
+      "en": "Ahmed"
+    },
+    "rate": 5,
+    "date": "2026-03-29T17:56:59+02:00"
+  },
+  {
+    "id": "43",
+    "patient": {
+      "ar": "نور",
+      "en": "Nour"
+    },
+    "rate": 5,
+    "date": "2026-03-17T15:56:34+02:00"
+  },
+  {
+    "id": "44",
+    "patient": {
+      "ar": "مؤمن",
+      "en": "Moamen"
+    },
+    "rate": 3,
+    "date": "2026-03-04T16:54:47+02:00"
+  },
+  {
+    "id": "45",
+    "patient": {
+      "ar": "زهراء",
+      "en": "Zahraa"
+    },
+    "rate": 5,
+    "date": "2026-02-03T23:31:58+02:00"
+  },
+  {
+    "id": "46",
+    "patient": {
+      "ar": "سامية",
+      "en": "Samia"
+    },
+    "rate": 4,
+    "date": "2026-01-09T09:10:26+02:00"
+  },
+  {
+    "id": "47",
+    "patient": {
+      "ar": "إخلاص",
+      "en": "Ekhlas"
+    },
+    "rate": 5,
+    "date": "2025-08-15T14:12:59+02:00"
+  },
+  {
+    "id": "48",
+    "patient": {
+      "ar": "مدام د.",
+      "en": "Madam D."
+    },
+    "rate": 5,
+    "date": "2025-03-28T00:11:44+02:00"
+  },
+  {
+    "id": "49",
+    "patient": {
+      "ar": "روكا",
+      "en": "Roka"
+    },
+    "rate": 5,
+    "date": "2024-09-08T23:12:34+02:00"
+  },
+  {
+    "id": "50",
+    "patient": {
+      "ar": "نعمات",
+      "en": "Neamat"
+    },
+    "rate": 5,
+    "date": "2024-06-25T12:34:59+02:00"
+  },
+  {
+    "id": "51",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 1,
+    "date": "2024-05-06T23:15:36+02:00"
+  },
+  {
+    "id": "52",
+    "patient": {
+      "ar": "محمد",
+      "en": "Muhammad"
+    },
+    "rate": 5,
+    "date": "2024-04-19T13:18:03+02:00"
+  },
+  {
+    "id": "53",
+    "patient": {
+      "ar": "أم ع.",
+      "en": "Umm A."
+    },
+    "rate": 5,
+    "date": "2024-04-15T22:14:56+02:00"
+  },
+  {
+    "id": "54",
+    "patient": {
+      "ar": "نعمات",
+      "en": "Neamat"
+    },
+    "rate": 5,
+    "date": "2024-02-06T02:27:37+02:00"
+  },
+  {
+    "id": "55",
+    "patient": {
+      "ar": "محمود",
+      "en": "Mahmoud"
+    },
+    "rate": 4,
+    "date": "2024-01-21T02:01:17+02:00"
+  },
+  {
+    "id": "56",
+    "patient": {
+      "ar": "دينا",
+      "en": "Dina"
+    },
+    "rate": 5,
+    "date": "2024-01-13T23:22:20+02:00"
+  },
+  {
+    "id": "57",
+    "patient": {
+      "ar": "عبدالله",
+      "en": "Abdullah"
+    },
+    "rate": 5,
+    "date": "2023-10-17T05:21:04+02:00"
+  },
+  {
+    "id": "58",
+    "patient": {
+      "ar": "خالد",
+      "en": "Khaled"
+    },
+    "rate": 5,
+    "date": "2023-09-14T22:45:52+02:00"
+  },
+  {
+    "id": "59",
+    "patient": {
+      "ar": "المعتصم",
+      "en": "Elmoatasem"
+    },
+    "rate": 5,
+    "date": "2023-08-28T23:17:33+02:00"
+  },
+  {
+    "id": "60",
+    "patient": {
+      "ar": "عبدالرحمن",
+      "en": "Abdelrahman"
+    },
+    "rate": 5,
+    "date": "2023-08-28T20:47:05+02:00"
+  },
+  {
+    "id": "61",
+    "patient": {
+      "ar": "إليزابيث",
+      "en": "Elizabeth"
+    },
+    "rate": 5,
+    "date": "2023-07-30T19:28:22+02:00"
+  },
+  {
+    "id": "62",
+    "patient": {
+      "ar": "نجلاء",
+      "en": "Naglaa"
+    },
+    "rate": 5,
+    "date": "2023-07-18T16:05:16+02:00"
+  },
+  {
+    "id": "63",
+    "patient": {
+      "ar": "ناصر",
+      "en": "Nasser"
+    },
+    "rate": 5,
+    "date": "2023-07-10T14:25:57+02:00"
+  },
+  {
+    "id": "64",
+    "patient": {
+      "ar": "ندى",
+      "en": "Nada"
+    },
+    "rate": 5,
+    "date": "2023-07-09T19:18:16+02:00"
+  },
+  {
+    "id": "65",
+    "patient": {
+      "ar": "عائشة",
+      "en": "Aisha"
+    },
+    "rate": 5,
+    "date": "2023-06-09T00:02:38+02:00"
+  },
+  {
+    "id": "66",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 5,
+    "date": "2023-04-16T11:56:53+02:00"
+  },
+  {
+    "id": "67",
+    "patient": {
+      "ar": "زائر",
+      "en": "Visitor"
+    },
+    "rate": 5,
+    "date": "2023-04-07T23:09:00+02:00"
+  }
+]

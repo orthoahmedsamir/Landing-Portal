@@ -284,7 +284,9 @@
     "close": "Close video",
     "rating": "Rated {rating} out of 5",
     "prev": "Previous review",
-    "next": "Next review"
+    "next": "Next review",
+    "reviews": "Patient ratings",
+    "readComment": "Hover to read the review"
   },
   "partners": {
     "title": "Trusted by leading hospitals and medical centres"
