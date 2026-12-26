@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+/* "Open" state of an interactive card (RatingCard): hovered, focused, or highlighted by an
+   auto-playing <Carousel highlight> (which sets data-active on the slide). Use as card-open:… */
+@custom-variant card-open {
+  &:is(:where(.group):hover *) {
+    @slot;
+  }
+  &:is(:where(.group):focus *) {
+    @slot;
+  }
+  &:is(:where([data-active]) *) {
+    @slot;
+  }
+}
+
 /*
  * Design tokens (PRD §2.1). Base values read from the Figma file:
  * teal #349494, headings/navy #1A3342, body text #577080 ("Color4").

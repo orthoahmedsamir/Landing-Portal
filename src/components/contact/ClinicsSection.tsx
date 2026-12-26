@@ -29,6 +29,7 @@ export async function ClinicsSection({ showEyebrow = true }: { showEyebrow?: boo
         prevLabel={t("prev")}
         nextLabel={t("next")}
         itemClassName="w-full sm:w-[calc((100%-1.5rem)/2)]"
+        autoPlay={5000}
       >
         {clinics.map((c) => (
           <ClinicCard key={c.id} clinic={c} mapLabel={t("openMap", { name: c.name })} />

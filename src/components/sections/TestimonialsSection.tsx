@@ -45,6 +45,8 @@ export async function TestimonialsSection() {
           <Carousel
             className="mx-auto mt-12 max-w-[1000px]"
             label={t("reviews")}
+            autoPlay={4000}
+            highlight
             prevLabel={t("prev")}
             nextLabel={t("next")}
             itemClassName="w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"

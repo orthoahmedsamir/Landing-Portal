@@ -1,9 +1,9 @@
 import { cn } from "@/lib/cn";
 import { Button } from "../ui/Button";
-import { DesignIcon } from "../ui/DesignIcon";
+import { AnimatedIcon } from "../ui/AnimatedIcon";
 
 type Props = {
-  /** Figma icon name in public/images/icons (e.g. "help-form"). */
+  /** Animated icon name: needs <name>.gif and <name>-still.webp in public/images/icons (e.g. "help-form"). */
   icon: string;
   title: string;
   description: string;
@@ -23,7 +23,7 @@ export function ActionCard({ icon, title, description, cta, tone, className }: P
       )}
     >
       <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-white shadow-md">
-        <DesignIcon name={icon} className="h-9 w-9" />
+        <AnimatedIcon name={icon} size={112} className="h-9 w-9" />
       </span>
       <h3 className="mt-4 text-lg font-bold">{title}</h3>
       <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/85">{description}</p>
