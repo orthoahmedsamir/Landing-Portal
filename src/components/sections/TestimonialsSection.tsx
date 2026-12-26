@@ -53,7 +53,7 @@ export async function TestimonialsSection() {
               <RatingCard
                 key={item.id}
                 rating={item}
-                look={i % 2 === 0 ? "video" : "focus"}
+                index={i}
                 labels={{ rating: labels.rating, readComment: t("readComment") }}
               />
             ))}

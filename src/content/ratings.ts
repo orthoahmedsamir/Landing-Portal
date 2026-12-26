@@ -11,7 +11,7 @@ import { pick, type Localized } from "./types";
  *   comment   { ar, en }   review text (or a plain string)                  — optional
  *   rate      number 1–5   ("rating" is accepted too)
  *   date      timestamp    when the review was written                     — optional
- * Newest first. Reviews without a patient name or a valid rate are skipped. Refreshed every 5 minutes.
+ * Newest first. Reviews without a patient name or a valid rate are skipped. Refreshed every minute.
  */
 type Text = Localized<string>;
 
@@ -75,7 +75,7 @@ async function loadRatings(): Promise<RatingRecord[]> {
   }
 }
 
-const getRatingRecords = unstable_cache(loadRatings, ["ratings", "v1"], { revalidate: 300, tags: ["ratings"] });
+const getRatingRecords = unstable_cache(loadRatings, ["ratings", "v1"], { revalidate: 60, tags: ["ratings"] });
 
 export async function getRatings(locale: string): Promise<RatingView[]> {
   const records = await getRatingRecords();

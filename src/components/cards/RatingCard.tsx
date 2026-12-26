@@ -9,20 +9,27 @@ import { StarIcon } from "../ui/icons";
 type Labels = { rating: string; readComment: string };
 
 /**
- * Two looks, alternated by the section:
+ * Three looks, repeated in order by the section (see RATING_LOOK_CYCLE):
+ *  - "summary": overall-score graphic; on hover it sharpens and zooms in.
  *  - "video": phone photo; on hover a five-stars clip fades in and plays over it.
  *  - "focus": handwritten-note photo; on hover the photo sharpens and zooms in.
- * Both slide the comment up from the bottom, pushing the name and stars up with it. Hover on
+ * All slide the comment up from the bottom, pushing the name and stars up with it. Hover on
  * desktop; focus (tap / keyboard) elsewhere.
  */
 const LOOKS = {
+  summary: { image: "/images/testimonials/rating-summary.webp", video: null },
   video: { image: "/images/testimonials/t3.webp", video: "/videos/rating-stars.mp4" },
   focus: { image: "/images/testimonials/t2.webp", video: null },
 } as const;
 
-export type RatingLook = keyof typeof LOOKS;
+type RatingLook = keyof typeof LOOKS;
 
-export function RatingCard({ rating, labels, look }: { rating: RatingView; labels: Labels; look: RatingLook }) {
+/** Card looks in carousel order; the pattern repeats for every three ratings. */
+const LOOK_CYCLE: readonly RatingLook[] = ["summary", "video", "focus"];
+
+/** `index` is the card's position in the carousel; it picks the look from LOOK_CYCLE. */
+export function RatingCard({ rating, labels, index }: { rating: RatingView; labels: Labels; index: number }) {
+  const look = LOOK_CYCLE[index % LOOK_CYCLE.length];
   const { patient, comment, rate, date } = rating;
   const { image, video } = LOOKS[look];
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -56,8 +63,8 @@ export function RatingCard({ rating, labels, look }: { rating: RatingView; label
         sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 78vw"
         className={cn(
           "-z-10 object-cover transition-[scale,filter] duration-700 ease-out motion-reduce:transition-none",
-          look === "focus"
-            ? "scale-100 blur-[2px] brightness-90 group-hover:scale-110 group-hover:blur-none group-hover:brightness-100 group-focus:scale-110 group-focus:blur-none group-focus:brightness-100"
+          !video
+            ?"scale-100 blur-[2px] brightness-90 group-hover:scale-110 group-hover:blur-none group-hover:brightness-100 group-focus:scale-110 group-focus:blur-none group-focus:brightness-100"
             : "group-hover:scale-105 group-focus:scale-105",
         )}
       />

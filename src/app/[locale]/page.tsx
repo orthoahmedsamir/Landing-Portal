@@ -10,6 +10,9 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 
+/** Rebuild every minute so Firestore rating changes show up quickly (the layout default is 5 minutes). */
+export const revalidate = 60;
+
 /** Home (PRD §4.1) — sections in the design's order. */
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
