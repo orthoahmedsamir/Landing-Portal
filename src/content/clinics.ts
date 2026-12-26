@@ -13,6 +13,9 @@ import { pick, type Localized } from "./types";
  *   contact       [ "0111 599 3974", "16370" ]   phone numbers / hotlines        — optional
  *   location      map link (Google Maps, Bing…)  ("map" is accepted too)         — optional
  *   order         number, lowest first                                          — optional
+ *   logo          image URL (Firebase Storage)                                  — optional
+ *   link          clinic website                                                — optional
+ * Clinics with both a logo and a link also appear in the "trusted by" partners strip.
  * Fields nested inside "title" by mistake are also picked up. Refreshed every 5 minutes.
  */
 type Text = Localized<string>;
@@ -25,6 +28,8 @@ export type ClinicRecord = {
   appointments: Lines | null;
   phones: string[];
   mapUrl: string | null;
+  logo: string | null;
+  link: string | null;
   order: number;
 };
 
@@ -81,6 +86,12 @@ function cleanUrl(v: unknown): string | null {
   }
 }
 
+/** An http(s) URL kept as-is (signed Storage links need their query string). */
+function httpUrl(v: unknown): string | null {
+  const s = str(v);
+  return s && /^https?:\/\//i.test(s) ? s : null;
+}
+
 /** "0111 599 3974" → tel:+201115993974; "16370" (hotline) → tel:16370. */
 export function phoneHref(raw: string): string {
   const digits = raw.replace(/[^\d+]/g, "");
@@ -94,7 +105,8 @@ export function parseClinic(id: string, raw: Record<string, unknown>): ClinicRec
   const field = (name: string) => d[name] ?? title[name];
   const name = localizedText(d.title) ?? localizedText(d.name);
   if (!name) return null;
-  const contact = field("contact");
+  // "contact" is the documented name; also accept common variants typed in the console.
+  const contact = field("contact") ?? field("contacts") ?? field("phones") ?? field("phone");
   return {
     id,
     name,
@@ -102,6 +114,8 @@ export function parseClinic(id: string, raw: Record<string, unknown>): ClinicRec
     appointments: localizedLines(field("appointments")),
     phones: (Array.isArray(contact) ? contact : [contact]).map(str).filter((s): s is string => Boolean(s)),
     mapUrl: cleanUrl(field("location") ?? field("map")),
+    logo: httpUrl(field("logo")),
+    link: httpUrl(field("link") ?? field("website") ?? field("url")),
     order: typeof d.order === "number" ? d.order : Number.MAX_SAFE_INTEGER,
   };
 }
@@ -115,6 +129,8 @@ const fallback: ClinicRecord[] = [
     appointments: null,
     phones: ["0111 599 3974"],
     mapUrl: "https://www.google.com/maps/place/481+King+Faisal+St,+Al+Omraneyah+Al+Gharbeyah,+El+Omraniya,+Cairo+Governorate+3546350/@30.0138402,31.2009551,17z",
+    logo: null,
+    link: null,
     order: 1,
   },
   {
@@ -127,6 +143,8 @@ const fallback: ClinicRecord[] = [
     appointments: null,
     phones: ["16370"],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Dar+Al+Fouad+Hospital+6th+of+October",
+    logo: null,
+    link: null,
     order: 2,
   },
   {
@@ -136,6 +154,8 @@ const fallback: ClinicRecord[] = [
     appointments: null,
     phones: ["16010"],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Misr+International+Hospital+Dokki",
+    logo: null,
+    link: null,
     order: 3,
   },
 ];
@@ -156,7 +176,7 @@ async function loadClinics(): Promise<ClinicRecord[]> {
   }
 }
 
-const getClinicRecords = unstable_cache(loadClinics, ["clinic-info", "v2"], { revalidate: 300, tags: ["clinic-info"] });
+const getClinicRecords = unstable_cache(loadClinics, ["clinic-info", "v4"], { revalidate: 300, tags: ["clinic-info"] });
 
 export async function getClinics(locale: string): Promise<ClinicView[]> {
   const records = await getClinicRecords();
@@ -168,4 +188,12 @@ export async function getClinics(locale: string): Promise<ClinicView[]> {
     phones: c.phones.map((p) => ({ display: p, href: phoneHref(p) })),
     mapUrl: c.mapUrl,
   }));
+}
+
+/** Clinics with both a logo and a website, for the partners strip. Caption is the title in the page language. */
+export async function getClinicPartners(locale: string): Promise<{ id: string; caption: string; logo: string; url: string }[]> {
+  const records = await getClinicRecords();
+  return records.flatMap((c) =>
+    c.logo && c.link ? [{ id: c.id, caption: pick(c.name, locale), logo: c.logo, url: c.link }] : [],
+  );
 }

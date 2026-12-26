@@ -1,7 +1,8 @@
+import { Fragment } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getClinics, type ClinicView } from "@/content/clinics";
 import { Carousel } from "../ui/Carousel";
-import { DesignIcon } from "../ui/DesignIcon";
+import { AnimatedIcon } from "../ui/AnimatedIcon";
 import { CalendarIcon, MapPinIcon, PhoneIcon } from "../ui/icons";
 import { NotchedCard } from "../ui/NotchedCard";
 import { SectionHeading } from "../ui/SectionHeading";
@@ -47,13 +48,13 @@ function ClinicCard({ clinic, mapLabel }: { clinic: ClinicView; mapLabel: string
     <NotchedCard href={mapUrl} external label={mapLabel} surfaceClassName="p-5 pb-6">
       <div className="flex items-center gap-3">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
-          <DesignIcon name="location-pin" className="h-7 w-7" />
+          <AnimatedIcon name="location-pin" size={112} className="h-7 w-7" />
         </span>
         <h3 className="text-base font-bold leading-snug text-ink sm:text-lg">{clinic.name}</h3>
       </div>
       <hr className="my-4 border-primary-200/70" />
-      {/* pe-12 keeps the last line clear of the corner arrow */}
-      <ul className="space-y-2.5 pe-12 text-sm leading-relaxed text-ink/80">
+      {/* Only the last line sits beside the corner arrow, so only it needs pe-12; the address gets the full width. */}
+      <ul className="space-y-2.5 text-sm leading-relaxed text-ink/80 [&>li:last-child]:pe-12">
         {clinic.address && (
           <li className="flex items-start gap-2">
             <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-500" />
@@ -70,11 +71,18 @@ function ClinicCard({ clinic, mapLabel }: { clinic: ClinicView; mapLabel: string
           <li className="flex items-start gap-2">
             <PhoneIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary-500" />
             <span className="flex flex-wrap gap-x-3 gap-y-1">
-              {clinic.phones.map((p) => (
-                // pointer-events-auto: tappable even though the card body passes clicks to the map link
-                <a key={p.href} href={p.href} dir="ltr" className="pointer-events-auto font-semibold text-ink hover:text-primary-600">
-                  {p.display}
-                </a>
+              {clinic.phones.map((p, i) => (
+                <Fragment key={p.href}>
+                  {i > 0 && (
+                    <span aria-hidden="true" className="text-ink/40">
+                      -
+                    </span>
+                  )}
+                  {/* pointer-events-auto: tappable even though the card body passes clicks to the map link */}
+                  <a href={p.href} dir="ltr" className="pointer-events-auto font-semibold text-ink hover:text-primary-600">
+                    {p.display}
+                  </a>
+                </Fragment>
               ))}
             </span>
           </li>

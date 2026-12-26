@@ -53,7 +53,8 @@ export function Carousel({ label, prevLabel, nextLabel, itemClassName, tone = "l
     if (!el) return;
     const first = el.firstElementChild as HTMLElement | null;
     const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-    const distance = (first?.offsetWidth ?? el.clientWidth) + gap;
+    // Exact (fractional) card width — offsetWidth rounds, which drifts by a pixel per card.
+    const distance = (first ? first.getBoundingClientRect().width : el.clientWidth) + gap;
     const rtl = getComputedStyle(el).direction === "rtl";
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // Scroll to an exact slide position (not a relative scrollBy), so snapping can't cut it short.
