@@ -11,3 +11,6 @@ design-assets/
 # Firebase admin keys (never commit)
 *-firebase-adminsdk-*.json
 *service-account*.json
+
+# Facebook post images downloaded by scripts/fetch-facebook-posts.mjs (uploaded to Firebase Storage by import-blogs.mjs)
+scripts/data/blogs-images/

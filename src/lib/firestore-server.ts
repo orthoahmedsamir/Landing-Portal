@@ -3,6 +3,8 @@ import "server-only";
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getFirestore, type Firestore } from "firebase/firestore/lite";
 
+export { normalizeKeys } from "./normalize-keys";
+
 /**
  * Firestore access for server actions (contact + newsletter forms).
  *
@@ -32,14 +34,6 @@ export const COLLECTIONS = {
   contact: "contactRequests",
   newsletter: "newsletterSubscribers",
 } as const;
-
-/**
- * Field names typed in the Firebase console can pick up stray spaces or capitals ("appointments ").
- * Returns a copy keyed by trimmed, lower-cased names (one level deep).
- */
-export function normalizeKeys(data: Record<string, unknown>): Record<string, unknown> {
-  return Object.fromEntries(Object.entries(data).map(([k, v]) => [k.trim().toLowerCase(), v]));
-}
 
 /** Firestore error code, if the error came from Firestore. */
 export function firestoreCode(err: unknown): string | undefined {

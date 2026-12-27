@@ -1,14 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { getConferences } from "@/content/home";
+import { getConferences } from "@/content/achievements";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Swirls } from "../ui/Swirls";
 import { ConferencesTabs } from "./ConferencesTabs";
 
-/** "Medical conferences" dark band (PRD §5.8). */
+/** "Medical conferences" dark band (PRD §5.8). Conferences come from Firestore; a card opens its photo gallery. */
 export async function ConferencesSection() {
   const [t, locale] = await Promise.all([getTranslations("conferences"), getLocale()]);
-  const conferences = getConferences(locale);
+  const conferences = await getConferences(locale);
   if (conferences.length === 0) return null;
 
   return (
@@ -24,6 +24,16 @@ export async function ConferencesSection() {
               carousel: t("title"),
               prev: t("prev"),
               next: t("next"),
+              open: t.raw("gallery.open") as string,
+              view: t("gallery.view"),
+              gallery: {
+                close: t("gallery.close"),
+                prev: t("gallery.prev"),
+                next: t("gallery.next"),
+                counter: t.raw("gallery.counter") as string,
+                thumbnails: t("gallery.thumbnails"),
+                photoAlt: t.raw("gallery.photoAlt") as string,
+              },
             }}
           />
         </Container>

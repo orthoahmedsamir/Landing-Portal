@@ -274,7 +274,17 @@
       "international": "International conferences"
     },
     "prev": "Previous conference",
-    "next": "Next conference"
+    "next": "Next conference",
+    "gallery": {
+      "view": "View gallery",
+      "open": "View photos of {title}",
+      "close": "Close gallery",
+      "prev": "Previous photo",
+      "next": "Next photo",
+      "counter": "{current} of {total}",
+      "thumbnails": "Conference photos",
+      "photoAlt": "{title} — photo {n}"
+    }
   },
   "testimonials": {
     "eyebrow": "Patient reviews",

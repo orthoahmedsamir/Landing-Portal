@@ -2,46 +2,10 @@ import { pick, type Localized } from "./types";
 
 /**
  * Data for the Home "proof" sections (PRD §5.8–5.10).
- * TODO(PRD §12 #4–6): everything here is placeholder content taken from the designs —
- * conference titles, patient names and partner logos must come from the client
- * (patient videos also need written consent).
+ * TODO(PRD §12 #5–6): everything here is placeholder content taken from the designs —
+ * patient names and partner logos must come from the client (patient videos also need written consent).
+ * Conferences come from Firestore (src/content/achievements.ts).
  */
-
-export type ConferenceType = "local" | "international";
-
-type ConferenceRecord = {
-  id: string;
-  title: Localized<string>;
-  type: ConferenceType;
-  image: string | null;
-};
-
-const conferences: ConferenceRecord[] = [
-  {
-    id: "middle-east-foot-ankle",
-    title: { ar: "مؤتمر الشرق الأوسط للقدم والكاحل", en: "Middle East Foot & Ankle Conference" },
-    type: "international",
-    image: "/images/conferences/middle-east-foot-ankle.webp",
-  },
-  {
-    id: "european-orthopedics",
-    title: { ar: "المؤتمر الأوروبي لجراحة العظام والإصابات", en: "European Congress of Orthopedics & Trauma" },
-    type: "international",
-    image: "/images/conferences/european-orthopedics.webp",
-  },
-  {
-    id: "international-orthopedics",
-    title: { ar: "المؤتمر الدولي لجراحة العظام", en: "International Orthopedic Surgery Conference" },
-    type: "international",
-    image: "/images/conferences/international-orthopedics.webp",
-  },
-];
-
-export type Conference = { id: string; title: string; type: ConferenceType; image: string | null };
-
-export function getConferences(locale: string): Conference[] {
-  return conferences.map((c) => ({ id: c.id, title: pick(c.title, locale), type: c.type, image: c.image }));
-}
 
 type TestimonialRecord = {
   id: string;

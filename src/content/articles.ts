@@ -158,6 +158,9 @@ export type ArticleSummary = {
   excerpt: string;
   coverImage: string | null;
   publishedAt: string;
+  /** Where the card links: the article page, or the original Facebook post for imported blogs. */
+  href: string;
+  external?: boolean;
 };
 
 export type ArticleDetail = ArticleSummary & { body: Block[]; views: number };
@@ -173,6 +176,7 @@ function summary(a: ArticleRecord, locale: string): ArticleSummary {
     excerpt: pick(a.excerpt, locale),
     coverImage: a.coverImage,
     publishedAt: a.publishedAt,
+    href: `/articles/${a.slug}`,
   };
 }
 

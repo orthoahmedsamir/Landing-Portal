@@ -6,6 +6,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { Container } from "@/components/ui/Container";
 import { getArticles } from "@/content/articles";
+import { getBlogs } from "@/content/blogs";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -23,7 +24,9 @@ export default async function ArticlesPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const articles = getArticles(locale);
+  // Facebook blogs from Firestore; the built-in articles until any are imported.
+  const blogs = await getBlogs(locale);
+  const articles = blogs.length > 0 ? blogs : getArticles(locale);
 
   // Pagination (PRD FR-5) is added once there are more than 9 articles.
   return (
@@ -35,7 +38,7 @@ export default async function ArticlesPage({ params }: Props) {
         ) : (
           <CardGrid>
             {articles.map((a) => (
-              <li key={a.slug}>
+              <li key={a.href}>
                 <ArticleCard article={a} />
               </li>
             ))}

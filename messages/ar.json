@@ -274,7 +274,17 @@
       "international": "المؤتمرات الدولية"
     },
     "prev": "المؤتمر السابق",
-    "next": "المؤتمر التالي"
+    "next": "المؤتمر التالي",
+    "gallery": {
+      "view": "عرض المعرض",
+      "open": "عرض صور {title}",
+      "close": "إغلاق المعرض",
+      "prev": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "counter": "{current} من {total}",
+      "thumbnails": "صور المؤتمر",
+      "photoAlt": "{title} — صورة {n}"
+    }
   },
   "testimonials": {
     "eyebrow": "آراء العملاء",

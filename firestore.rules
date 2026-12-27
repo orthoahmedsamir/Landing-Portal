@@ -38,6 +38,19 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Conferences / achievements shown on the website (title, cover image, photo gallery). Public read-only.
+    match /achivments/{achievementId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Blog posts imported from the clinic's Facebook page (title, content, images, facebookUrl, date).
+    // Public read-only; written by scripts/import-blogs.mjs with an admin key.
+    match /blogs/{blogId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;
