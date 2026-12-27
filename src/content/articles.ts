@@ -158,9 +158,10 @@ export type ArticleSummary = {
   excerpt: string;
   coverImage: string | null;
   publishedAt: string;
-  /** Where the card links: the article page, or the original Facebook post for imported blogs. */
+  /** The details page the card links to. */
   href: string;
-  external?: boolean;
+  /** Imported Facebook video posts get a play badge on the card. */
+  type?: "video" | "content";
 };
 
 export type ArticleDetail = ArticleSummary & { body: Block[]; views: number };

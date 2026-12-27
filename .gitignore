@@ -14,3 +14,4 @@ design-assets/
 
 # Facebook post images downloaded by scripts/fetch-facebook-posts.mjs (uploaded to Firebase Storage by import-blogs.mjs)
 scripts/data/blogs-images/
+scripts/data/fb-raw.json

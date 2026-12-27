@@ -4,20 +4,25 @@ import { collection, getDocs, Timestamp } from "firebase/firestore/lite";
 import { unstable_cache } from "next/cache";
 import { getServerFirestore, normalizeKeys } from "@/lib/firestore-server";
 import type { ArticleSummary } from "./articles";
-import { pick, type Localized } from "./types";
+import { pick, type Block, type Localized } from "./types";
 
 /**
  * Blog posts imported from the clinic's Facebook page — collection "blogs", one document per post
  * (document id = Facebook post id). Written by scripts/import-blogs.mjs, editable in the console:
+ *   type         "video" | "content"   video: the cover gets a play button that opens the Facebook post
+ *                                      — optional, default "content"
  *   title        { ar, en }   (or a plain string)
  *   content      { ar, en }   post text (or a plain string)
  *   images       string[]     photo URLs; the first is the card cover ("image" string accepted too)
- *   facebookUrl  string       original post — cards link here                       — optional
+ *   facebookUrl  string       original post, shown as a reference on the details page — optional
  *   date         timestamp    posted on                                              — optional
  * Newest first. Posts without a title or a photo are skipped. Refreshed every minute.
  */
+export type BlogType = "video" | "content";
+
 type BlogRecord = {
   id: string;
+  type: BlogType;
   title: Localized<string>;
   content: Localized<string>;
   images: string[];
@@ -59,6 +64,7 @@ export function parseBlog(id: string, raw: Record<string, unknown>): BlogRecord 
   const fb = httpsUrl(d.facebookurl);
   return {
     id,
+    type: str(d.type)?.toLowerCase() === "video" ? "video" : "content",
     title,
     content: localizedText(d.content) ?? { ar: "", en: "" },
     images,
@@ -82,7 +88,7 @@ async function loadBlogs(): Promise<BlogRecord[]> {
   }
 }
 
-const getBlogRecords = unstable_cache(loadBlogs, ["blogs", "v1"], { revalidate: 60, tags: ["blogs"] });
+const getBlogRecords = unstable_cache(loadBlogs, ["blogs", "v2"], { revalidate: 60, tags: ["blogs"] });
 
 /** Post text minus the line used as the title, so the card excerpt doesn't repeat it. */
 function excerpt(content: string, title: string): string {
@@ -91,7 +97,7 @@ function excerpt(content: string, title: string): string {
   return text.replace(/#\S+/g, "").replace(/\s+/g, " ").trim() || content.replace(/\s+/g, " ").trim();
 }
 
-/** Facebook blogs as article cards (linking out to the post), newest first. */
+/** Facebook blogs as article cards (linking to their details page), newest first. */
 export async function getBlogs(locale: string, opts: { limit?: number } = {}): Promise<ArticleSummary[]> {
   const records = await getBlogRecords();
   return records.slice(0, opts.limit ?? Infinity).map((b) => {
@@ -102,8 +108,58 @@ export async function getBlogs(locale: string, opts: { limit?: number } = {}): P
       excerpt: excerpt(pick(b.content, locale), title),
       coverImage: b.images[0],
       publishedAt: b.date ?? "",
-      href: b.facebookUrl ?? FACEBOOK_PAGE,
-      external: true,
+      href: `/articles/${b.id}`,
+      type: b.type,
     };
   });
+}
+
+export type BlogDetail = {
+  id: string;
+  type: BlogType;
+  title: string;
+  excerpt: string;
+  body: Block[];
+  images: string[];
+  /** Original Facebook post (falls back to the page when the post link is unknown). */
+  facebookUrl: string;
+  publishedAt: string | null;
+};
+
+const BULLET = /^\s*[*·•\-–]\s+/;
+
+/** Plain post text → paragraphs, with runs of "* item" / "· item" lines turned into a list. */
+export function textToBlocks(text: string): Block[] {
+  const blocks: Block[] = [];
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (BULLET.test(line)) {
+      const item = line.replace(BULLET, "");
+      const last = blocks.at(-1);
+      if (last?.type === "list") last.items.push(item);
+      else blocks.push({ type: "list", items: [item] });
+    } else {
+      blocks.push({ type: "p", text: line });
+    }
+  }
+  return blocks;
+}
+
+/** One blog in the page language, or null if there is no such document. */
+export async function getBlog(id: string, locale: string): Promise<BlogDetail | null> {
+  const b = (await getBlogRecords()).find((r) => r.id === id);
+  if (!b) return null;
+  const title = pick(b.title, locale);
+  const content = pick(b.content, locale);
+  return {
+    id: b.id,
+    type: b.type,
+    title,
+    excerpt: excerpt(content, title).slice(0, 200),
+    body: textToBlocks(content),
+    images: b.images,
+    facebookUrl: b.facebookUrl ?? FACEBOOK_PAGE,
+    publishedAt: b.date,
+  };
 }

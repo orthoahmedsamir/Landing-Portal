@@ -1,6 +1,7 @@
 /**
  * Uploads scripts/data/blogs-import.json (made by fetch-facebook-posts.mjs) to Firestore "blogs".
  * Images go to Firebase Storage under blogs/<id>/, and each document gets:
+ *   type         "video" | "content"   video posts show the cover with a play button linking to Facebook
  *   title        { ar, en }
  *   content      { ar, en }
  *   images       string[]    Firebase Storage download URLs (first one = card cover)
@@ -57,6 +58,8 @@ for (const b of blogs) {
       (allowMissing ? warnings : errors).push(`${where}: ${field}.${v.ar?.trim() ? "en" : "ar"} is empty`);
     }
   }
+  if (!["video", "content"].includes(b.type)) errors.push(`${where}: type must be "video" or "content"`);
+  if (b.type === "video" && !b.facebookUrl) errors.push(`${where}: video posts need a facebookUrl`);
   if (!Array.isArray(b.images) || b.images.length === 0) errors.push(`${where}: no images`);
   for (const img of b.images ?? []) {
     if (!/^https:\/\//.test(img) && !fs.existsSync(new URL(img, DATA_DIR))) errors.push(`${where}: image not found: ${img}`);
@@ -137,6 +140,7 @@ for (const b of blogs) {
 
   const text = (v) => ({ ar: v.ar?.trim() || v.en.trim(), en: v.en?.trim() || v.ar.trim() });
   await ref.set({
+    type: b.type,
     title: text(b.title),
     content: text(b.content),
     images,

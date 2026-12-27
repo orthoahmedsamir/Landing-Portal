@@ -138,7 +138,19 @@
       "title": "Discover the latest medical insights",
       "viewAll": "View more"
     },
-    "empty": "No articles yet."
+    "empty": "No articles yet.",
+    "pagination": {
+      "nav": "Articles pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}"
+    },
+    "tabs": {
+      "nav": "Post type",
+      "content": "Articles",
+      "video": "Videos"
+    },
+    "emptyVideo": "No videos yet."
   },
   "form": {
     "bookingTitle": "Contact us to book this service",
@@ -180,7 +192,12 @@
   "articleDetail": {
     "eyebrow": "Article details",
     "published": "Published",
-    "views": "Views: {count}"
+    "views": "Views: {count}",
+    "viewOnFacebook": "View the original post on Facebook",
+    "watchOnFacebook": "Watch on Facebook",
+    "playVideo": "Play the video \"{title}\" on Facebook",
+    "photo": "Photo {n}: {title}",
+    "openPhoto": "Open photo {n} in full size"
   },
   "clinics": {
     "eyebrow": "Contact us",

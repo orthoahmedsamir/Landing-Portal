@@ -134,8 +134,10 @@ for (const post of posts) {
   const { title, content } = splitMessage(post.message);
   const lang = ARABIC.test(post.message ?? "") ? "ar" : "en";
   const other = lang === "ar" ? "en" : "ar";
+  const isVideo = (post.attachments?.data ?? []).some((a) => /video|reel/i.test(`${a.type} ${a.media_type}`));
   byId.set(id, {
     id,
+    type: isVideo ? "video" : "content",
     facebookUrl: post.permalink_url ?? `https://www.facebook.com/${id}`,
     date: post.created_time,
     title: { [lang]: title, [other]: "" },
