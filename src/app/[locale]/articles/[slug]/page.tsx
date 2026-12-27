@@ -1,16 +1,19 @@
 import { ContactSection } from "@/components/contact/ContactSection";
 import type { Metadata } from "next";
+import { absoluteUrl, DEFAULT_OG_IMAGE, localePath, pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { PostCover } from "@/components/content/PostCover";
 import { RichContent } from "@/components/content/RichContent";
 import { ShareBar } from "@/components/content/ShareBar";
+import { breadcrumbs, JsonLd, PHYSICIAN_ID } from "@/components/seo/StructuredData";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { CalendarIcon, EyeIcon, FacebookIcon } from "@/components/ui/icons";
 import { Media } from "@/components/ui/Media";
 import { getArticle, getArticleParams, type ArticleDetail } from "@/content/articles";
 import { getBlog, type BlogDetail } from "@/content/blogs";
+import { routing } from "@/i18n/routing";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -35,33 +38,33 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const post = await findPost(slug, locale);
   if (!post) return {};
+  const path = `/articles/${slug}`;
 
   if (post.kind === "blog") {
     const { blog } = post;
-    return {
+    return pageMetadata({
+      locale,
+      path,
+      type: "article",
       title: blog.title,
       description: blog.excerpt,
-      alternates: { languages: { ar: `/ar/articles/${slug}`, en: `/en/articles/${slug}` } },
-      openGraph: {
-        title: blog.title,
-        description: blog.excerpt,
-        type: "article",
-        publishedTime: blog.publishedAt ?? undefined,
-        images: [blog.images[0]],
-      },
-    };
+      publishedTime: blog.publishedAt,
+      images: [blog.images[0]],
+    });
   }
 
   const { article } = post;
-  // Only advertise language versions that actually exist.
-  const languages: Record<string, string> = {};
-  for (const l of ["ar", "en"]) if (getArticle(slug, l)) languages[l] = `/${l}/articles/${slug}`;
-  return {
+  return pageMetadata({
+    locale,
+    path,
+    type: "article",
     title: article.title,
     description: article.excerpt,
-    alternates: { languages },
-    openGraph: { title: article.title, description: article.excerpt, type: "article", publishedTime: article.publishedAt },
-  };
+    publishedTime: article.publishedAt,
+    images: [article.coverImage],
+    // Only advertise language versions that actually exist.
+    locales: routing.locales.filter((l) => getArticle(slug, l)),
+  });
 }
 
 /** Article details (PRD §4.4) — built-in articles and imported Facebook blogs. */
@@ -81,21 +84,33 @@ export default async function ArticleDetailsPage({ params }: Props) {
   const publishedAt = isBlog ? post.blog.publishedAt : post.article.publishedAt;
   const body = isBlog ? post.blog.body : post.article.body;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: title,
-    description: excerpt,
-    ...(publishedAt && { datePublished: publishedAt }),
-    ...(isBlog && { image: post.blog.images[0] }),
-    inLanguage: locale,
-    author: { "@type": "Physician", name: "Dr. Ahmed Samir Bashandy" },
-  };
+  const cover = isBlog ? post.blog.images[0] : post.article.coverImage;
+  const path = `/articles/${slug}`;
+  const nav = await getTranslations("nav");
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description: excerpt,
+      ...(publishedAt && { datePublished: publishedAt, dateModified: publishedAt }),
+      image: absoluteUrl(cover ?? DEFAULT_OG_IMAGE.url),
+      inLanguage: locale,
+      mainEntityOfPage: absoluteUrl(localePath(locale, path)),
+      author: { "@id": PHYSICIAN_ID },
+      publisher: { "@id": PHYSICIAN_ID },
+    },
+    breadcrumbs(locale, [
+      { name: nav("home"), path: "" },
+      { name: nav("articles"), path: "/articles" },
+      { name: title, path },
+    ]),
+  ];
 
   const coverClass =
     "mx-auto aspect-[16/9] max-w-[1140px] rounded-[var(--radius-card)] ring-4 ring-white sm:aspect-[21/9] sm:rounded-[2rem]";
 
-  const cover = !isBlog ? (
+  const coverMedia = !isBlog ? (
     <Media
       src={post.article.coverImage}
       alt={title}
@@ -122,9 +137,9 @@ export default async function ArticleDetailsPage({ params }: Props) {
 
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={structuredData} />
 
-      <PageHero eyebrow={t("eyebrow")} title={title} overlap={cover} />
+      <PageHero eyebrow={t("eyebrow")} title={title} overlap={coverMedia} />
 
       <Container className="max-w-[1140px]! pb-16 pt-6 lg:pb-20">
         <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted sm:text-sm">

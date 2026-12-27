@@ -6,9 +6,11 @@ import { Suspense } from "react";
 import { FirebaseAnalytics } from "@/components/analytics/FirebaseAnalytics";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { ContactInfoProvider } from "@/components/providers/ContactInfoProvider";
+import { SiteStructuredData } from "@/components/seo/StructuredData";
 import { getContactInfo } from "@/content/contact-info";
 import { Footer } from "@/components/layout/Footer";
 import { localeDirection, routing } from "@/i18n/routing";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 import "../fonts.css";
 import "../globals.css";
 
@@ -44,18 +46,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const siteName = t("siteName");
   return {
-    title: t("title"),
+    // Fallback canonical/hreflang/Open Graph (the home page); other pages send their own via pageMetadata.
+    ...(await pageMetadata({ locale, title: t("title"), description: t("description"), absoluteTitle: true })),
+    metadataBase: new URL(SITE_URL),
+    // Pages set a short title ("Services") and get "Services | Dr. …" from the template.
+    title: { default: t("title"), template: `%s | ${siteName}` },
     description: t("description"),
-    alternates: {
-      languages: { ar: "/ar", en: "/en", "x-default": "/ar" },
-    },
-    openGraph: {
-      title: t("title"),
-      description: t("description"),
-      locale: locale === "ar" ? "ar_EG" : "en_US",
-      type: "website",
-    },
+    applicationName: siteName,
+    authors: [{ name: siteName, url: SITE_URL }],
+    creator: siteName,
+    formatDetection: { telephone: false },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+    ...(process.env.GOOGLE_SITE_VERIFICATION && { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }),
   };
 }
 
@@ -73,6 +77,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         ))}
       </head>
       <body>
+        <SiteStructuredData locale={locale} contactInfo={contactInfo} />
         <NextIntlClientProvider>
           <ContactInfoProvider value={contactInfo}>
             {children}

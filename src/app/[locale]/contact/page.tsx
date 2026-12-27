@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionCard } from "@/components/contact/ActionCard";
 import { ClinicsSection } from "@/components/contact/ClinicsSection";
@@ -16,11 +17,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pageHero.contact" });
-  return {
-    title: t("eyebrow"),
-    description: t("title"),
-    alternates: { languages: { ar: "/ar/contact", en: "/en/contact", "x-default": "/ar/contact" } },
-  };
+  return pageMetadata({ locale, path: "/contact", title: t("eyebrow"), description: t("title") });
 }
 
 /** Contact page (PRD §4.5). */

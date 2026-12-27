@@ -1,9 +1,11 @@
 import { ContactSection } from "@/components/contact/ContactSection";
 import type { Metadata } from "next";
+import { absoluteUrl, localePath, pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { NumberedSections, RichContent } from "@/components/content/RichContent";
 import { ShareBar } from "@/components/content/ShareBar";
+import { breadcrumbs, JsonLd, PHYSICIAN_ID } from "@/components/seo/StructuredData";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
@@ -27,14 +29,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const service = await findService(slug, locale);
   if (!service) return {};
-  return {
+  return pageMetadata({
+    locale,
+    path: `/services/${slug}`,
     title: service.title,
     description: service.excerpt,
-    alternates: {
-      languages: { ar: `/ar/services/${slug}`, en: `/en/services/${slug}`, "x-default": `/ar/services/${slug}` },
-    },
-    openGraph: { title: service.title, description: service.excerpt, type: "website" },
-  };
+    images: [service.image],
+  });
 }
 
 /** Service details (PRD §4.3). */
@@ -44,9 +45,28 @@ export default async function ServiceDetailsPage({ params }: Props) {
   const service = await findService(slug, locale);
   if (!service) notFound();
   const t = await getTranslations();
+  const path = `/services/${slug}`;
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalProcedure",
+      name: service.title,
+      description: service.excerpt,
+      url: absoluteUrl(localePath(locale, path)),
+      ...(service.image && { image: absoluteUrl(service.image) }),
+      inLanguage: locale,
+      provider: { "@id": PHYSICIAN_ID },
+    },
+    breadcrumbs(locale, [
+      { name: t("nav.home"), path: "" },
+      { name: t("nav.services"), path: "/services" },
+      { name: service.title, path },
+    ]),
+  ];
 
   return (
     <main>
+      <JsonLd data={structuredData} />
       <PageHero eyebrow={t("serviceDetail.eyebrow")} title={service.title} />
 
       <Container className="py-12 lg:py-16">

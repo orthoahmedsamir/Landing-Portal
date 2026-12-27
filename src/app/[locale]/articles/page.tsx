@@ -1,5 +1,6 @@
 import { ContactSection } from "@/components/contact/ContactSection";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArticleCard } from "@/components/cards/ArticleCard";
@@ -48,20 +49,17 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const tab = tabFrom(query.type) ?? "content";
   const page = pageFrom(query.page) ?? 1;
   const qs = new URLSearchParams(queryFor(tab, page)).toString();
-  const suffix = qs ? `?${qs}` : "";
   const [hero, tabs] = await Promise.all([
     getTranslations({ locale, namespace: "pageHero.articles" }),
     getTranslations({ locale, namespace: "articles.tabs" }),
   ]);
   const name = tab === "video" ? tabs("video") : hero("eyebrow");
-  return {
+  return pageMetadata({
+    locale,
+    path: `/articles${qs ? `?${qs}` : ""}`,
     title: page > 1 ? `${name} – ${page}` : name,
     description: hero("title"),
-    alternates: {
-      canonical: `/${locale}/articles${suffix}`,
-      languages: { ar: `/ar/articles${suffix}`, en: `/en/articles${suffix}`, "x-default": `/ar/articles${suffix}` },
-    },
-  };
+  });
 }
 
 export default async function ArticlesPage({ params, searchParams }: Props) {

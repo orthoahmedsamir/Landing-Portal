@@ -1,5 +1,6 @@
 import { ContactSection } from "@/components/contact/ContactSection";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { DoctorBio } from "@/components/sections/DoctorBio";
@@ -8,16 +9,20 @@ import { PartnersStrip } from "@/components/sections/PartnersStrip";
 import { RecoveryMethods } from "@/components/sections/RecoveryMethods";
 import { VideoShowcase } from "@/components/sections/VideoShowcase";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+import { site } from "@/content/site";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pageHero.about" });
-  return {
-    title: t("title"),
-    alternates: { languages: { ar: "/ar/about", en: "/en/about", "x-default": "/ar/about" } },
-  };
+  const t = await getTranslations({ locale });
+  return pageMetadata({
+    locale,
+    path: "/about",
+    title: t("pageHero.about.eyebrow"),
+    description: t("about.description"),
+    images: [site.images.aboutPagePrimary],
+  });
 }
 
 export default async function AboutPage({ params }: Props) {
