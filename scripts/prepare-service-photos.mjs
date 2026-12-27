@@ -12,6 +12,8 @@
  *
  *   --in <folder>   read photos from another folder
  *   --only <id>     process a single service
+ *   --contain       fit the whole image on a 4:3 canvas instead of cropping (for wide illustrations
+ *                   or diagrams on a plain background); --bg <colour> sets the canvas, default white
  * Services without a photo keep their current image. make-service-images.mjs skips any service that
  * has a photo here, so it won't overwrite them.
  */
@@ -30,6 +32,8 @@ const dataDir = fileURLToPath(new URL("./data/", import.meta.url));
 const inDir = path.resolve(arg("--in") ?? path.join(dataDir, "services-photos"));
 const outDir = path.join(dataDir, "services-images");
 const only = arg("--only");
+const contain = args.includes("--contain");
+const background = arg("--bg") ?? "#ffffff";
 const EXT = [".png", ".jpg", ".jpeg", ".webp", ".avif"];
 
 const services = JSON.parse(fs.readFileSync(path.join(dataDir, "services-import.json"), "utf8"));
@@ -57,9 +61,14 @@ for (const id of ids) {
   const input = path.join(inDir, file);
   const meta = await sharp(input).metadata();
   const out = path.join(outDir, `${id}.webp`);
-  await sharp(input)
+  // --contain: cut the empty border first so the drawing fills the canvas, then pad back to 4:3.
+  const source = contain
+    ? await sharp(input).rotate().flatten({ background }).trim({ threshold: 12 }).extend({ top: 40, bottom: 40, left: 40, right: 40, background }).toBuffer()
+    : input;
+  await sharp(source)
     .rotate() // respect EXIF orientation
-    .resize(1200, 900, { fit: "cover", position: sharp.strategy.attention })
+    .flatten({ background }) // transparent PNGs get the canvas colour, not black
+    .resize(1200, 900, contain ? { fit: "contain", background } : { fit: "cover", position: sharp.strategy.attention })
     .webp({ quality: 82 })
     .toFile(out);
   const kb = Math.round(fs.statSync(out).size / 1024);
