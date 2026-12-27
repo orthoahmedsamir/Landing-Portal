@@ -44,6 +44,13 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Services shown on the website (title, brief, image, order). Public read-only;
+    // written by scripts/import-services.mjs with an admin key.
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // Blog posts imported from the clinic's Facebook page (title, content, images, facebookUrl, date).
     // Public read-only; written by scripts/import-blogs.mjs with an admin key.
     match /blogs/{blogId} {

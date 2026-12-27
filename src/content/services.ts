@@ -264,6 +264,11 @@ export function getService(slug: string, locale: string): ServiceDetail | null {
   };
 }
 
+/** The standard treatment journey, also used for services managed in Firestore. */
+export function getTreatmentSteps(locale: string) {
+  return pick(treatmentSteps, locale);
+}
+
 export function getServiceParams() {
   return routing.locales.flatMap((locale) => services.map((s) => ({ locale, slug: s.slug })));
 }

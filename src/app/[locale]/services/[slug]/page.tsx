@@ -8,19 +8,24 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { Media } from "@/components/ui/Media";
-import { getService, getServiceParams } from "@/content/services";
+import { routing } from "@/i18n/routing";
+import { findService, listServiceSlugs } from "@/content/services-firestore";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
-export const dynamicParams = false;
+// Services come from Firestore: known ones are prerendered, new ones render on first visit,
+// and pages refresh every minute.
+export const dynamicParams = true;
+export const revalidate = 60;
 
-export function generateStaticParams() {
-  return getServiceParams();
+export async function generateStaticParams() {
+  const slugs = await listServiceSlugs();
+  return routing.locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const service = getService(slug, locale);
+  const service = await findService(slug, locale);
   if (!service) return {};
   return {
     title: service.title,
@@ -36,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServiceDetailsPage({ params }: Props) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const service = getService(slug, locale);
+  const service = await findService(slug, locale);
   if (!service) notFound();
   const t = await getTranslations();
 
@@ -75,7 +80,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
           />
         </div>
 
-        <RichContent blocks={service.closing} className="mt-10" />
+        {service.closing.length > 0 && <RichContent blocks={service.closing} className="mt-10" />}
 
         <div className="mt-10 flex justify-start">
           <ShareBar title={service.title} />

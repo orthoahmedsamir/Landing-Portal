@@ -1,0 +1,62 @@
+[
+  {
+    "id": "foot-ankle-surgery",
+    "order": 1,
+    "title": { "ar": "جراحات القدم والكاحل", "en": "Foot & Ankle Surgery" },
+    "brief": {
+      "ar": "تشخيص وعلاج مشاكل وإصابات القدم والكاحل جراحيًا وتحفظيًا، مثل التواء وتمزق الأربطة، وقطع وتر أكيليس، وانحراف إصبع القدم الكبير، والفلات فوت، وخشونة الكاحل. نستخدم أحدث التقنيات، ومنها منظار الكاحل، للوصول لأفضل نتيجة بأقل تدخل ممكن.",
+      "en": "Surgical and non-surgical care for foot and ankle problems, including ligament sprains and tears, Achilles tendon ruptures, bunions (hallux valgus), flat feet and ankle arthritis. We use modern techniques, including ankle arthroscopy, to get the best result with the least invasive approach."
+    },
+    "image": "services-images/foot-ankle-surgery.webp"
+  },
+  {
+    "id": "complex-fractures",
+    "order": 2,
+    "title": { "ar": "الكسور المعقدة", "en": "Complex Fractures" },
+    "brief": {
+      "ar": "علاج الكسور المفتتة والكسور الممتدة داخل المفاصل والكسور المفتوحة المصحوبة بإصابات في الأنسجة. يبدأ العلاج بتخطيط دقيق بالأشعة المقطعية، ثم التثبيت الداخلي بالشرائح والمسامير أو التثبيت الخارجي حسب الحالة، لاستعادة شكل العظمة ووظيفة المفصل.",
+      "en": "Treatment of comminuted fractures, fractures that extend into a joint, and open fractures with soft-tissue damage. Care starts with careful CT-based planning, followed by internal fixation with plates and nails or external fixation as the case requires, to restore the bone's shape and the joint's function."
+    },
+    "image": "services-images/complex-fractures.webp"
+  },
+  {
+    "id": "lower-limb-deformities",
+    "order": 3,
+    "title": { "ar": "تشوهات الطرف السفلي", "en": "Lower Limb Deformities" },
+    "brief": {
+      "ar": "تصحيح اعوجاج وتقوس الساقين واختلاف طولهما والتشوهات الناتجة عن كسور التأمت بشكل خاطئ، عند الأطفال والكبار. نحدد مكان التشوه ودرجته بدقة، ثم نصححه بقطع العظم والتثبيت الداخلي أو بالتصحيح التدريجي، لاستعادة استقامة الطرف وتوزيع الوزن بشكل صحيح على المفاصل.",
+      "en": "Correction of bowed or misaligned legs, leg-length differences and deformities left by badly healed fractures, in children and adults. We measure exactly where and how much the limb is deformed, then correct it with an osteotomy and internal fixation or with gradual correction, to restore alignment and spread weight properly across the joints."
+    },
+    "image": "services-images/lower-limb-deformities.webp"
+  },
+  {
+    "id": "war-injuries",
+    "order": 4,
+    "title": { "ar": "إصابات الحروب", "en": "War Injuries" },
+    "brief": {
+      "ar": "التعامل مع إصابات الطرف السفلي الشديدة الناتجة عن الطلقات النارية والانفجارات، والتي غالبًا ما تجمع بين كسور مفتتة وفقد في العظام وإصابات في الجلد والأنسجة. يهدف العلاج إلى إنقاذ الطرف وتجنب البتر قدر الإمكان، من خلال التنظيف الجراحي والتثبيت ثم إعادة بناء العظام والأنسجة على مراحل.",
+      "en": "Care for severe lower-limb injuries from gunshots and blasts, which often combine shattered bones, bone loss and damage to the skin and soft tissues. Treatment aims to save the limb and avoid amputation wherever possible, through surgical cleaning and stabilisation followed by staged reconstruction of bone and soft tissue."
+    },
+    "image": "services-images/war-injuries.webp"
+  },
+  {
+    "id": "chronic-deformity-correction",
+    "order": 5,
+    "title": { "ar": "تصحيح التشوهات المزمنة", "en": "Chronic Deformity Correction" },
+    "brief": {
+      "ar": "علاج التشوهات القديمة والمزمنة في القدم والكاحل والساق، سواء كانت ناتجة عن إصابة مهملة أو التهاب سابق أو شلل أطفال أو أسباب خلقية. نضع خطة تصحيح مخصصة على مرحلة أو أكثر، باستخدام قطع العظم أو تطويل ونقل الأوتار أو التصحيح التدريجي، لاستعادة الوظيفة والقدرة على المشي.",
+      "en": "Treatment of long-standing deformities of the foot, ankle and leg, whether caused by a neglected injury, a past infection, polio or a congenital condition. We build a tailored correction plan, in one or more stages, using osteotomies, tendon lengthening or transfer, or gradual correction to restore function and the ability to walk."
+    },
+    "image": "services-images/chronic-deformity-correction.webp"
+  },
+  {
+    "id": "ilizarov-techniques",
+    "order": 6,
+    "title": { "ar": "تقنيات Ilizarov", "en": "Ilizarov Techniques" },
+    "brief": {
+      "ar": "جهاز إليزاروف مثبّت خارجي دائري يسمح بتصحيح العظام تدريجيًا وبدقة. نستخدمه في تطويل الأطراف، وتصحيح التشوهات الشديدة، وعلاج الكسور التي لم تلتئم أو المصحوبة بفقد في العظام أو التهاب، وكذلك في تثبيت المفاصل في الحالات المعقدة، وغالبًا ما يتيح للمريض الحركة وتحميل الوزن أثناء فترة العلاج.",
+      "en": "The Ilizarov frame is a circular external fixator that lets us correct bone gradually and precisely. We use it for limb lengthening, correcting severe deformities, treating fractures that have not healed or that involve bone loss or infection, and for joint fusion in complex cases. It often lets patients move and bear weight during treatment."
+    },
+    "image": "services-images/ilizarov-techniques.webp"
+  }
+]

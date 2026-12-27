@@ -5,7 +5,7 @@ import { ServiceCard } from "@/components/cards/ServiceCard";
 import { PageHero } from "@/components/sections/PageHero";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { Container } from "@/components/ui/Container";
-import { getServices } from "@/content/services";
+import { listServices } from "@/content/services-firestore";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -23,7 +23,7 @@ export default async function ServicesPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("pageHero.services");
-  const services = getServices(locale);
+  const services = await listServices(locale);
 
   // Pagination (PRD FR-5) is added once there are more than 9 services.
   return (
