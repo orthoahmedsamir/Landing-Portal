@@ -10,14 +10,19 @@ import { site, socials as fallbackSocials, type SocialPlatform } from "./site";
  *   collection "social-links" → document "contacts"
  *   fields (all optional strings):
  *     phone      main mobile, any format ("+2011 15993974", "01115993974")
- *     whatsapp   WhatsApp number if different from phone
+ *     whats | whatsapp   WhatsApp number if different from phone
+ *     email      public email address
  *     facebook, insta | instagram, tiktok, snapchat, linkedin   profile URLs
  *     visita | vezeeta   Vezeeta booking page URL
  * Missing fields fall back to src/content/site.ts. Pages refresh the values every 5 minutes.
  */
 export type ContactInfo = {
   phone: { display: string; href: string; e164: string };
+  /** WhatsApp number without "+", as wa.me expects ("201115993974"). */
   whatsappNumber: string;
+  /** The same number for display ("011 1599 3974"). */
+  whatsappDisplay: string;
+  email: string;
   socials: { platform: SocialPlatform; url: string }[];
   /** Where the values came from — handy when debugging. */
   source: "firestore" | "fallback";
@@ -41,6 +46,12 @@ export function formatPhone(e164: string): string {
   return m ? `0${m[1]} ${m[2]} ${m[3]}` : e164;
 }
 
+function email(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const v = value.trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? v : null;
+}
+
 function url(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const v = value.trim();
@@ -50,6 +61,8 @@ function url(value: unknown): string | null {
 const fallback: ContactInfo = {
   phone: { display: site.phone.display, href: site.phone.href, e164: site.phone.href.replace("tel:", "") },
   whatsappNumber: site.whatsappNumber,
+  whatsappDisplay: formatPhone(`+${site.whatsappNumber}`),
+  email: site.email,
   socials: fallbackSocials,
   source: "fallback",
 };
@@ -65,7 +78,8 @@ async function loadContactInfo(): Promise<ContactInfo> {
     const e164 = toE164(d.phone);
     const phone = e164 ? { display: formatPhone(e164), href: `tel:${e164}`, e164 } : fallback.phone;
     // WhatsApp uses its own field if set, otherwise the main phone number.
-    const whatsappNumber = (toE164(d.whatsapp) ?? phone.e164).replace("+", "");
+    const whatsappE164 = toE164(d.whats) ?? toE164(d.whatsapp) ?? phone.e164;
+    const whatsappNumber = whatsappE164.replace("+", "");
 
     const candidates: [SocialPlatform, unknown][] = [
       ["facebook", d.facebook],
@@ -80,7 +94,14 @@ async function loadContactInfo(): Promise<ContactInfo> {
       .filter((s): s is { platform: SocialPlatform; url: string } => Boolean(s.url));
     socials.push({ platform: "whatsapp", url: `https://wa.me/${whatsappNumber}` });
 
-    return { phone, whatsappNumber, socials, source: "firestore" };
+    return {
+      phone,
+      whatsappNumber,
+      whatsappDisplay: formatPhone(whatsappE164),
+      email: email(d.email) ?? fallback.email,
+      socials,
+      source: "firestore",
+    };
   } catch (err) {
     console.error("[contact-info] Firestore read failed, using defaults:", err);
     return fallback;
@@ -88,7 +109,7 @@ async function loadContactInfo(): Promise<ContactInfo> {
 }
 
 /** Cached for 5 minutes and shared by every page render. */
-export const getContactInfo = unstable_cache(loadContactInfo, ["contact-info"], {
+export const getContactInfo = unstable_cache(loadContactInfo, ["contact-info", "v2"], {
   revalidate: CONTACT_INFO_REVALIDATE_SECONDS,
   tags: ["contact-info"],
 });

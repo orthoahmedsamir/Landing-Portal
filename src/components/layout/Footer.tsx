@@ -1,12 +1,12 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { getContactInfo } from "@/content/contact-info";
+import { getContactInfo, whatsappLink } from "@/content/contact-info";
 import { site } from "@/content/site";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { SocialLinks } from "../contact/SocialLinks";
 import { NewsletterForm } from "../forms/NewsletterForm";
 import { Container } from "../ui/Container";
-import { ArrowIcon, MailIcon, MapPinIcon, MobileIcon } from "../ui/icons";
+import { ArrowIcon, MailIcon, MapPinIcon, MobileIcon, WhatsAppIcon } from "../ui/icons";
 import { Logo } from "../ui/LogoMark";
 
 const links = [
@@ -82,9 +82,21 @@ export async function Footer() {
                   </li>
                 ))}
                 <li>
-                  <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:text-primary-300">
+                  <a
+                    href={whatsappLink(contact, t("common.whatsappMessage"))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t("floating.whatsapp")}: ${contact.whatsappDisplay}`}
+                    className="flex items-center gap-2 hover:text-primary-300"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-white/60" />
+                    <span dir="ltr">{contact.whatsappDisplay}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${contact.email}`} className="flex items-center gap-2 hover:text-primary-300">
                     <MailIcon className="h-4 w-4 shrink-0 text-white/60" />
-                    <span dir="ltr">{site.email}</span>
+                    <span dir="ltr">{contact.email}</span>
                   </a>
                 </li>
                 <li className="flex items-center gap-2">

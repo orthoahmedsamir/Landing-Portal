@@ -1,4 +1,5 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { getFeatures } from "@/content/features";
 import { cn } from "@/lib/cn";
 import { Band } from "../ui/Band";
 import { Container } from "../ui/Container";
@@ -6,7 +7,8 @@ import { AnimatedIcon } from "../ui/AnimatedIcon";
 import { SectionHeading } from "../ui/SectionHeading";
 
 // Animated icons: public/images/icons/<icon>.gif + <icon>-still.webp (reduced motion).
-const items = [
+// Fallback cards (messages/*.json) when Firestore content/feature is empty; icons go by position.
+const fallbackItems = [
   { key: "expertise", icon: "why-expertise" },
   { key: "technology", icon: "why-technology" },
   { key: "care", icon: "why-care" },
@@ -23,16 +25,21 @@ type Props = {
 
 /** "Why choose us" (PRD §5.4). */
 export async function WhyChooseUs({ variant = "overlap" }: Props) {
-  const t = await getTranslations("whyUs");
+  const locale = await getLocale();
+  const [t, features] = await Promise.all([getTranslations("whyUs"), getFeatures(locale)]);
+  const cards =
+    features.length > 0
+      ? features.map((f, i) => ({ id: `feature-${i}`, icon: fallbackItems[i % fallbackItems.length].icon, title: f.title, text: f.brief }))
+      : fallbackItems.map(({ key, icon }) => ({ id: key, icon, title: t(`items.${key}.title`), text: t(`items.${key}.text`) }));
 
   const grid = (
     <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-10 lg:grid-cols-4">
-      {items.map(({ key, icon }) => (
+      {cards.map(({ id, icon, title, text }) => (
         <FeatureCard
-          key={key}
+          key={id}
           icon={icon}
-          title={t(`items.${key}.title`)}
-          text={t(`items.${key}.text`)}
+          title={title}
+          text={text}
           elevated={variant === "band"}
         />
       ))}
