@@ -1,5 +1,7 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { site } from "@/content/site";
+import { pick } from "@/content/types";
+import { cn } from "@/lib/cn";
 import { Container } from "../ui/Container";
 import { CheckIcon } from "../ui/icons";
 import { Media } from "../ui/Media";
@@ -8,7 +10,7 @@ const points = ["diagnostics", "team", "rehab"] as const;
 
 /** Navy doctor bio card (PRD §5.17, About page): text + checklist beside the doctor's banner. */
 export async function DoctorBio() {
-  const t = await getTranslations("about.bio");
+  const [t, locale] = await Promise.all([getTranslations("about.bio"), getLocale()]);
 
   return (
     <section aria-labelledby="doctor-bio-title" className="px-2 py-10 sm:px-4 lg:py-14">
@@ -33,10 +35,11 @@ export async function DoctorBio() {
           </div>
 
           <Media
-            src={site.images.doctorBio}
+            src={pick(site.images.doctorBio, locale)}
             alt={t("imageAlt")}
             sizes="(min-width: 1024px) 500px, 100vw"
-            className="order-1 aspect-[828/465] rounded-2xl lg:order-2"
+            // Frame matches each language's image so nothing is cropped.
+            className={cn(locale === "en" ? "aspect-[1609/977]" : "aspect-[1672/941]", "order-1 rounded-2xl lg:order-2")}
           />
         </div>
       </Container>

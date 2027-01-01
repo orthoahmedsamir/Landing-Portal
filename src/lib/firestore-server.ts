@@ -31,7 +31,7 @@ export function getServerFirestore(): Firestore | null {
 
 /** Collection names (keep in sync with firestore.rules). */
 export const COLLECTIONS = {
-  contact: "contactRequests",
+  contact: "contact us",
   newsletter: "newsletterSubscribers",
 } as const;
 

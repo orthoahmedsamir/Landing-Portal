@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { getClinics } from "@/content/clinics";
 import type { ContactInfo } from "@/content/contact-info";
 import { site } from "@/content/site";
+import { pick } from "@/content/types";
 import { absoluteUrl, jsonLd, localePath, SITE_URL } from "@/lib/seo";
 
 export const PHYSICIAN_ID = `${SITE_URL}/#physician`;
@@ -29,7 +30,7 @@ export async function SiteStructuredData({ locale, contactInfo }: { locale: stri
         name,
         description: t("description"),
         url: absoluteUrl(localePath(locale)),
-        ...(site.images.doctorBio && { image: absoluteUrl(site.images.doctorBio) }),
+        image: absoluteUrl(pick(site.images.doctorBio, locale)),
         logo: absoluteUrl("/icons/icon-512.png"),
         telephone: contactInfo.phone.e164,
         medicalSpecialty: ["Musculoskeletal", "Podiatric", "Surgical"],

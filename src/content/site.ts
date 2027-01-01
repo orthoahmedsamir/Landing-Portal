@@ -40,10 +40,17 @@ export const site = {
     aboutHome: "/images/about/about-home.webp" as string | null,
     aboutPagePrimary: "/images/about/about-page-primary.webp" as string | null,
     aboutPageSecondary: "/images/about/about-page-secondary.webp" as string | null,
-    /** Doctor banner next to the contact form. */
-    contactBanner: "/images/about/doctor-banner.webp" as string | null,
+    /** Doctor banner next to the contact form (Arabic 1672×941, English 1609×977). */
+    contactBanner: {
+      ar: "/images/about/contact-banner.webp",
+      en: "/images/about/contact-banner-en.webp",
+    } as Localized<string>,
     recoveryDoctor: "/images/recovery/dr-ahmed-scrubs.webp" as string | null,
-    doctorBio: "/images/about/doctor-banner.webp" as string | null,
+    /** Doctor card on the About page (same banners as the contact page). Also the SEO doctor image. */
+    doctorBio: {
+      ar: "/images/about/contact-banner.webp",
+      en: "/images/about/contact-banner-en.webp",
+    } as Localized<string>,
     /** Poster for the About intro video (portrait). */
     aboutVideoPoster: "/images/about/video-poster.webp" as string | null,
   },

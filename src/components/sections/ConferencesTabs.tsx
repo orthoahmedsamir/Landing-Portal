@@ -60,6 +60,7 @@ export function ConferencesTabs({ conferences: initial, labels }: { conferences:
       prevLabel={labels.prev}
       nextLabel={labels.next}
       tone="dark"
+      autoPlay={4000}
       itemClassName="w-[82%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
     >
       {items.map((c) => {

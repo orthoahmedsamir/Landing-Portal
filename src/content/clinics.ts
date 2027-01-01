@@ -12,7 +12,7 @@ import { pick, type Localized } from "./types";
  *   appointments  { ar, en }  (string, or array of strings for several lines)   — optional
  *   contact       [ "0111 599 3974", "16370" ]   phone numbers / hotlines        — optional
  *   location      map link (Google Maps, Bing…)  ("map" is accepted too)         — optional
- *   order         number, lowest first                                          — optional
+ *   sort          number, lowest first ("order" is accepted too)                — optional
  *   logo          image URL (Firebase Storage)                                  — optional
  *   link          clinic website                                                — optional
  * Clinics with both a logo and a link also appear in the "trusted by" partners strip.
@@ -99,6 +99,12 @@ export function phoneHref(raw: string): string {
   return `tel:${digits}`;
 }
 
+/** "sort" as a number (or numeric string); clinics without one go last. */
+function sortValue(v: unknown): number {
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : Number.MAX_SAFE_INTEGER;
+}
+
 export function parseClinic(id: string, raw: Record<string, unknown>): ClinicRecord | null {
   const d = normalizeKeys(raw);
   const title = normalizeKeys((d.title && typeof d.title === "object" ? d.title : {}) as Record<string, unknown>);
@@ -116,7 +122,7 @@ export function parseClinic(id: string, raw: Record<string, unknown>): ClinicRec
     mapUrl: cleanUrl(field("location") ?? field("map")),
     logo: httpUrl(field("logo")),
     link: httpUrl(field("link") ?? field("website") ?? field("url")),
-    order: typeof d.order === "number" ? d.order : Number.MAX_SAFE_INTEGER,
+    order: sortValue(field("sort") ?? field("order")),
   };
 }
 
@@ -176,7 +182,7 @@ async function loadClinics(): Promise<ClinicRecord[]> {
   }
 }
 
-const getClinicRecords = unstable_cache(loadClinics, ["clinic-info", "v4"], { revalidate: 300, tags: ["clinic-info"] });
+const getClinicRecords = unstable_cache(loadClinics, ["clinic-info", "v5"], { revalidate: 300, tags: ["clinic-info"] });
 
 export async function getClinics(locale: string): Promise<ClinicView[]> {
   const records = await getClinicRecords();

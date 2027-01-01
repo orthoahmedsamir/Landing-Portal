@@ -177,3 +177,37 @@
     animation: none;
   }
 }
+
+/* Contact form success card: card rises in, circle pops, check draws itself, then a soft ring pulses. */
+@keyframes success-card-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+}
+@keyframes success-pop {
+  0% { opacity: 0; transform: scale(0.4); }
+  60% { opacity: 1; transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes success-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes success-ring {
+  from { opacity: 0.45; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.7); }
+}
+@keyframes success-text-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.success-card { animation: success-card-in 0.45s ease-out both; }
+.success-badge { animation: success-pop 0.5s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.success-ring { animation: success-ring 1.4s 0.6s ease-out 2 both; }
+.success-check {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: success-draw 0.4s 0.55s ease-out forwards;
+}
+.success-text { animation: success-text-in 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .success-card, .success-badge, .success-ring, .success-text { animation: none; }
+  .success-ring { opacity: 0; }
+  .success-check { animation: none; stroke-dashoffset: 0; }
+}

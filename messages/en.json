@@ -164,6 +164,7 @@
     "emailPlaceholder": "username@mail.com",
     "notes": "Notes",
     "notesPlaceholder": "Write your notes...",
+    "optional": "(optional)",
     "submit": "Send",
     "sending": "Sending...",
     "successTitle": "We received your request",
@@ -171,9 +172,11 @@
     "errors": {
       "required": "This field is required.",
       "nameLength": "Name must be 2 to 60 characters.",
+      "nameInvalid": "Name can only contain letters and spaces.",
       "phoneInvalid": "Enter a valid Egyptian mobile number, e.g. 01012345678.",
       "emailInvalid": "Enter a valid email address.",
       "notesLength": "Notes must be 1000 characters or fewer.",
+      "notesShort": "Please write at least 5 characters.",
       "generic": "Something went wrong. Please try again or call us directly.",
       "notConfigured": "Sending is unavailable right now. Please call us directly."
     }

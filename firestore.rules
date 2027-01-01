@@ -8,8 +8,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // Contact / booking requests (src/app/actions/contact.ts)
-    match /contactRequests/{requestId} {
-      allow create: if isValidContact(request.resource.data);
+    // Collection id has a space ("contact us"), so match it through a variable.
+    match /{collectionId}/{requestId} {
+      allow create: if collectionId == 'contact us' && isValidContact(request.resource.data);
       allow read, update, delete: if false;
     }
 
@@ -74,18 +75,15 @@ service cloud.firestore {
     }
 
     function isValidContact(d) {
-      return d.keys().hasOnly(['name', 'phone', 'email', 'notes', 'service', 'locale', 'page', 'status', 'source', 'createdAt'])
-        && d.keys().hasAll(['name', 'phone', 'locale', 'status', 'source', 'createdAt'])
+      return d.keys().hasOnly(['name', 'phone', 'email', 'message', 'service', 'createAt'])
+        && d.keys().hasAll(['name', 'phone', 'message', 'createAt'])
         && d.name is string && d.name.size() >= 2 && d.name.size() <= 60
-        && d.phone is string && d.phone.matches('^\\+?[0-9]{10,14}$')
-        && optionalString(d.get('email', null), 254)
-        && optionalString(d.get('notes', null), 1000)
+        && d.phone is string && d.phone.matches('^01[0125][0-9]{8}$')
+        && (!('email' in d) || (d.email is string && d.email.size() <= 254
+            && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$')))
+        && d.message is string && d.message.size() >= 5 && d.message.size() <= 1000
         && optionalString(d.get('service', null), 80)
-        && optionalString(d.get('page', null), 200)
-        && d.locale in ['ar', 'en']
-        && d.status == 'new'
-        && d.source == 'website'
-        && d.createdAt == request.time;
+        && d.createAt == request.time;
     }
 
     function isValidSubscriber(d, email) {

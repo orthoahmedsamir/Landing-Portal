@@ -11,6 +11,8 @@ import { Container } from "@/components/ui/Container";
 import { Media } from "@/components/ui/Media";
 import { getContactInfo } from "@/content/contact-info";
 import { site } from "@/content/site";
+import { pick } from "@/content/types";
+import { cn } from "@/lib/cn";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -44,10 +46,11 @@ export default async function ContactPage({ params }: Props) {
             {/* Doctor banner, phone card and socials (inline-start); after the form on mobile */}
             <div className="order-2 flex flex-col gap-4 lg:order-1">
               <Media
-                src={site.images.contactBanner}
+                src={pick(site.images.contactBanner, locale)}
                 alt={t("contactPage.bannerAlt")}
                 sizes="(min-width: 1024px) 600px, 100vw"
-                className="aspect-[828/465] rounded-[var(--radius-card)]"
+                // Frame matches each language's image so nothing is cropped.
+                className={cn(locale === "en" ? "aspect-[1609/977]" : "aspect-[1672/941]", "rounded-[var(--radius-card)]")}
               />
               <ActionCard
                 tone="navy"
