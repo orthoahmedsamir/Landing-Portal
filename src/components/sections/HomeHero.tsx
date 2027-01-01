@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
+import { getHeroContent } from "@/content/hero";
 import { heroSlides, site } from "@/content/site";
 import { pick } from "@/content/types";
 import { Header } from "../layout/Header";
@@ -15,6 +16,8 @@ import { HeroMediaSlider } from "./HeroMediaSlider";
  */
 export async function HomeHero() {
   const [t, locale] = await Promise.all([getTranslations("hero"), getLocale()]);
+  // Text from Firestore (collection "content"); messages/*.json fill any missing field.
+  const content = await getHeroContent(locale);
 
   return (
     <section className="px-2 pt-2 sm:px-4 sm:pt-4">
@@ -34,16 +37,16 @@ export async function HomeHero() {
           <div className="relative z-10 order-2 text-center lg:order-1 lg:text-start">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-primary-300 ring-1 ring-inset ring-white/10 sm:text-sm">
               <SparkleIcon className="h-3 w-3" />
-              {t("eyebrow")}
+              {content.slogan ?? t("eyebrow")}
             </p>
             <h1 className="mt-5 text-[1.85rem] font-bold leading-[1.45] sm:text-4xl lg:text-[3rem] lg:leading-[1.4] ltr:lg:text-[2.6rem] ltr:lg:leading-[1.25]">
-              {t("title")}
+              {content.title ?? t("title")}
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-base font-semibold leading-relaxed text-primary-300 sm:text-lg lg:mx-0">
-              {t("lead")}
+              {content.subtitle ?? t("lead")}
             </p>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-loose text-white/65 sm:text-base lg:mx-0">
-              {t("description")}
+              {content.brief ?? t("description")}
             </p>
             <div className="mt-8 flex justify-center lg:justify-start">
               <Button href="/about" size="lg" className="min-w-44">

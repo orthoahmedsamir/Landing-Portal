@@ -2,10 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { cn } from "@/lib/cn";
 import { Band } from "../ui/Band";
 import { Container } from "../ui/Container";
-import { DesignIcon } from "../ui/DesignIcon";
+import { AnimatedIcon } from "../ui/AnimatedIcon";
 import { SectionHeading } from "../ui/SectionHeading";
 
-// Icons exported from Figma (Home frame, "data-privacy 1…4" layers).
+// Animated icons: public/images/icons/<icon>.gif + <icon>-still.webp (reduced motion).
 const items = [
   { key: "expertise", icon: "why-expertise" },
   { key: "technology", icon: "why-technology" },
@@ -95,7 +95,7 @@ function FeatureCard({
         elevated ? "" : "ring-1 ring-inset ring-white",
       )}
     >
-      <DesignIcon name={icon} className="h-12 w-12 transition-transform duration-300 group-hover:scale-110 sm:h-14 sm:w-14" />
+      <AnimatedIcon name={icon} size={112} className="h-12 w-12 transition-transform duration-300 group-hover:scale-110 sm:h-14 sm:w-14" />
       {/* Figma (About page): thin divider between the icon and the title */}
       {elevated && <hr aria-hidden="true" className="mt-4 w-4/5 border-primary-100" />}
       <h3 className="mt-3 text-sm font-bold text-ink sm:mt-4 sm:text-base">{title}</h3>

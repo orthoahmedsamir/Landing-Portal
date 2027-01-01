@@ -42,7 +42,7 @@ export const site = {
     aboutPageSecondary: "/images/about/about-page-secondary.webp" as string | null,
     /** Doctor banner next to the contact form. */
     contactBanner: "/images/about/doctor-banner.webp" as string | null,
-    recoveryDoctor: "/images/recovery/doctor.webp" as string | null,
+    recoveryDoctor: "/images/recovery/dr-ahmed-scrubs.webp" as string | null,
     doctorBio: "/images/about/doctor-banner.webp" as string | null,
     /** Poster for the About intro video (portrait). */
     aboutVideoPoster: "/images/about/video-poster.webp" as string | null,

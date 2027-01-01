@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { getContactInfo, whatsappLink } from "@/content/contact-info";
-import { DesignIcon } from "../ui/DesignIcon";
+import { AnimatedIcon } from "../ui/AnimatedIcon";
 import { PhoneRingIcon } from "../ui/PhoneRingIcon";
 import { FloatingDock } from "./FloatingDock";
 
@@ -17,7 +17,7 @@ export async function FloatingContact() {
         title={t("floating.whatsapp")}
         className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-whatsapp shadow-lg ring-1 ring-black/5 transition-transform hover:scale-105 sm:h-14 sm:w-14"
       >
-        <DesignIcon name="whatsapp" className="h-8 w-8 sm:h-9 sm:w-9" />
+        <AnimatedIcon name="whatsapp" size={112} className="h-8 w-8 sm:h-9 sm:w-9" />
       </a>
       <a
         href={info.phone.href}

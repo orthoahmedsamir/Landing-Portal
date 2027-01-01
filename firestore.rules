@@ -58,6 +58,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Editable page text (e.g. "hero-section", "slogan" for the home hero). Public read-only.
+    match /content/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

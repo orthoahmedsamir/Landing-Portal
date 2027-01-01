@@ -66,11 +66,12 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <LanguageSwitcher />
-          <a href={phone.href} className="group relative hidden items-center gap-3 pb-2 sm:flex">
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-400/70 to-transparent" />
+          <a href={phone.href} className="group relative hidden items-center gap-3 sm:flex">
+            {/* Underline hangs below the link so it doesn't push the circle off the language button's centre line */}
+            <span aria-hidden="true" className="absolute inset-x-0 -bottom-2 h-px bg-gradient-to-r from-transparent via-primary-400/70 to-transparent" />
             {/* Figma: teal circle with the animated ringing phone */}
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-500 shadow-[var(--shadow-button)] transition-colors group-hover:bg-primary-400 lg:h-[3.25rem] lg:w-[3.25rem]">
-              <PhoneRingIcon className="h-8 w-8" />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-500 shadow-[var(--shadow-button)] transition-colors group-hover:bg-primary-400">
+              <PhoneRingIcon className="h-6 w-6" />
             </span>
             <span className="leading-tight">
               <span className="block text-xs text-white/80">{t("header.callNow")}</span>

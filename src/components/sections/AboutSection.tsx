@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
-import { DesignIcon } from "../ui/DesignIcon";
+import { AnimatedIcon } from "../ui/AnimatedIcon";
 import { Media } from "../ui/Media";
 import { Swirls } from "../ui/Swirls";
 import { StatCounter } from "./StatCounter";
@@ -21,7 +21,7 @@ export async function AboutSection({ variant = "home" }: Props) {
 
 async function Highlights({ stacked }: { stacked?: boolean }) {
   const t = await getTranslations("about.highlights");
-  // Icons exported from Figma ("stethoscope 1", "stethoscope 1_2").
+  // Animated icons: public/images/icons/<icon>.gif + <icon>-still.webp (reduced motion).
   const items = [
     { key: "rehab", icon: "highlight-rehab" },
     { key: "normalLife", icon: "highlight-normal-life" },
@@ -32,7 +32,7 @@ async function Highlights({ stacked }: { stacked?: boolean }) {
         <li key={key} className="flex items-center gap-3 text-sm font-semibold text-ink sm:text-[15px]">
           {/* Figma: white rounded tile with the illustration icon */}
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-black/5">
-            <DesignIcon name={icon} className="h-7 w-7" />
+            <AnimatedIcon name={icon} size={112} className="h-7 w-7" />
           </span>
           {t(key)}
         </li>
@@ -117,7 +117,7 @@ async function AboutPage() {
             <Button href={phone.href} variant="whatsapp" size="lg" className="h-auto gap-3 py-2.5 ps-2.5">
               {/* Figma: WhatsApp logo inside the green call button */}
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white">
-                <DesignIcon name="whatsapp" className="h-7 w-7" />
+                <AnimatedIcon name="whatsapp" size={112} className="h-7 w-7" />
               </span>
               <span className="text-start leading-tight">
                 <span className="block text-xs font-medium opacity-90">{t("callNow")}</span>
