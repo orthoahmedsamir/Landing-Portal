@@ -33,7 +33,7 @@ type Props = {
  */
 export function Button({ href, variant = "primary", size = "md", className, children }: Props) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-colors duration-200",
+    "btn-fx inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap",
     variants[variant],
     sizes[size],
     className,

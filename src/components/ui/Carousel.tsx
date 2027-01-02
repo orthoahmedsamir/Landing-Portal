@@ -220,8 +220,8 @@ export function Carousel({
   // Figma: both arrows are solid teal circles; the unavailable direction is dimmed.
   const button = (_active: boolean) =>
     cn(
-      "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full shadow-[var(--shadow-button)] transition-colors disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none",
-      // On the teal band the arrows turn white so they don't blend into the background.
+      "btn-icon-fx flex h-10 w-10 cursor-pointer items-center justify-center rounded-full shadow-[var(--shadow-button)] disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none",
+      // On dark or teal bands the arrows turn white so they don't blend into the background.
       tone === "dark"
         ? "bg-white text-primary-600 hover:bg-primary-50 disabled:bg-white/30"
         : "bg-primary-500 text-white hover:bg-primary-400",
@@ -246,7 +246,7 @@ export function Carousel({
       </ul>
       {scrollable && (
         <div className="mt-6 flex justify-center gap-3">
-          <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label={prevLabel} className={button(false)}>
+          <button type="button" onClick={() => go(-1)} disabled={atStart} aria-label={prevLabel} className={cn(button(false), "btn-icon-fx--back")}>
             <ChevronIcon className="h-5 w-5 -scale-x-100 rtl:scale-x-100" />
           </button>
           <button type="button" onClick={() => go(1)} disabled={atEnd} aria-label={nextLabel} className={button(true)}>

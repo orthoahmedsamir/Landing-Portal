@@ -42,14 +42,14 @@ export async function Footer() {
   return (
     <footer className="px-2 pb-2 sm:px-4 sm:pb-4">
       <div className="relative">
-        <div className="rounded-[1.75rem] bg-navy-700 text-white sm:rounded-[var(--radius-frame)]">
+        <div className="rounded-[1.75rem] bg-primary-700 text-white sm:rounded-[var(--radius-frame)]">
           <Container className="grid grid-cols-[minmax(0,1fr)] gap-10 pb-10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.4fr] lg:gap-12 lg:pt-16">
             {/* Brand */}
             <div>
               <Link href="/" aria-label={t("brand.home")} className="inline-flex flex-col items-center">
                 <Logo className="h-20" />
               </Link>
-              {footer.title && <p className="mt-4 max-w-xs text-sm font-semibold leading-relaxed text-primary-300">{footer.title}</p>}
+              {footer.title && <p className="mt-4 max-w-xs text-sm font-semibold leading-relaxed text-primary-200">{footer.title}</p>}
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/75">{footer.brief ?? t("footer.bio")}</p>
             </div>
 
@@ -61,7 +61,7 @@ export async function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm">
                 {links.map((l) => (
                   <li key={l.key}>
-                    <Link href={l.href} className="text-white/80 transition-colors hover:text-primary-300">
+                    <Link href={l.href} className="text-white/80 transition-colors hover:text-primary-200">
                       {t(`nav.${l.key}`)}
                     </Link>
                   </li>
@@ -75,14 +75,14 @@ export async function Footer() {
               <ul className="mt-4 space-y-3 text-sm text-white/80">
                 {[contact.phone].map((p) => (
                   <li key={p.href}>
-                    <a href={p.href} className="flex items-center gap-2 hover:text-primary-300">
+                    <a href={p.href} className="flex items-center gap-2 hover:text-primary-200">
                       <MobileIcon className="h-4 w-4 shrink-0 text-white/60" />
                       <span dir="ltr">{p.display}</span>
                     </a>
                   </li>
                 ))}
                 <li>
-                  <a href={`mailto:${contact.email}`} className="flex items-center gap-2 hover:text-primary-300">
+                  <a href={`mailto:${contact.email}`} className="flex items-center gap-2 hover:text-primary-200">
                     <MailIcon className="h-4 w-4 shrink-0 text-white/60" />
                     <span dir="ltr">{contact.email}</span>
                   </a>
@@ -93,7 +93,7 @@ export async function Footer() {
                       href={footer.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-start gap-2 hover:text-primary-300"
+                      className="flex items-start gap-2 hover:text-primary-200"
                     >
                       <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-white/60" />
                       <span>{address}</span>
@@ -116,19 +116,19 @@ export async function Footer() {
           </Container>
 
           {/* Bottom row. On mobile back-to-top and contact sit in the flow; on desktop they move into the corner cut-outs. */}
-          <div className="border-t border-white/10">
+          <div className="border-t border-white/15">
             <Container className="flex flex-col items-center gap-4 py-6 lg:min-h-20 lg:flex-row lg:justify-center lg:py-0">
-              <div className="flex items-center gap-3 lg:hidden">
+              <div data-back-to-top-slot className="flex items-center gap-3 lg:hidden">
                 {backToTop}
                 {contactButton}
               </div>
-              <p className="text-xs text-white/65 sm:text-sm">{t("footer.copyright", { year: String(year) })}</p>
+              <p className="text-xs text-white/75 sm:text-sm">{t("footer.copyright", { year: String(year) })}</p>
             </Container>
           </div>
         </div>
 
         {/* Desktop corner cut-outs */}
-        <div className="absolute bottom-0 start-0 hidden rounded-se-[1.75rem] bg-white pe-3 pt-3 lg:block">
+        <div data-back-to-top-slot className="absolute bottom-0 start-0 hidden rounded-se-[1.75rem] bg-white pe-3 pt-3 lg:block">
           <span aria-hidden="true" className="corner-start absolute bottom-full start-0" />
           <span aria-hidden="true" className="corner-start absolute bottom-0 start-full" />
           {backToTop}

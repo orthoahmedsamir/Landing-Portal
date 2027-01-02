@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { GlobeIcon } from "../ui/icons";
 
 /** Toggles between ar and en, staying on the same page (PRD §2.5, FR-11). */
-export function LanguageSwitcher({ className }: { className?: string }) {
+export function LanguageSwitcher({ className, onDark = true }: { className?: string; onDark?: boolean }) {
   const t = useTranslations("language");
   const locale = useLocale() as Locale;
   const pathname = usePathname();
@@ -27,7 +27,10 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       data-track-label={next}
       onClick={() => startTransition(() => router.replace(pathname, { locale: next }))}
       className={cn(
-        "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-semibold text-navy-800 ring-1 ring-inset ring-navy-800/15 transition-colors hover:bg-primary-50 disabled:opacity-60",
+        "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold ring-1 ring-inset transition-colors disabled:opacity-60",
+        onDark
+          ? "bg-white/15 text-white ring-white/30 hover:bg-white/25"
+          : "bg-white text-navy-800 ring-navy-800/15 hover:bg-primary-50",
         className,
       )}
     >

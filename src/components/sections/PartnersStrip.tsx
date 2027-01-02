@@ -24,10 +24,10 @@ export async function PartnersStrip() {
   return (
     <section aria-labelledby="partners-title" className="py-12 lg:py-16">
       <Container>
-        <h2 id="partners-title" className="text-center text-lg font-bold text-ink sm:text-xl">
+        <h2 data-reveal id="partners-title" className="text-center text-lg font-bold text-ink sm:text-xl">
           {t("title")}
         </h2>
-        <div className="marquee relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
+        <div data-reveal className="marquee relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]">
           {/* Same speed whatever the number of cards: ~5s per card. */}
           <div className="marquee-track flex w-max" style={{ animationDuration: `${row.length * 5}s` }}>
             {/* Everything after the first set of partners is decorative, only there to make the loop seamless. */}

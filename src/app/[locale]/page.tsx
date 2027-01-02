@@ -9,6 +9,7 @@ import { RecoveryMethods } from "@/components/sections/RecoveryMethods";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 /** Rebuild every minute so Firestore rating changes show up quickly (the layout default is 5 minutes). */
 export const revalidate = 60;
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <PartnersStrip />
       <ArticlesSection />
       <ContactSection />
+      <ScrollReveal />
     </main>
   );
 }

@@ -58,33 +58,48 @@
   }
 }
 
-/* Rounded light hero frame (PRD §2.3 #3). Lightened from the original navy at the client's request ("option B"). */
+/* Rounded teal hero frame (PRD §2.3 #3). Brighter brand teal instead of the original navy, at the client's request ("option C"). */
 .hero-frame {
   background:
-    radial-gradient(70% 90% at 15% 0%, #ffffff 0%, transparent 60%),
-    linear-gradient(200deg, #fbfdfd 0%, var(--color-primary-50) 60%, var(--color-mint) 100%);
-}
-[dir="ltr"] .hero-frame {
-  background:
-    radial-gradient(70% 90% at 85% 0%, #ffffff 0%, transparent 60%),
-    linear-gradient(160deg, #fbfdfd 0%, var(--color-primary-50) 60%, var(--color-mint) 100%);
+    radial-gradient(80% 100% at 75% 0%, rgb(255 255 255 / 0.22) 0%, transparent 60%),
+    linear-gradient(160deg, #3f9d9d 0%, #2f8686 50%, #277373 100%);
 }
 
-/* Teal band (conferences, doctor bio): replaces the old navy-800 blocks. */
-.band-teal {
-  background: linear-gradient(160deg, #3a9c9c 0%, #2f8585 50%, var(--color-primary-600) 100%);
+/* Light frame for the home hero; the doctor photo's faded edges blend into it. */
+.hero-frame--light {
+  background: linear-gradient(160deg, #ffffff 0%, var(--color-primary-50) 100%);
 }
 
-/* White "sticker" outline around the transparent hero cut-out photo (it sits on a teal arch) */
-.hero-cutout {
-  --o: 2.5px;
-  --c: #fff;
-  filter:
-    drop-shadow(var(--o) 0 0 var(--c))
-    drop-shadow(calc(-1 * var(--o)) 0 0 var(--c))
-    drop-shadow(0 var(--o) 0 var(--c))
-    drop-shadow(0 calc(-1 * var(--o)) 0 var(--c))
-    drop-shadow(0 24px 40px rgb(0 0 0 / 0.25));
+/*
+ * Home hero photo. Its wave runs off the outer edge, which sits flush with the frame; the top, bottom and the
+ * inner edge (toward the text) fade into the light frame. --inner points from that inner edge inward.
+ * The top fade stays within the first 5%: the doctor's hair starts about 7% down, and a deeper fade
+ * washes it out to white.
+ */
+.hero-photo {
+  --inner: to left;
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 5%),
+    linear-gradient(var(--inner), transparent, #000 22%);
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 5%),
+    linear-gradient(var(--inner), transparent, #000 22%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+[dir="ltr"] .hero-photo {
+  --inner: to right;
+}
+/* On phones the photo is centred in the column, so every edge fades. */
+@media (width < 64rem) {
+  .hero-photo {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent, #000 5%, #000 88%, transparent),
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 5%, #000 88%, transparent),
+      linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
 }
 
 /* Faded "echo" copy of section titles (PRD §2.3 #1) */
@@ -144,6 +159,13 @@
 .corner-end { background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
 [dir="rtl"] .corner-start { background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
 [dir="rtl"] .corner-end { background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), #fff var(--r)); }
+
+/* Hero media card: timer bar that fills while a slide is shown (visual only; HeroMediaSlider times the slides). */
+@keyframes hero-slide-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-slide-timer { animation: hero-slide-timer linear forwards; }
 
 /* Partner logos marquee: the track holds the list twice and slides by half its width. */
 @keyframes marquee {
@@ -225,4 +247,123 @@
   .success-card, .success-badge, .success-ring, .success-text { animation: none; }
   .success-ring { opacity: 0; }
   .success-check { animation: none; stroke-dashoffset: 0; }
+}
+
+/*
+ * Home page scroll reveal (<ScrollReveal>): `.reveal` is added by JS only, so content is never hidden
+ * without it. data-reveal picks the motion; "start"/"end" follow the reading direction.
+ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+}
+.reveal[data-reveal="start"] { transform: translateX(calc(-40px * var(--dir, 1))); }
+.reveal[data-reveal="end"] { transform: translateX(calc(40px * var(--dir, 1))); }
+.reveal[data-reveal="zoom"] { transform: scale(0.94); }
+[dir="rtl"] .reveal { --dir: -1; }
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+/* Home hero entrance: text rises in line by line, the photo settles, notes pop and the arrow draws itself. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(22px); }
+}
+@keyframes hero-photo-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+}
+@keyframes hero-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  70% { opacity: 1; transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+/* Looping: the line draws, the head follows, both hold, fade out, then redraw. */
+@keyframes hero-draw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  30%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes hero-draw-head {
+  0%, 30% { stroke-dashoffset: 1; opacity: 1; }
+  38%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes hero-dots-in {
+  from { opacity: 0; transform: scale(0); }
+}
+.hero-rise { animation: hero-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-photo-in {
+  animation: hero-photo-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom;
+}
+.hero-pop { animation: hero-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.hero-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-draw 4.5s ease-in-out var(--d, 0s) infinite backwards;
+}
+.hero-draw path + path { animation-name: hero-draw-head; }
+.hero-dots > span { animation: hero-dots-in 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-photo-in, .hero-pop, .hero-dots > span { animation: none; }
+  .hero-draw path { animation: none; stroke-dashoffset: 0; }
+}
+
+/*
+ * Button hover effects. Unlayered, so this transition list replaces the utilities' `transition-colors`.
+ * .btn-fx (pill CTAs): lifts, a shine sweeps across, the icon nudges toward the reading direction, presses on click.
+ * .btn-icon-fx (round icon buttons): grows slightly, icon nudges, presses on click.
+ */
+.btn-fx,
+.btn-icon-fx {
+  transition:
+    color 0.2s, background-color 0.2s, box-shadow 0.3s, opacity 0.2s,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.btn-fx > svg,
+.btn-icon-fx > svg { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+[dir="rtl"] :is(.btn-fx, .btn-icon-fx) { --btn-dir: -1; }
+
+.btn-fx {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.btn-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
+  transform: translateX(calc(-110% * var(--btn-dir, 1)));
+  pointer-events: none;
+}
+.btn-fx:not(:disabled):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -10px rgb(13 110 104 / 0.55);
+}
+.btn-fx:not(:disabled):hover::after {
+  transform: translateX(calc(110% * var(--btn-dir, 1)));
+  transition: transform 0.7s ease;
+}
+.btn-fx:not(:disabled):active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
+
+.btn-icon-fx:not(:disabled):hover { transform: scale(1.08); }
+.btn-icon-fx:not(:disabled):active { transform: scale(0.94); transition-duration: 0.1s; }
+
+.btn-icon-fx--back { --btn-back: -1; } /* "previous" arrows nudge backwards */
+:is(.btn-fx, .btn-icon-fx):not(:disabled):hover > svg {
+  transform: translateX(calc(4px * var(--btn-dir, 1) * var(--btn-back, 1)));
+}
+/* Menu / close icons don't point anywhere: turn them a little instead. */
+.btn-icon-fx--still:not(:disabled):hover > svg { transform: rotate(90deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-fx, .btn-icon-fx, .btn-fx > svg, .btn-icon-fx > svg { transition: color 0.2s, background-color 0.2s, box-shadow 0.2s; }
+  .btn-fx::after { display: none; }
+  :is(.btn-fx, .btn-icon-fx):hover, :is(.btn-fx, .btn-icon-fx):hover > svg { transform: none !important; }
 }

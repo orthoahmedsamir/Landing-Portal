@@ -34,6 +34,7 @@ export function SectionHeading({
   const dark = tone === "dark";
   return (
     <div
+      data-reveal
       className={cn(
         "flex flex-col",
         align === "center" ? "items-center text-center" : "items-start text-start",

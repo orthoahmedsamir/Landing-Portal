@@ -182,7 +182,7 @@ function ContactFormBody({
       <button
         type="submit"
         disabled={pending}
-        className="mt-7 inline-flex h-12 min-w-44 cursor-pointer items-center justify-center rounded-full bg-gradient-to-b from-primary-400 to-primary-600 px-8 font-semibold text-white shadow-[var(--shadow-button)] transition-colors hover:from-primary-500 hover:to-primary-700 disabled:cursor-wait disabled:opacity-60"
+        className="btn-fx mt-7 inline-flex h-12 min-w-44 cursor-pointer items-center justify-center rounded-full bg-gradient-to-b from-primary-400 to-primary-600 px-8 font-semibold text-white shadow-[var(--shadow-button)] hover:from-primary-500 hover:to-primary-700 disabled:cursor-wait disabled:opacity-60"
       >
         {pending ? t("sending") : t("submit")}
       </button>

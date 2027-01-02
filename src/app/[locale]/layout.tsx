@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { FirebaseAnalytics } from "@/components/analytics/FirebaseAnalytics";
+import { FloatingBackToTop } from "@/components/layout/FloatingBackToTop";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { ContactInfoProvider } from "@/components/providers/ContactInfoProvider";
 import { SiteStructuredData } from "@/components/seo/StructuredData";
@@ -83,6 +84,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             {children}
             <Footer />
             <FloatingContact />
+            <FloatingBackToTop />
           </ContactInfoProvider>
         </NextIntlClientProvider>
         {/* Suspense: it reads the URL search params, which must not block static rendering. */}

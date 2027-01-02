@@ -30,12 +30,13 @@ export const site = {
   ],
   images: {
     /**
-     * Hero cut-out photo (doctor at an AAOS podium). Kept per language so each can get its own photo,
-     * but both use the same file: mirroring it for English would flip the AAOS lettering.
+     * Home hero photo (doctor at a podium over a teal wave), 1312×1199, opaque. The wave runs off one edge,
+     * so the photo is mirrored per language to keep that edge on the frame's outer side, opposite the text
+     * (doctor left in Arabic, right in English).
      */
-    heroDoctor: {
-      ar: "/images/hero/doctor.webp",
-      en: "/images/hero/doctor.webp",
+    heroPhoto: {
+      ar: "/images/hero/photo-ar.webp",
+      en: "/images/hero/photo-en.webp",
     } as Localized<string>,
     aboutHome: "/images/about/about-home.webp" as string | null,
     aboutPagePrimary: "/images/about/about-page-primary.webp" as string | null,
@@ -65,28 +66,28 @@ export type HeroSlide = {
 };
 
 /**
- * Slides in the hero media card (silent looping clips or images).
- * TODO(client): slides 2–3 are placeholders — replace with real clips/photos or remove them.
+ * Slides in the hero media card (silent looping clips or images). A .gif needs a <name>-still.webp beside it.
+ * The card auto-advances (see HERO_SLIDE_INTERVAL in HeroMediaSlider).
  * With a single slide the arrows are hidden automatically.
  */
 export const heroSlides: HeroSlide[] = [
   {
-    id: "xray",
-    kind: "video",
-    src: "/videos/hero-xray.mp4",
-    label: { ar: "فحص صورة أشعة للقدم والكاحل", en: "Reviewing a foot and ankle X-ray" },
+    id: "knee-pain",
+    kind: "image",
+    src: "/images/hero/knee-pain.gif",
+    label: { ar: "تحديد مصدر ألم المفصل بدقة", en: "Pinpointing the source of joint pain" },
   },
   {
-    id: "surgery",
+    id: "knee-xray",
     kind: "image",
-    src: null,
-    label: { ar: "جراحة دقيقة للقدم والكاحل", en: "Precise foot and ankle surgery" },
+    src: "/images/hero/knee-xray.gif",
+    label: { ar: "أشعة سينية لمفصل الركبة", en: "An X-ray of the knee joint" },
   },
   {
-    id: "rehab",
+    id: "knee-scan",
     kind: "image",
-    src: null,
-    label: { ar: "متابعة وتأهيل بعد العملية", en: "Follow-up and rehab after surgery" },
+    src: "/images/hero/knee-scan.gif",
+    label: { ar: "قراءة دقيقة لصور الأشعة", en: "Careful reading of the scans" },
   },
 ];
 

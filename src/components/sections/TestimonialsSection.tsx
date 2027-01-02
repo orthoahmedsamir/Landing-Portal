@@ -21,7 +21,6 @@ export async function TestimonialsSection() {
   return (
     <section aria-labelledby="testimonials-title" className="py-16 lg:py-24">
       <Container>
-        <PlatformRatings className="mb-12 lg:mb-16" />
         <SectionHeading
           id="testimonials-title"
           showMark
@@ -30,38 +29,45 @@ export async function TestimonialsSection() {
           echo={1}
           subtitle={t("subtitle")}
         />
+        <div data-reveal>
+          <PlatformRatings className="mt-10" />
+        </div>
         {testimonials.length > 0 && (
-          <Carousel
-            className="mx-auto mt-10 max-w-[1000px]"
-            label={t("title")}
-            prevLabel={t("prev")}
-            nextLabel={t("next")}
-            itemClassName="w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
-          >
-            {testimonials.map((item) => (
-              <VideoTestimonialCard key={item.id} testimonial={item} labels={labels} />
-            ))}
-          </Carousel>
+          <div data-reveal>
+            <Carousel
+              className="mx-auto mt-10 max-w-[1000px]"
+              label={t("title")}
+              prevLabel={t("prev")}
+              nextLabel={t("next")}
+              itemClassName="w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+            >
+              {testimonials.map((item) => (
+                <VideoTestimonialCard key={item.id} testimonial={item} labels={labels} />
+              ))}
+            </Carousel>
+          </div>
         )}
         {ratings.length > 0 && (
-          <Carousel
-            className="mx-auto mt-12 max-w-[1000px]"
-            label={t("reviews")}
-            autoPlay={4000}
-            highlight
-            prevLabel={t("prev")}
-            nextLabel={t("next")}
-            itemClassName="w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
-          >
-            {ratings.map((item, i) => (
-              <RatingCard
-                key={item.id}
-                rating={item}
-                index={i}
-                labels={{ rating: labels.rating, readComment: t("readComment") }}
-              />
-            ))}
-          </Carousel>
+          <div data-reveal>
+            <Carousel
+              className="mx-auto mt-12 max-w-[1000px]"
+              label={t("reviews")}
+              autoPlay={4000}
+              highlight
+              prevLabel={t("prev")}
+              nextLabel={t("next")}
+              itemClassName="w-[78%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
+            >
+              {ratings.map((item, i) => (
+                <RatingCard
+                  key={item.id}
+                  rating={item}
+                  index={i}
+                  labels={{ rating: labels.rating, readComment: t("readComment") }}
+                />
+              ))}
+            </Carousel>
+          </div>
         )}
       </Container>
     </section>

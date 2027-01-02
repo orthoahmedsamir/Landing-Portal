@@ -28,7 +28,7 @@ export function ShareBar({ title, className }: { title: string; className?: stri
   ];
 
   const button =
-    "flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform hover:-translate-y-0.5";
+    "btn-icon-fx flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-black/5";
 
   async function copy() {
     try {

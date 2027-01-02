@@ -51,7 +51,7 @@ async function AboutHome() {
         <Swirls className="text-primary-500/[0.07]" />
       </div>
       <Container className="relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
+        <div data-reveal="start">
           {/* Figma: small dark label above a teal title */}
           <p className="text-lg font-bold text-ink">{t("eyebrow")}</p>
           <h2 id="about-title" className="mt-1 text-2xl font-bold leading-snug text-primary-500 sm:text-3xl lg:text-4xl">
@@ -67,7 +67,7 @@ async function AboutHome() {
           </Button>
         </div>
 
-        <div>
+        <div data-reveal="end">
           <Media
             src={site.images.aboutHome}
             alt={t("imageAlt")}

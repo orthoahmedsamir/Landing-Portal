@@ -40,11 +40,11 @@ export async function RecoveryMethods() {
         <SectionHeading id="recovery-title" title={t("title")} titleTone="teal" echo={2} />
 
         <div className="mt-10 grid items-center gap-10 lg:mt-6 lg:grid-cols-[1fr_1.6fr_1fr] lg:gap-6">
-          <ul className="order-2 grid grid-cols-2 gap-8 lg:order-1 lg:grid-cols-1 lg:gap-16">{startColumn.map(item)}</ul>
+          <ul data-reveal-stagger="start" className="order-2 grid grid-cols-2 gap-8 lg:order-1 lg:grid-cols-1 lg:gap-16">{startColumn.map(item)}</ul>
 
           {/* Centre image on an arc, with floating notes */}
           {/* Figma: photo rises into the echo heading; thin half-circle arch behind the shoulders */}
-          <div className="relative order-1 mx-auto -mt-14 w-full max-w-sm lg:order-2 lg:-mt-36 lg:max-w-none">
+          <div data-reveal="zoom" className="relative order-1 mx-auto -mt-14 w-full max-w-sm lg:order-2 lg:-mt-36 lg:max-w-none">
             <div
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 aspect-[2/1] rounded-t-full border border-b-0 border-primary-400/70"
@@ -78,7 +78,7 @@ export async function RecoveryMethods() {
             </p>
           </div>
 
-          <ul className="order-3 grid grid-cols-2 gap-8 lg:grid-cols-1 lg:gap-16">{endColumn.map(item)}</ul>
+          <ul data-reveal-stagger="end" className="order-3 grid grid-cols-2 gap-8 lg:grid-cols-1 lg:gap-16">{endColumn.map(item)}</ul>
         </div>
       </Container>
     </section>

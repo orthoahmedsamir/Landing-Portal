@@ -91,7 +91,7 @@ export function ConferenceGallery({ title, photos, startAt, onClose, labels }: P
   };
 
   const navButton =
-    "absolute top-1/2 z-10 grid h-11 w-11 cursor-pointer -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md transition hover:bg-primary-500 hover:ring-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 sm:h-12 sm:w-12";
+    "absolute top-1/2 z-10 grid h-11 w-11 cursor-pointer -translate-y-1/2 btn-icon-fx place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 backdrop-blur-md hover:bg-primary-500 hover:ring-primary-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-300 sm:h-12 sm:w-12";
 
   return (
     <dialog
@@ -154,7 +154,7 @@ export function ConferenceGallery({ title, photos, startAt, onClose, labels }: P
 
             {total > 1 && (
               <>
-                <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className={cn(navButton, "start-3 sm:start-6")}>
+                <button type="button" onClick={() => go(-1)} aria-label={labels.prev} className={cn(navButton, "btn-icon-fx--back start-3 sm:start-6")}>
                   <ChevronIcon className="h-5 w-5 -scale-x-100 rtl:scale-x-100" />
                 </button>
                 <button type="button" onClick={() => go(1)} aria-label={labels.next} className={cn(navButton, "end-3 sm:end-6")}>

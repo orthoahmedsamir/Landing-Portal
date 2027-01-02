@@ -19,8 +19,11 @@ const links = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-/** Transparent header that sits inside the light hero frame (PRD §3). */
-export function Header() {
+/**
+ * Transparent header that sits inside the hero frame (PRD §3).
+ * `onDark` (default) is for the teal inner-page heroes; pass `onDark={false}` on the light home hero.
+ */
+export function Header({ onDark = true }: { onDark?: boolean }) {
   const t = useTranslations();
   const pathname = usePathname();
   const { phone } = useContactInfo();
@@ -37,12 +40,12 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="relative z-30 text-ink">
+    <header className={cn("relative z-30", onDark ? "text-white" : "text-ink")}>
       <Container className="flex items-center justify-between gap-4 py-4 lg:py-6">
         <Link href="/" aria-label={t("brand.home")} className="flex shrink-0 flex-col items-center">
           {/* Figma logo: mark only on phones, full logo with the name from sm up */}
-          <LogoMark className="h-11 sm:hidden" />
-          <Logo onDark={false} className="hidden h-[4.5rem] sm:block lg:h-20" />
+          <LogoMark onDark={onDark} className="h-11 sm:hidden" />
+          <Logo onDark={onDark} className="hidden h-[4.5rem] sm:block lg:h-20" />
         </Link>
 
         <nav aria-label={t("nav.label")} className="hidden lg:block">
@@ -53,8 +56,13 @@ export function Header() {
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
                   className={cn(
-                    "text-[15px] transition-colors hover:text-primary-600",
-                    isActive(l.href) ? "font-semibold text-primary-600" : "text-navy-700",
+                    "text-[15px] transition-colors",
+                    onDark ? "hover:text-white" : "hover:text-primary-600",
+                    isActive(l.href)
+                      ? cn("font-semibold", onDark ? "text-white" : "text-primary-600")
+                      : onDark
+                        ? "text-white/80"
+                        : "text-navy-700",
                   )}
                 >
                   {t(`nav.${l.key}`)}
@@ -65,24 +73,40 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <LanguageSwitcher />
+          <LanguageSwitcher onDark={onDark} />
           <a href={phone.href} className="group relative hidden items-center gap-3 sm:flex">
             {/* Underline hangs below the link so it doesn't push the circle off the language button's centre line */}
-            <span aria-hidden="true" className="absolute inset-x-0 -bottom-2 h-px bg-gradient-to-r from-transparent via-primary-400/70 to-transparent" />
-            {/* Figma: teal circle with the animated ringing phone */}
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-500 shadow-[var(--shadow-button)] transition-colors group-hover:bg-primary-400">
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute inset-x-0 -bottom-2 h-px bg-gradient-to-r from-transparent to-transparent",
+                onDark ? "via-white/50" : "via-primary-400/70",
+              )}
+            />
+            {/* Teal circle with the animated (white) ringing phone; darker with a ring on the teal hero */}
+            <span
+              className={cn(
+                "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-colors",
+                onDark
+                  ? "bg-primary-700 shadow-lg ring-2 ring-white/40 group-hover:bg-navy-800"
+                  : "bg-primary-500 shadow-[var(--shadow-button)] group-hover:bg-primary-400",
+              )}
+            >
               <PhoneRingIcon className="h-6 w-6" />
             </span>
             <span className="leading-tight">
-              <span className="block text-xs text-muted">{t("header.callNow")}</span>
-              <span dir="ltr" className="block text-base font-bold text-primary-600">
+              <span className={cn("block text-xs", onDark ? "text-white/80" : "text-muted")}>{t("header.callNow")}</span>
+              <span dir="ltr" className={cn("block text-base font-bold", onDark ? "text-white" : "text-primary-600")}>
                 {phone.display}
               </span>
             </span>
           </a>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy-800 ring-1 ring-inset ring-navy-800/15 lg:hidden"
+            className={cn(
+              "btn-icon-fx btn-icon-fx--still flex h-10 w-10 cursor-pointer items-center justify-center rounded-full ring-1 ring-inset lg:hidden",
+              onDark ? "bg-white/15 ring-white/30" : "bg-white text-navy-800 ring-navy-800/15",
+            )}
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}

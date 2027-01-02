@@ -7,48 +7,61 @@ import { Header } from "../layout/Header";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
 import { ArrowIcon, SparkleIcon } from "../ui/icons";
-import { Swirls } from "../ui/Swirls";
+import { HeroFloatingIcons } from "./HeroFloatingIcons";
 import { HeroMediaSlider } from "./HeroMediaSlider";
 
 /**
- * Home hero (PRD §5.1). Bottom padding leaves room for <WhyChooseUs variant="overlap">,
- * which is pulled up over the frame's bottom edge.
+ * Home hero (PRD §5.1): light frame with the doctor photo (podium over a teal wave) on the inline-end side.
+ * Bottom padding leaves room for <WhyChooseUs variant="overlap">, which is pulled up over the frame's bottom edge.
  */
 export async function HomeHero() {
   const [t, locale] = await Promise.all([getTranslations("hero"), getLocale()]);
   // Text from Firestore (collection "content"); messages/*.json fill any missing field.
   const content = await getHeroContent(locale);
+  const photo = pick(site.images.heroPhoto, locale);
 
   return (
     <section className="px-2 pt-2 sm:px-4 sm:pt-4">
-      <div className="hero-frame relative overflow-hidden rounded-[1.75rem] text-ink sm:rounded-[var(--radius-frame)]">
-        <Swirls className="text-primary-500/[0.07]" />
-        <Header />
+      <div className="hero-frame hero-frame--light relative overflow-hidden rounded-[1.75rem] text-ink sm:rounded-[var(--radius-frame)]">
+        {/* Desktop: the photo sits on the frame's bottom edge, flush with its outer side (left in AR, right in EN),
+            sized by width (capped) so the doctor's head stays below the header; its top and inner edge fade out.
+            `sizes` is 1px below lg so phones only fetch a tiny placeholder for this copy. */}
+        <Image
+          src={photo}
+          alt={t("doctorImageAlt")}
+          width={1312}
+          height={1199}
+          priority
+          sizes="(min-width: 1024px) min(58vw, 46rem), 1px"
+          className="hero-photo hero-photo-in absolute bottom-0 left-0 hidden h-auto w-[58%] max-w-[46rem] ltr:left-auto ltr:right-0 lg:block"
+        />
+
+        <Header onDark={false} />
 
         {/* Figma: column of small decorative dots at the hero's inline-start edge */}
-        <div aria-hidden="true" className="absolute start-5 top-1/2 hidden -translate-y-1/2 grid-cols-3 gap-2.5 lg:grid">
+        <div aria-hidden="true" className="hero-dots absolute start-5 top-1/2 hidden -translate-y-1/2 grid-cols-3 gap-2.5 lg:grid">
           {Array.from({ length: 18 }, (_, i) => (
-            <span key={i} className="h-1.5 w-1.5 rounded-full bg-primary-500/30" />
+            <span key={i} style={{ animationDelay: `${0.3 + i * 0.04}s` }} className="h-1.5 w-1.5 rounded-full bg-primary-500/30" />
           ))}
         </div>
 
-        <Container className="relative grid items-center gap-8 pb-36 pt-2 sm:pb-40 lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:pb-60 lg:pt-6">
+        <Container className="relative grid items-center gap-8 pb-36 pt-2 sm:pb-40 lg:min-h-[34rem] lg:grid-cols-[1fr_1.05fr] lg:gap-4 lg:pb-44 lg:pt-6">
           {/* Text — first in DOM so it sits on the inline-start side (right in AR, left in EN) */}
           <div className="relative z-10 order-2 text-center lg:order-1 lg:text-start">
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-primary-600 ring-1 ring-inset ring-primary-500/30 sm:text-sm">
+            <p style={{ animationDelay: "0.1s" }} className="hero-rise inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-medium text-primary-600 ring-1 ring-inset ring-primary-500/30 sm:text-sm">
               <SparkleIcon className="h-3 w-3" />
               {content.slogan ?? t("eyebrow")}
             </p>
-            <h1 className="mt-5 text-[1.85rem] font-bold leading-[1.45] sm:text-4xl lg:text-[3rem] lg:leading-[1.4] ltr:lg:text-[2.6rem] ltr:lg:leading-[1.25]">
+            <h1 style={{ animationDelay: "0.2s" }} className="hero-rise mt-5 text-[1.85rem] font-bold leading-[1.45] sm:text-4xl lg:text-[3rem] lg:leading-[1.4] ltr:lg:text-[2.6rem] ltr:lg:leading-[1.25]">
               {content.title ?? t("title")}
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base font-semibold leading-relaxed text-primary-600 sm:text-lg lg:mx-0">
+            <p style={{ animationDelay: "0.35s" }} className="hero-rise mx-auto mt-5 max-w-xl text-base font-semibold leading-relaxed text-primary-600 sm:text-lg lg:mx-0">
               {content.subtitle ?? t("lead")}
             </p>
-            <p className="mx-auto mt-4 max-w-xl text-sm leading-loose text-muted sm:text-base lg:mx-0">
+            <p style={{ animationDelay: "0.45s" }} className="hero-rise mx-auto mt-4 max-w-xl text-sm leading-loose text-muted sm:text-base lg:mx-0">
               {content.brief ?? t("description")}
             </p>
-            <div className="mt-8 flex justify-center lg:justify-start">
+            <div style={{ animationDelay: "0.55s" }} className="hero-rise mt-8 flex justify-center lg:justify-start">
               <Button href="/about" size="lg" className="min-w-44">
                 {t("cta")}
                 <ArrowIcon className="h-4 w-4 ltr:-scale-x-100" />
@@ -56,27 +69,24 @@ export async function HomeHero() {
             </div>
           </div>
 
-          {/* Media. On desktop it is pulled 2rem past the frame's bottom edge (pb-60 + 2rem), so only the podium's
-              dark base is clipped and the AAOS band stays above the Why-us card. On mobile the photo fades out at the bottom. */}
-          <div className="relative order-1 mx-auto w-full max-w-sm sm:max-w-md lg:order-2 lg:-mb-[17rem] lg:max-w-none lg:self-end">
-            {/* Teal arch behind the cut-out photo, so the doctor stands out on the light frame */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full lg:inset-x-[4%] bg-gradient-to-b from-primary-400 via-primary-500 to-primary-600 [mask-image:linear-gradient(to_bottom,#000_75%,transparent)] lg:[mask-image:none]"
-            />
-            <div aria-hidden="true" className="absolute inset-x-[15%] bottom-[10%] top-[15%] rounded-full bg-white/25 blur-3xl" />
+          {/* Media column. On desktop the photo is placed on the frame itself, so this column only
+              positions the badge, arrow and clip card over it. On mobile it shows the photo. */}
+          <div className="relative order-1 mx-auto w-full max-w-md lg:order-2 lg:max-w-none lg:self-stretch">
             <Image
-              src={pick(site.images.heroDoctor, locale)}
+              src={photo}
               alt={t("doctorImageAlt")}
-              width={1138}
-              height={1382}
+              width={1312}
+              height={1199}
               priority
-              sizes="(min-width: 1024px) 620px, (min-width: 640px) 450px, 384px"
-              className="hero-cutout relative mx-auto h-auto w-full max-w-none [mask-image:linear-gradient(to_bottom,#000_86%,transparent)] lg:-ms-[2.5%] lg:w-[105%] lg:[mask-image:none]"
+              sizes="(min-width: 1024px) 1px, (min-width: 640px) 448px, 100vw"
+              className="hero-photo hero-photo-in h-auto w-full lg:hidden"
             />
 
-            {/* Outlined note with a glowing dot — inline-end side, beside the head */}
-            <div className="absolute end-0 top-[38%] flex items-center gap-3 lg:end-[2%] lg:top-[24%]">
+            <HeroFloatingIcons />
+
+            {/* Note with a glowing dot — beside the doctor's collar, on the text side (clear of his face,
+                the drawn arrow and the clip card). The English note is longer, so it sits further out. */}
+            <div style={{ animationDelay: "0.9s" }} className="hero-pop absolute start-0 top-[36%] flex items-center gap-3 lg:start-[-3%] lg:top-[36%] ltr:lg:start-[-14%] ltr:lg:top-[32%]">
               <p className="rounded-full bg-navy-800 px-4 py-2 text-xs font-semibold text-white shadow-lg ring-1 ring-inset ring-white/70 sm:px-5 sm:py-2.5 sm:text-sm">
                 {t("badgePain")}
               </p>
@@ -92,19 +102,21 @@ export async function HomeHero() {
               aria-hidden="true"
               viewBox="0 0 120 110"
               fill="none"
-              className="absolute start-[2%] top-[26%] hidden w-20 text-primary-500 ltr:-scale-x-100 lg:block"
+              style={{ "--d": "1.1s" } as React.CSSProperties}
+              className="hero-draw absolute start-[2%] top-[34%] hidden w-20 text-primary-500 lg:top-[18%] ltr:-scale-x-100 lg:block"
             >
               <path
+                pathLength={1}
                 d="M108 6c4 30-14 52-34 48-16-3-14-26 2-26 18 0 18 32-4 50-14 11-34 18-58 22"
                 stroke="currentColor"
                 strokeWidth="2.5"
                 strokeLinecap="round"
               />
-              <path d="M26 92 12 100l14 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <path pathLength={1} d="M26 92 12 100l14 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
 
-            {/* Clip slider card — overlaps toward the text on desktop, sits low on mobile */}
-            <div className="absolute bottom-[36%] start-[-2%] w-[48%] lg:bottom-[40%] lg:start-[-4%] lg:w-[50%]">
+            {/* Clip slider card — low on the inline-start side of the media column, toward the text */}
+            <div style={{ animationDelay: "0.7s" }} className="hero-rise absolute bottom-[4%] start-[-2%] w-[40%] lg:bottom-[-10%] lg:start-[-4%] lg:w-[36%]">
               <HeroMediaSlider
                 slides={heroSlides.map((s) => ({ id: s.id, kind: s.kind, src: s.src, label: pick(s.label, locale) }))}
                 labels={{

@@ -35,7 +35,7 @@ export function NewsletterForm() {
       </div>
       <div
         className={cn(
-          "flex items-center rounded-full bg-navy-800 p-1 ring-1 ring-inset transition-colors focus-within:ring-primary-400",
+          "flex items-center rounded-full bg-black/15 p-1 ring-1 ring-inset transition-colors focus-within:ring-primary-400",
           error ? "ring-red-400" : "ring-white/10",
         )}
       >
@@ -57,7 +57,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={pending}
-          className="h-10 shrink-0 rounded-full bg-gradient-to-b from-primary-400 to-primary-600 px-6 text-sm font-semibold text-white transition-colors hover:from-primary-500 hover:to-primary-700 disabled:opacity-60"
+          className="btn-fx h-10 shrink-0 cursor-pointer rounded-full bg-gradient-to-b from-primary-400 to-primary-600 px-6 text-sm font-semibold text-white hover:from-primary-500 hover:to-primary-700 disabled:opacity-60"
         >
           {pending ? "…" : t("submit")}
         </button>
