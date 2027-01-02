@@ -317,7 +317,18 @@
     "prev": "Previous review",
     "next": "Next review",
     "reviews": "Patient ratings",
-    "readComment": "Hover to read the review"
+    "readComment": "Hover to read the review",
+    "platforms": {
+      "stars": "Rated {rate} out of {max}",
+      "rating": "{rate}/{max} Rating",
+      "reviewsCount": "More than {users} reviews",
+      "vezeetaName": "Vezeeta",
+      "vezeetaSource": "on Vezeeta Platform",
+      "googleName": "Google",
+      "googleSource": "on Google Search",
+      "vezeetaLink": "See the reviews on Vezeeta (opens in a new tab)",
+      "googleLink": "See the reviews on Google (opens in a new tab)"
+    }
   },
   "partners": {
     "title": "Trusted by leading hospitals and medical centres"

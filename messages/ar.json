@@ -317,7 +317,18 @@
     "prev": "التعليق السابق",
     "next": "التعليق التالي",
     "reviews": "تقييمات المرضى",
-    "readComment": "مرّر لقراءة التعليق"
+    "readComment": "مرّر لقراءة التعليق",
+    "platforms": {
+      "stars": "التقييم {rate} من {max}",
+      "rating": "تقييم {rate}/{max}",
+      "reviewsCount": "أكثر من {users} تقييم",
+      "vezeetaName": "فيزيتا",
+      "vezeetaSource": "على منصة فيزيتا",
+      "googleName": "جوجل",
+      "googleSource": "على بحث جوجل",
+      "vezeetaLink": "عرض التقييمات على فيزيتا (يفتح في نافذة جديدة)",
+      "googleLink": "عرض التقييمات على جوجل (يفتح في نافذة جديدة)"
+    }
   },
   "partners": {
     "title": "موثوق بنا من قبل المستشفيات والمراكز الأكثر شهرة"

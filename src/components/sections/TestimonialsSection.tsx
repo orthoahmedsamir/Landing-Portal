@@ -5,6 +5,7 @@ import { RatingCard } from "../cards/RatingCard";
 import { Carousel } from "../ui/Carousel";
 import { Container } from "../ui/Container";
 import { SectionHeading } from "../ui/SectionHeading";
+import { PlatformRatings } from "./PlatformRatings";
 import { VideoTestimonialCard } from "./VideoTestimonialCard";
 
 /** Patient video testimonials (PRD §5.9). */
@@ -20,6 +21,7 @@ export async function TestimonialsSection() {
   return (
     <section aria-labelledby="testimonials-title" className="py-16 lg:py-24">
       <Container>
+        <PlatformRatings className="mb-12 lg:mb-16" />
         <SectionHeading
           id="testimonials-title"
           showMark
