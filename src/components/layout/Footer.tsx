@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { SocialLinks } from "../contact/SocialLinks";
-import { NewsletterForm } from "../forms/NewsletterForm";
+import { BackToTop } from "../ui/BackToTop";
 import { Container } from "../ui/Container";
 import { ArrowIcon, MailIcon, MapPinIcon, MobileIcon, WhatsAppIcon } from "../ui/icons";
 import { Logo } from "../ui/LogoMark";
@@ -17,7 +17,7 @@ const links = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-// Footer pill: every profile set in Firestore except WhatsApp (it has its own floating button).
+// Footer socials: every profile set in Firestore except WhatsApp (it has its own floating button).
 const footerSocials = ["facebook", "instagram", "vezeeta", "tiktok", "snapchat", "linkedin"] as const;
 
 /** Site footer (PRD §3) with the design's cut-out bottom corners on desktop. */
@@ -34,11 +34,7 @@ export async function Footer() {
       {t("footer.contactUs")}
     </Link>
   );
-  const socialPill = (
-    <div className="rounded-full bg-navy-700 p-1.5">
-      <SocialLinks only={[...footerSocials]} size="sm" className="gap-1.5" />
-    </div>
-  );
+  const backToTop = <BackToTop label={t("footer.backToTop")} />;
 
   return (
     <footer className="px-2 pb-2 sm:px-4 sm:pb-4">
@@ -106,19 +102,18 @@ export async function Footer() {
               </ul>
             </div>
 
-            {/* Newsletter */}
+            {/* Social links */}
             <div>
-              <h2 className="text-base font-bold text-primary-300">{t("newsletter.title")}</h2>
-              <p className="mb-4 mt-4 text-sm leading-relaxed text-white/75">{t("newsletter.text")}</p>
-              <NewsletterForm />
+              <h2 className="text-base font-bold text-primary-300">{t("footer.followUs")}</h2>
+              <SocialLinks only={[...footerSocials]} className="mt-4 gap-3" />
             </div>
           </Container>
 
-          {/* Bottom row. On mobile the contact button and socials sit in the flow; on desktop they move into the corner cut-outs. */}
+          {/* Bottom row. On mobile back-to-top and contact sit in the flow; on desktop they move into the corner cut-outs. */}
           <div className="border-t border-white/10">
             <Container className="flex flex-col items-center gap-4 py-6 lg:min-h-20 lg:flex-row lg:justify-center lg:py-0">
-              <div className="flex flex-wrap items-center justify-center gap-3 lg:hidden">
-                {socialPill}
+              <div className="flex items-center gap-3 lg:hidden">
+                {backToTop}
                 {contactButton}
               </div>
               <p className="text-xs text-white/50 sm:text-sm">{t("footer.copyright", { year: String(year) })}</p>
@@ -130,7 +125,7 @@ export async function Footer() {
         <div className="absolute bottom-0 start-0 hidden rounded-se-[1.75rem] bg-white pe-3 pt-3 lg:block">
           <span aria-hidden="true" className="corner-start absolute bottom-full start-0" />
           <span aria-hidden="true" className="corner-start absolute bottom-0 start-full" />
-          {socialPill}
+          {backToTop}
         </div>
         <div className="absolute bottom-0 end-0 hidden rounded-ss-[1.75rem] bg-white ps-3 pt-3 lg:block">
           <span aria-hidden="true" className="corner-end absolute bottom-full end-0" />
