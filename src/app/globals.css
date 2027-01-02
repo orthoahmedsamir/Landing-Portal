@@ -314,56 +314,167 @@
 }
 
 /*
- * Button hover effects. Unlayered, so this transition list replaces the utilities' `transition-colors`.
- * .btn-fx (pill CTAs): lifts, a shine sweeps across, the icon nudges toward the reading direction, presses on click.
- * .btn-icon-fx (round icon buttons): grows slightly, icon nudges, presses on click.
+ * Pill button hover (adapted from uiverse.io/ryota1231/fast-mouse-17, MIT): the trailing arrow slides out,
+ * a leading one slides in, the label shifts across, a circle grows from the centre to fill the button with
+ * --btn-fill, the pill eases to rounded corners and its ring spreads out and fades. Mirrors in RTL.
+ * Markup comes from <ButtonContent> in components/ui/Button.tsx; colours per variant are set there.
  */
-.btn-fx,
-.btn-icon-fx {
-  transition:
-    color 0.2s, background-color 0.2s, box-shadow 0.3s, opacity 0.2s,
-    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.btn-fx > svg,
-.btn-icon-fx > svg { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
-[dir="rtl"] :is(.btn-fx, .btn-icon-fx) { --btn-dir: -1; }
-
 .btn-fx {
+  --btn-ease: cubic-bezier(0.23, 1, 0.32, 1);
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  box-shadow: 0 0 0 2px var(--btn-ring, transparent), var(--btn-shadow, 0 0 #0000);
+  transition:
+    box-shadow 0.6s var(--btn-ease), border-radius 0.6s var(--btn-ease), color 0.6s var(--btn-ease),
+    opacity 0.2s, scale 0.2s;
 }
-.btn-fx::after {
-  content: "";
+[dir="rtl"] :is(.btn-fx, .btn-icon-fx) { --btn-dir: -1; }
+.btn-fx__text {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  transition: transform 0.8s var(--btn-ease);
+}
+.btn-fx--arrows .btn-fx__text { transform: translateX(calc(-10px * var(--btn-dir, 1))); }
+.btn-fx__arrow {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
-  transform: translateX(calc(-110% * var(--btn-dir, 1)));
-  pointer-events: none;
+  inset-block: 0;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  margin-block: auto;
+  fill: currentColor;
+  transition: inset-inline-start 0.8s var(--btn-ease), inset-inline-end 0.8s var(--btn-ease);
 }
-.btn-fx:not(:disabled):hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 28px -10px rgb(13 110 104 / 0.55);
+[dir="rtl"] .btn-fx__arrow { scale: -1 1; }
+.btn-fx__arrow--out { inset-inline-end: 14px; }
+.btn-fx__arrow--in { inset-inline-start: -25%; }
+.btn-fx__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--btn-fill, var(--color-navy-800));
+  opacity: 0;
+  translate: -50% -50%;
+  transition: width 0.8s var(--btn-ease), opacity 0.8s var(--btn-ease);
 }
-.btn-fx:not(:disabled):hover::after {
-  transform: translateX(calc(110% * var(--btn-dir, 1)));
-  transition: transform 0.7s ease;
-}
-.btn-fx:not(:disabled):active { transform: translateY(0) scale(0.97); transition-duration: 0.1s; }
 
+.btn-fx:not(:disabled):hover {
+  color: var(--btn-fill-text, #fff);
+  border-radius: 12px;
+  box-shadow: 0 0 0 12px transparent, var(--btn-shadow, 0 0 #0000);
+}
+.btn-fx:not(:disabled):hover .btn-fx__circle { width: 125%; opacity: 1; }
+.btn-fx--arrows:not(:disabled):hover .btn-fx__text { transform: translateX(calc(10px * var(--btn-dir, 1))); }
+.btn-fx:not(:disabled):hover .btn-fx__arrow--out { inset-inline-end: -25%; }
+.btn-fx:not(:disabled):hover .btn-fx__arrow--in { inset-inline-start: 14px; }
+.btn-fx:not(:disabled):active {
+  scale: 0.95;
+  box-shadow: 0 0 0 4px var(--btn-ring, transparent), var(--btn-shadow, 0 0 #0000);
+}
+
+/* Round icon buttons: grow slightly, icon nudges toward where it points, press on click. */
+.btn-icon-fx { transition: color 0.2s, background-color 0.2s, box-shadow 0.3s, opacity 0.2s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.btn-icon-fx > svg { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .btn-icon-fx:not(:disabled):hover { transform: scale(1.08); }
 .btn-icon-fx:not(:disabled):active { transform: scale(0.94); transition-duration: 0.1s; }
-
 .btn-icon-fx--back { --btn-back: -1; } /* "previous" arrows nudge backwards */
-:is(.btn-fx, .btn-icon-fx):not(:disabled):hover > svg {
-  transform: translateX(calc(4px * var(--btn-dir, 1) * var(--btn-back, 1)));
-}
+.btn-icon-fx:not(:disabled):hover > svg { transform: translateX(calc(4px * var(--btn-dir, 1) * var(--btn-back, 1))); }
 /* Menu / close icons don't point anywhere: turn them a little instead. */
 .btn-icon-fx--still:not(:disabled):hover > svg { transform: rotate(90deg); }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-fx, .btn-icon-fx, .btn-fx > svg, .btn-icon-fx > svg { transition: color 0.2s, background-color 0.2s, box-shadow 0.2s; }
-  .btn-fx::after { display: none; }
-  :is(.btn-fx, .btn-icon-fx):hover, :is(.btn-fx, .btn-icon-fx):hover > svg { transform: none !important; }
+  .btn-fx, .btn-fx *, .btn-icon-fx, .btn-icon-fx > svg { transition-duration: 0.01s !important; }
+  .btn-icon-fx:hover, .btn-icon-fx:hover > svg { transform: none !important; }
+}
+
+/*
+ * Back-to-top button (<BackToTop>): the arrow bobs up now and then; on hover a navy circle fills the button,
+ * it lifts, the arrow shoots out the top and a second one rises in from below; it presses on click.
+ */
+.btt {
+  isolation: isolate;
+  transition: translate 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s, scale 0.15s;
+}
+.btt__circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-navy-800);
+  opacity: 0;
+  translate: -50% -50%;
+  transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btt__arrow {
+  position: absolute;
+  transition: translate 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btt__arrow--out { animation: btt-bob 3s ease-in-out infinite; }
+.btt__arrow--in { translate: 0 180%; }
+@keyframes btt-bob {
+  0%, 60%, 100% { transform: translateY(0); }
+  70% { transform: translateY(-4px); }
+  80% { transform: translateY(1px); }
+  90% { transform: translateY(-2px); }
+}
+.btt:hover {
+  translate: 0 -3px;
+  box-shadow: 0 14px 26px -10px rgb(13 110 104 / 0.6), 0 0 0 4px rgb(51 164 157 / 0.18);
+}
+.btt:hover .btt__circle { width: 150%; opacity: 1; }
+.btt:hover .btt__arrow--out { translate: 0 -180%; animation: none; }
+.btt:hover .btt__arrow--in { translate: 0 0; }
+.btt:active { scale: 0.92; }
+@media (prefers-reduced-motion: reduce) {
+  .btt, .btt * { transition-duration: 0.01s !important; }
+  .btt__arrow--out { animation: none; }
+  .btt:hover { translate: none; }
+}
+
+/* Hero "pain-free" note: gentle float + sway, a shine across the pill, a beating dot with radar ripples. */
+@keyframes note-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-1.5deg); }
+  75% { transform: translateY(3px) rotate(1deg); }
+}
+@keyframes note-shine {
+  0%, 55% { translate: -120% 0; }
+  85%, 100% { translate: 120% 0; }
+}
+@keyframes note-ripple {
+  0% { scale: 0.5; opacity: 0.9; }
+  100% { scale: 2.4; opacity: 0; }
+}
+@keyframes note-beat {
+  0%, 40%, 100% { scale: 1; }
+  10% { scale: 1.35; }
+  20% { scale: 0.95; }
+  30% { scale: 1.2; }
+}
+.note-float { animation: note-float 6s ease-in-out 1.6s infinite; }
+.note-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+  translate: -120% 0;
+  animation: note-shine 4s ease-in-out 1.8s infinite;
+  pointer-events: none;
+}
+[dir="rtl"] .note-shine::after { animation-direction: reverse; }
+.note-ripple { animation: note-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.note-beat { animation: note-beat 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .note-float, .note-shine::after, .note-ripple, .note-beat { animation: none; }
+  .note-ripple { opacity: 0; }
 }

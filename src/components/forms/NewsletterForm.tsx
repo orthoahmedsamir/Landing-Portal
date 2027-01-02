@@ -5,6 +5,7 @@ import { useActionState, useEffect } from "react";
 import { subscribeNewsletter, type NewsletterState } from "@/app/actions/newsletter";
 import { cn } from "@/lib/cn";
 import { trackEvent } from "@/lib/firebase";
+import { ButtonContent, buttonClasses } from "../ui/Button";
 
 const initialState: NewsletterState = { status: "idle" };
 
@@ -57,9 +58,9 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={pending}
-          className="btn-fx h-10 shrink-0 cursor-pointer rounded-full bg-gradient-to-b from-primary-400 to-primary-600 px-6 text-sm font-semibold text-white hover:from-primary-500 hover:to-primary-700 disabled:opacity-60"
+          className={buttonClasses({ arrows: false, className: "h-10 shrink-0 px-6 disabled:opacity-60" })}
         >
-          {pending ? "…" : t("submit")}
+          <ButtonContent arrows={false}>{pending ? "…" : t("submit")}</ButtonContent>
         </button>
       </div>
       {error && (

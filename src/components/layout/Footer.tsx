@@ -7,7 +7,8 @@ import { Link } from "@/i18n/navigation";
 import { SocialLinks } from "../contact/SocialLinks";
 import { BackToTop } from "../ui/BackToTop";
 import { Container } from "../ui/Container";
-import { ArrowIcon, MailIcon, MapPinIcon, MobileIcon } from "../ui/icons";
+import { Button } from "../ui/Button";
+import { MailIcon, MapPinIcon, MobileIcon } from "../ui/icons";
 import { Logo } from "../ui/LogoMark";
 
 const links = [
@@ -28,15 +29,7 @@ export async function Footer() {
   const address = footer.address ?? pick(site.city, locale);
   const year = new Date().getFullYear();
 
-  const contactButton = (
-    <Link
-      href="/contact"
-      className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-b from-primary-400 to-primary-600 px-6 text-sm font-semibold text-white shadow-[var(--shadow-button)] hover:from-primary-500 hover:to-primary-700"
-    >
-      <ArrowIcon className="h-4 w-4 ltr:-scale-x-100" />
-      {t("footer.contactUs")}
-    </Link>
-  );
+  const contactButton = <Button href="/contact">{t("footer.contactUs")}</Button>;
   const backToTop = <BackToTop label={t("footer.backToTop")} />;
 
   return (

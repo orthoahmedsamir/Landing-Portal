@@ -48,8 +48,10 @@ export function FloatingBackToTop() {
       aria-hidden={!shown}
       inert={!shown}
       className={cn(
-        "fixed bottom-5 start-4 z-40 transition-[opacity,transform] duration-300 motion-reduce:transition-none sm:bottom-4 sm:start-4",
+        "fixed bottom-5 start-4 z-40 transition-[opacity,translate,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none sm:bottom-4 sm:start-4",
         shown ? "opacity-100" : "pointer-events-none opacity-0",
+        // Pops in with a little spring when it appears.
+        scrolled ? "scale-100" : "scale-50",
         // Sliding away only when scrolling back to the top; at the dock it just fades (it is in place).
         !scrolled && "translate-y-4",
       )}

@@ -120,6 +120,7 @@ async function AboutPage() {
               href={whatsappLink(contact, tAll("common.whatsappMessage"))}
               variant="whatsapp"
               size="lg"
+              arrows={false}
               className="h-auto gap-3 py-2.5 ps-2.5"
             >
               {/* Figma: WhatsApp logo inside the green button */}

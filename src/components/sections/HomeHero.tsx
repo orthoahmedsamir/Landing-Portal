@@ -6,7 +6,7 @@ import { pick } from "@/content/types";
 import { Header } from "../layout/Header";
 import { Button } from "../ui/Button";
 import { Container } from "../ui/Container";
-import { ArrowIcon, SparkleIcon } from "../ui/icons";
+import { SparkleIcon } from "../ui/icons";
 import { HeroFloatingIcons } from "./HeroFloatingIcons";
 import { HeroMediaSlider } from "./HeroMediaSlider";
 
@@ -64,7 +64,6 @@ export async function HomeHero() {
             <div style={{ animationDelay: "0.55s" }} className="hero-rise mt-8 flex justify-center lg:justify-start">
               <Button href="/about" size="lg" className="min-w-44">
                 {t("cta")}
-                <ArrowIcon className="h-4 w-4 ltr:-scale-x-100" />
               </Button>
             </div>
           </div>
@@ -87,14 +86,18 @@ export async function HomeHero() {
             {/* Note with a glowing dot — beside the doctor's collar, on the text side (clear of his face,
                 the drawn arrow and the clip card). The English note is longer, so it sits further out. */}
             <div style={{ animationDelay: "0.9s" }} className="hero-pop absolute start-0 top-[36%] flex items-center gap-3 lg:start-[-3%] lg:top-[36%] ltr:lg:start-[-14%] ltr:lg:top-[32%]">
-              <p className="rounded-full bg-navy-800 px-4 py-2 text-xs font-semibold text-white shadow-lg ring-1 ring-inset ring-white/70 sm:px-5 sm:py-2.5 sm:text-sm">
-                {t("badgePain")}
-              </p>
-              <span aria-hidden="true" className="relative flex h-7 w-7 items-center justify-center">
-                <span className="absolute inset-0 animate-ping rounded-full bg-primary-400/30 motion-reduce:animate-none" />
-                <span className="absolute inset-0 rounded-full bg-primary-400/25" />
-                <span className="relative h-3 w-3 rounded-full bg-primary-400" />
-              </span>
+              {/* Floats and sways; a shine sweeps the pill; the dot beats with two radar ripples. */}
+              <div className="note-float flex items-center gap-3">
+                <p className="note-shine relative overflow-hidden rounded-full bg-navy-800 px-4 py-2 text-xs font-semibold text-white shadow-lg ring-1 ring-inset ring-white/70 sm:px-5 sm:py-2.5 sm:text-sm">
+                  {t("badgePain")}
+                </p>
+                <span aria-hidden="true" className="relative flex h-7 w-7 items-center justify-center">
+                  <span className="note-ripple absolute inset-0 rounded-full border-2 border-primary-400" />
+                  <span className="note-ripple absolute inset-0 rounded-full border-2 border-primary-400" style={{ animationDelay: "1.2s" }} />
+                  <span className="absolute inset-0 rounded-full bg-primary-400/25" />
+                  <span className="note-beat relative h-3 w-3 rounded-full bg-primary-400" />
+                </span>
+              </div>
             </div>
 
             {/* Hand-drawn arrow from the text toward the clip (desktop only) */}
