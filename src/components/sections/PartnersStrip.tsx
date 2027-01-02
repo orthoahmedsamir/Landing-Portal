@@ -4,15 +4,15 @@ import { getClinicPartners } from "@/content/clinics";
 import { getPartners, type Partner } from "@/content/home";
 import { cn } from "@/lib/cn";
 import { Container } from "../ui/Container";
-import { ShieldCheckIcon } from "../ui/icons";
+import { AnimatedIcon } from "../ui/AnimatedIcon";
 
 /** "Trusted by hospitals and centres" logo strip (PRD §5.10). Scrolls slowly; pauses on hover; static for reduced motion. */
 export async function PartnersStrip() {
   const [t, locale] = await Promise.all([getTranslations("partners"), getLocale()]);
   const clinics = await getClinicPartners(locale);
-  // Real clinics (logo + website in Firestore) replace the placeholders once any exist.
+  // Clinics flagged `slider: true` in Firestore replace the placeholders once any exist.
   const partners: Partner[] = clinics.length
-    ? clinics.map((c) => ({ id: c.id, name: c.caption, logo: c.logo, url: c.url }))
+    ? clinics.map((c) => ({ id: c.id, name: c.caption, logo: c.logo, url: c.url ?? undefined }))
     : getPartners(locale);
   if (partners.length === 0) return null;
 
@@ -61,8 +61,10 @@ function PartnerLogo({ partner, hidden }: { partner: Partner; hidden: boolean })
       {partner.logo ? (
         <Image src={partner.logo} alt="" width={192} height={96} className="h-11 w-auto max-w-36 object-contain" />
       ) : (
-        // Placeholder until real logos arrive.
-        <ShieldCheckIcon className="h-9 w-9 text-primary-500" />
+        // No logo yet: the animated map pin from the clinic cards, in a mint badge.
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-mint">
+          <AnimatedIcon name="location-pin" size={112} className="h-7 w-7" />
+        </span>
       )}
       <span className="whitespace-nowrap text-sm font-semibold text-navy-800">{partner.name}</span>
     </>

@@ -9,28 +9,35 @@ import { pick, type Localized } from "./types";
  * Clinics managed in Firestore — collection "clinic-info", one document per clinic:
  *   title         { ar, en }                      clinic name
  *   address       { ar, en }
- *   appointments  { ar, en }  (string, or array of strings for several lines)   — optional
+ *   appointments  [ { ar, en, day }, … ] one entry per appointment                 — optional
+ *                 day: "saturday" / "السبت" / 6 (0 = Sunday), or a list of them; "days" is accepted too.
+ *                 Without it the day is read from the text ("Saturday at 7 PM"). Plain strings still work.
  *   contact       [ "0111 599 3974", "16370" ]   phone numbers / hotlines        — optional
  *   location      map link (Google Maps, Bing…)  ("map" is accepted too)         — optional
  *   sort          number, lowest first ("order" is accepted too)                — optional
  *   logo          image URL (Firebase Storage)                                  — optional
  *   link          clinic website                                                — optional
- * Clinics with both a logo and a link also appear in the "trusted by" partners strip.
+ *   slider        true → also shown in the "trusted by" partners strip (logo + name)        — optional
+ * In the strip a clinic without a logo gets a map-pin badge, and links to its map location when it has no website.
  * Fields nested inside "title" by mistake are also picked up. Refreshed every 5 minutes.
  */
 type Text = Localized<string>;
-type Lines = Localized<string[]>;
+
+/** One appointment; days are 0 = Sunday … 6 = Saturday, used to highlight today's appointments. */
+export type Appointment = { text: Text; days: number[] };
 
 export type ClinicRecord = {
   id: string;
   name: Text;
   address: Text | null;
-  appointments: Lines | null;
+  appointments: Appointment[] | null;
   phones: string[];
   mapUrl: string | null;
   logo: string | null;
   link: string | null;
   order: number;
+  /** Shown in the "trusted by" partners strip. */
+  slider: boolean;
 };
 
 /** What the UI renders, already in the page language. */
@@ -38,7 +45,7 @@ export type ClinicView = {
   id: string;
   name: string;
   address: string | null;
-  appointments: string[];
+  appointments: { text: string; days: number[] }[];
   phones: { display: string; href: string }[];
   mapUrl: string | null;
 };
@@ -56,21 +63,59 @@ function localizedText(v: unknown): Text | null {
   return null;
 }
 
-function localizedLines(v: unknown): Lines | null {
+/** Day names (English and Arabic spellings, incl. common colloquial ones) → 0 = Sunday … 6 = Saturday. */
+const DAY_PATTERNS: [number, RegExp][] = [
+  [0, /\bsun(day)?\b|الأحد|الاحد/i],
+  [1, /\bmon(day)?\b|الإثنين|الاثنين|الاتنين|الإتنين/i],
+  [2, /\btue(s|sday)?\b|الثلاثاء|الثلاثا|التلات/i],
+  [3, /\bwed(nesday)?\b|الأربعاء|الاربعاء|الأربع|الاربع/i],
+  [4, /\bthu(rs|rsday)?\b|الخميس/i],
+  [5, /\bfri(day)?\b|الجمعة|الجمعه/i],
+  [6, /\bsat(urday)?\b|السبت/i],
+];
+
+/** Every day named in a piece of text ("السبت و الاتنين و الخميس" → [1, 4, 6]). */
+export function daysIn(text: string): number[] {
+  return DAY_PATTERNS.filter(([, re]) => re.test(text)).map(([d]) => d);
+}
+
+/** An explicit "day" value: a number 0–6, a day name, or a list of those. */
+function parseDays(v: unknown): number[] {
+  const one = (x: unknown): number[] =>
+    typeof x === "number" && Number.isInteger(x) && x >= 0 && x <= 6 ? [x] : typeof x === "string" ? daysIn(x) : [];
+  const days = Array.isArray(v) ? v.flatMap(one) : one(v);
+  return [...new Set(days)].sort();
+}
+
+function appointment(text: Text, explicit?: unknown): Appointment {
+  const days = parseDays(explicit);
+  return { text, days: days.length ? days : [...new Set([...daysIn(text.en), ...daysIn(text.ar)])].sort() };
+}
+
+function parseAppointments(v: unknown): Appointment[] | null {
   const lines = (x: unknown): string[] =>
     Array.isArray(x) ? x.map(str).filter((s): s is string => Boolean(s)) : str(x) ? [str(x)!] : [];
-  if (typeof v === "string" || Array.isArray(v)) {
-    const l = lines(v);
-    return l.length ? { ar: l, en: l } : null;
-  }
-  if (v && typeof v === "object") {
+  let out: Appointment[] = [];
+  if (Array.isArray(v)) {
+    // [ { ar, en, day }, … ] — how the console stores them today — or plain strings.
+    out = v.flatMap((x) => {
+      const text = localizedText(x);
+      if (!text) return [];
+      const o = x && typeof x === "object" ? normalizeKeys(x as Record<string, unknown>) : {};
+      return [appointment(text, o.day ?? o.days)];
+    });
+  } else if (typeof v === "string") {
+    out = lines(v).map((l) => appointment({ ar: l, en: l }));
+  } else if (v && typeof v === "object") {
+    // { ar: [...], en: [...] } — paired by position.
     const o = normalizeKeys(v as Record<string, unknown>);
     const ar = lines(o.ar);
     const en = lines(o.en);
-    if (!ar.length && !en.length) return null;
-    return { ar: ar.length ? ar : en, en: en.length ? en : ar };
+    out = Array.from({ length: Math.max(ar.length, en.length) }, (_, i) =>
+      appointment({ ar: ar[i] ?? en[i], en: en[i] ?? ar[i] }),
+    );
   }
-  return null;
+  return out.length ? out : null;
 }
 
 /** Drops tracking parameters (utm_*, entry, g_ep) from map links. */
@@ -99,6 +144,11 @@ export function phoneHref(raw: string): string {
   return `tel:${digits}`;
 }
 
+/** A yes/no field: true, or "true"/"yes"/"1" typed as text in the console. */
+function flag(v: unknown): boolean {
+  return v === true || v === 1 || (typeof v === "string" && /^(true|yes|1)$/i.test(v.trim()));
+}
+
 /** "sort" as a number (or numeric string); clinics without one go last. */
 function sortValue(v: unknown): number {
   const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN;
@@ -117,12 +167,13 @@ export function parseClinic(id: string, raw: Record<string, unknown>): ClinicRec
     id,
     name,
     address: localizedText(field("address")),
-    appointments: localizedLines(field("appointments")),
+    appointments: parseAppointments(field("appointments")),
     phones: (Array.isArray(contact) ? contact : [contact]).map(str).filter((s): s is string => Boolean(s)),
     mapUrl: cleanUrl(field("location") ?? field("map")),
     logo: httpUrl(field("logo")),
     link: httpUrl(field("link") ?? field("website") ?? field("url")),
     order: sortValue(field("sort") ?? field("order")),
+    slider: flag(field("slider")),
   };
 }
 
@@ -137,6 +188,7 @@ const fallback: ClinicRecord[] = [
     mapUrl: "https://www.google.com/maps/place/481+King+Faisal+St,+Al+Omraneyah+Al+Gharbeyah,+El+Omraniya,+Cairo+Governorate+3546350/@30.0138402,31.2009551,17z",
     logo: null,
     link: null,
+    slider: false,
     order: 1,
   },
   {
@@ -151,6 +203,7 @@ const fallback: ClinicRecord[] = [
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Dar+Al+Fouad+Hospital+6th+of+October",
     logo: null,
     link: null,
+    slider: false,
     order: 2,
   },
   {
@@ -162,6 +215,7 @@ const fallback: ClinicRecord[] = [
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Misr+International+Hospital+Dokki",
     logo: null,
     link: null,
+    slider: false,
     order: 3,
   },
 ];
@@ -182,7 +236,7 @@ async function loadClinics(): Promise<ClinicRecord[]> {
   }
 }
 
-const getClinicRecords = unstable_cache(loadClinics, ["clinic-info", "v5"], { revalidate: 300, tags: ["clinic-info"] });
+const getClinicRecords = unstable_cache(loadClinics, ["clinic-info", "v8"], { revalidate: 300, tags: ["clinic-info"] });
 
 export async function getClinics(locale: string): Promise<ClinicView[]> {
   const records = await getClinicRecords();
@@ -190,16 +244,18 @@ export async function getClinics(locale: string): Promise<ClinicView[]> {
     id: c.id,
     name: pick(c.name, locale),
     address: c.address ? pick(c.address, locale) : null,
-    appointments: c.appointments ? pick(c.appointments, locale) : [],
+    appointments: (c.appointments ?? []).map((a) => ({ text: pick(a.text, locale), days: a.days })),
     phones: c.phones.map((p) => ({ display: p, href: phoneHref(p) })),
     mapUrl: c.mapUrl,
   }));
 }
 
-/** Clinics with both a logo and a website, for the partners strip. Caption is the title in the page language. */
-export async function getClinicPartners(locale: string): Promise<{ id: string; caption: string; logo: string; url: string }[]> {
+/** Clinics flagged slider: true, for the partners strip, in "sort" order. Caption is the title in the page language. */
+export async function getClinicPartners(
+  locale: string,
+): Promise<{ id: string; caption: string; logo: string | null; url: string | null }[]> {
   const records = await getClinicRecords();
-  return records.flatMap((c) =>
-    c.logo && c.link ? [{ id: c.id, caption: pick(c.name, locale), logo: c.logo, url: c.link }] : [],
-  );
+  return records
+    .filter((c) => c.slider)
+    .map((c) => ({ id: c.id, caption: pick(c.name, locale), logo: c.logo, url: c.link ?? c.mapUrl }));
 }

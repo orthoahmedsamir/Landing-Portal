@@ -1,12 +1,13 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { getContactInfo, whatsappLink } from "@/content/contact-info";
+import { getContactInfo } from "@/content/contact-info";
+import { getFooterContent } from "@/content/footer";
 import { site } from "@/content/site";
 import { pick } from "@/content/types";
 import { Link } from "@/i18n/navigation";
 import { SocialLinks } from "../contact/SocialLinks";
 import { BackToTop } from "../ui/BackToTop";
 import { Container } from "../ui/Container";
-import { ArrowIcon, MailIcon, MapPinIcon, MobileIcon, WhatsAppIcon } from "../ui/icons";
+import { ArrowIcon, MailIcon, MapPinIcon, MobileIcon } from "../ui/icons";
 import { Logo } from "../ui/LogoMark";
 
 const links = [
@@ -17,12 +18,14 @@ const links = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-// Footer socials: every profile set in Firestore except WhatsApp (it has its own floating button).
-const footerSocials = ["facebook", "instagram", "vezeeta", "tiktok", "snapchat", "linkedin"] as const;
+// Footer socials: every profile set in Firestore, in this order.
+const footerSocials = ["facebook", "instagram", "vezeeta", "whatsapp", "tiktok", "snapchat", "linkedin"] as const;
 
 /** Site footer (PRD §3) with the design's cut-out bottom corners on desktop. */
 export async function Footer() {
-  const [t, locale, contact] = await Promise.all([getTranslations(), getLocale(), getContactInfo()]);
+  const locale = await getLocale();
+  const [t, contact, footer] = await Promise.all([getTranslations(), getContactInfo(), getFooterContent(locale)]);
+  const address = footer.address ?? pick(site.city, locale);
   const year = new Date().getFullYear();
 
   const contactButton = (
@@ -46,7 +49,8 @@ export async function Footer() {
               <Link href="/" aria-label={t("brand.home")} className="inline-flex flex-col items-center">
                 <Logo className="h-20" />
               </Link>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">{t("footer.bio")}</p>
+              {footer.title && <p className="mt-4 max-w-xs text-sm font-semibold leading-relaxed text-primary-300">{footer.title}</p>}
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/75">{footer.brief ?? t("footer.bio")}</p>
             </div>
 
             {/* Quick links */}
@@ -78,26 +82,28 @@ export async function Footer() {
                   </li>
                 ))}
                 <li>
-                  <a
-                    href={whatsappLink(contact, t("common.whatsappMessage"))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${t("floating.whatsapp")}: ${contact.whatsappDisplay}`}
-                    className="flex items-center gap-2 hover:text-primary-300"
-                  >
-                    <WhatsAppIcon className="h-4 w-4 shrink-0 text-white/60" />
-                    <span dir="ltr">{contact.whatsappDisplay}</span>
-                  </a>
-                </li>
-                <li>
                   <a href={`mailto:${contact.email}`} className="flex items-center gap-2 hover:text-primary-300">
                     <MailIcon className="h-4 w-4 shrink-0 text-white/60" />
                     <span dir="ltr">{contact.email}</span>
                   </a>
                 </li>
-                <li className="flex items-center gap-2">
-                  <MapPinIcon className="h-4 w-4 shrink-0 text-white/60" />
-                  {pick(site.city, locale)}
+                <li>
+                  {footer.mapUrl ? (
+                    <a
+                      href={footer.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-start gap-2 hover:text-primary-300"
+                    >
+                      <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-white/60" />
+                      <span>{address}</span>
+                    </a>
+                  ) : (
+                    <span className="flex items-start gap-2">
+                      <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-white/60" />
+                      <span>{address}</span>
+                    </span>
+                  )}
                 </li>
               </ul>
             </div>
