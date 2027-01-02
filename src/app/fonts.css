@@ -99,3 +99,10 @@ html:lang(ar) {
 html:lang(en) {
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
+/* Google Maps sets Roboto on everything inside the map; pin labels on the clinics map use the page font instead. */
+html:lang(ar) .clinic-pin-label {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+}
+html:lang(en) .clinic-pin-label {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}

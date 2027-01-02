@@ -14,6 +14,9 @@ import { pick, type Localized } from "./types";
  *                 Without it the day is read from the text ("Saturday at 7 PM"). Plain strings still work.
  *   contact       [ "0111 599 3974", "16370" ]   phone numbers / hotlines        — optional
  *   location      map link (Google Maps, Bing…)  ("map" is accepted too)         — optional
+ *   lat, lng      exact pin position for the clinics map ("latitude"/"longitude", or a GeoPoint
+ *                 named "geo"/"coordinates", are accepted too)                  — optional
+ *                 Without them the position is read from the map link when it holds coordinates.
  *   sort          number, lowest first ("order" is accepted too)                — optional
  *   logo          image URL (Firebase Storage)                                  — optional
  *   link          clinic website                                                — optional
@@ -26,6 +29,8 @@ type Text = Localized<string>;
 /** One appointment; days are 0 = Sunday … 6 = Saturday, used to highlight today's appointments. */
 export type Appointment = { text: Text; days: number[] };
 
+export type LatLng = { lat: number; lng: number };
+
 export type ClinicRecord = {
   id: string;
   name: Text;
@@ -33,6 +38,8 @@ export type ClinicRecord = {
   appointments: Appointment[] | null;
   phones: string[];
   mapUrl: string | null;
+  /** Pin position for the clinics map. */
+  position: LatLng | null;
   logo: string | null;
   link: string | null;
   order: number;
@@ -48,6 +55,7 @@ export type ClinicView = {
   appointments: { text: string; days: number[] }[];
   phones: { display: string; href: string }[];
   mapUrl: string | null;
+  position: LatLng | null;
 };
 
 const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
@@ -137,6 +145,59 @@ function httpUrl(v: unknown): string | null {
   return s && /^https?:\/\//i.test(s) ? s : null;
 }
 
+function latLng(lat: unknown, lng: unknown): LatLng | null {
+  const a = typeof lat === "string" ? Number(lat) : lat;
+  const b = typeof lng === "string" ? Number(lng) : lng;
+  if (typeof a !== "number" || typeof b !== "number" || !Number.isFinite(a) || !Number.isFinite(b)) return null;
+  if (Math.abs(a) > 90 || Math.abs(b) > 180 || (a === 0 && b === 0)) return null;
+  return { lat: a, lng: b };
+}
+
+/** "30.01,31.20" (also with a space after the comma) → { lat, lng }. */
+function latLngText(v: string | null): LatLng | null {
+  const m = v?.trim().match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+  return m ? latLng(m[1], m[2]) : null;
+}
+
+/**
+ * Coordinates held in a map link: Google "/@30.01,31.20,17z", "?q=" / "?query=" / "?destination=" / "?ll=" with
+ * "lat,lng", or Bing "cp=30.01~31.20" / "pos.30.01_31.20". Null when the link only names a place.
+ */
+export function positionFromMapUrl(url: string | null): LatLng | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    const at = u.pathname.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+    if (at) return latLng(at[1], at[2]);
+    for (const key of ["q", "query", "destination", "ll", "center"]) {
+      const p = latLngText(u.searchParams.get(key));
+      if (p) return p;
+    }
+    const cp = u.searchParams.get("cp")?.match(/^(-?\d+(?:\.\d+)?)~(-?\d+(?:\.\d+)?)$/);
+    if (cp) return latLng(cp[1], cp[2]);
+    const pos = (u.searchParams.get("rtp") ?? "").match(/pos\.(-?\d+(?:\.\d+)?)_(-?\d+(?:\.\d+)?)/);
+    if (pos) return latLng(pos[1], pos[2]);
+  } catch {
+    // not a URL
+  }
+  return null;
+}
+
+/** Explicit position fields: lat/lng, latitude/longitude, or a GeoPoint-like { latitude, longitude }. */
+function explicitPosition(field: (name: string) => unknown): LatLng | null {
+  const direct = latLng(field("lat") ?? field("latitude"), field("lng") ?? field("lon") ?? field("longitude"));
+  if (direct) return direct;
+  for (const name of ["geo", "coordinates", "geopoint", "position"]) {
+    const v = field(name);
+    if (v && typeof v === "object") {
+      const o = v as Record<string, unknown>;
+      const p = latLng(o.latitude ?? o.lat ?? o._lat, o.longitude ?? o.lng ?? o._long);
+      if (p) return p;
+    }
+  }
+  return null;
+}
+
 /** "0111 599 3974" → tel:+201115993974; "16370" (hotline) → tel:16370. */
 export function phoneHref(raw: string): string {
   const digits = raw.replace(/[^\d+]/g, "");
@@ -163,13 +224,15 @@ export function parseClinic(id: string, raw: Record<string, unknown>): ClinicRec
   if (!name) return null;
   // "contact" is the documented name; also accept common variants typed in the console.
   const contact = field("contact") ?? field("contacts") ?? field("phones") ?? field("phone");
+  const mapUrl = cleanUrl(field("location") ?? field("map"));
   return {
     id,
     name,
     address: localizedText(field("address")),
     appointments: parseAppointments(field("appointments")),
     phones: (Array.isArray(contact) ? contact : [contact]).map(str).filter((s): s is string => Boolean(s)),
-    mapUrl: cleanUrl(field("location") ?? field("map")),
+    mapUrl,
+    position: explicitPosition(field) ?? positionFromMapUrl(mapUrl),
     logo: httpUrl(field("logo")),
     link: httpUrl(field("link") ?? field("website") ?? field("url")),
     order: sortValue(field("sort") ?? field("order")),
@@ -186,6 +249,7 @@ const fallback: ClinicRecord[] = [
     appointments: null,
     phones: ["0111 599 3974"],
     mapUrl: "https://www.google.com/maps/place/481+King+Faisal+St,+Al+Omraneyah+Al+Gharbeyah,+El+Omraniya,+Cairo+Governorate+3546350/@30.0138402,31.2009551,17z",
+    position: { lat: 30.0138402, lng: 31.2009551 },
     logo: null,
     link: null,
     slider: false,
@@ -201,6 +265,7 @@ const fallback: ClinicRecord[] = [
     appointments: null,
     phones: ["16370"],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Dar+Al+Fouad+Hospital+6th+of+October",
+    position: null,
     logo: null,
     link: null,
     slider: false,
@@ -213,6 +278,7 @@ const fallback: ClinicRecord[] = [
     appointments: null,
     phones: ["16010"],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Misr+International+Hospital+Dokki",
+    position: null,
     logo: null,
     link: null,
     slider: false,
@@ -236,7 +302,7 @@ async function loadClinics(): Promise<ClinicRecord[]> {
   }
 }
 
-const getClinicRecords = unstable_cache(loadClinics, ["clinic-info", "v8"], { revalidate: 300, tags: ["clinic-info"] });
+const getClinicRecords = unstable_cache(loadClinics, ["clinic-info", "v9"], { revalidate: 300, tags: ["clinic-info"] });
 
 export async function getClinics(locale: string): Promise<ClinicView[]> {
   const records = await getClinicRecords();
@@ -247,6 +313,7 @@ export async function getClinics(locale: string): Promise<ClinicView[]> {
     appointments: (c.appointments ?? []).map((a) => ({ text: pick(a.text, locale), days: a.days })),
     phones: c.phones.map((p) => ({ display: p, href: phoneHref(p) })),
     mapUrl: c.mapUrl,
+    position: c.position,
   }));
 }
 

@@ -212,7 +212,8 @@
     "directions": "Get directions",
     "openMapShort": "Open in Google Maps",
     "appointments": "Clinic hours",
-    "today": "Today"
+    "today": "Today",
+    "showAll": "Show all clinics"
   },
   "help": {
     "title": "Need help? We are always here",
