@@ -18,8 +18,8 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pageHero.contact" });
-  return pageMetadata({ locale, path: "/contact", title: t("eyebrow"), description: t("title") });
+  const t = await getTranslations({ locale, namespace: "meta.pages.contact" });
+  return pageMetadata({ locale, path: "/contact", title: t("title"), description: t("description") });
 }
 
 /** Contact page (PRD §4.5). */

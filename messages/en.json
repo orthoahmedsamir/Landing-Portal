@@ -1,8 +1,40 @@
 {
   "meta": {
     "siteName": "Dr. Ahmed Samir Bashandy",
-    "title": "Dr. Ahmed Samir Bashandy | Orthopedic, Foot & Ankle Consultant",
-    "description": "Consultant in orthopedic, foot and ankle surgery, specialized in sports injuries, fractures and bone deformities."
+    "title": "Foot & Ankle Surgeon in Cairo | Dr. Ahmed Samir Bashandy",
+    "description": "Consultant orthopedic, foot and ankle surgeon and Kasr Al-Ainy lecturer in Cairo. Sports injuries, fractures, heel pain, flat foot and bunions. Book a visit.",
+    "pages": {
+      "about": {
+        "title": "Consultant Orthopedic Surgeon",
+        "description": "Meet Dr. Ahmed Samir Bashandy, consultant orthopedic, foot and ankle surgeon and lecturer at Kasr Al-Ainy, Cairo: his training, conferences and patient care."
+      },
+      "services": {
+        "title": "Foot, Ankle & Sports Injury Care",
+        "description": "Foot and ankle surgery, sports injuries, complex fractures, arthroscopy, and flat foot, bunion and heel spur treatment in Cairo with Dr. Ahmed Samir Bashandy."
+      },
+      "articles": {
+        "title": "Foot & Ankle Health Articles",
+        "description": "Articles and videos from Dr. Ahmed Samir Bashandy on foot, ankle and knee pain, sports injuries, fractures, surgery and recovery, in plain language."
+      },
+      "contact": {
+        "title": "Book an Orthopedic Visit in Cairo",
+        "description": "Book with Dr. Ahmed Samir Bashandy, orthopedic foot and ankle surgeon in Cairo. Find clinic addresses, hours, phone and WhatsApp, or send us a message online."
+      }
+    },
+    "knowsAbout": [
+      "Orthopedic surgery",
+      "Foot and ankle surgery",
+      "Sports injuries",
+      "Fractures",
+      "Bone deformities",
+      "Heel pain and heel spurs",
+      "Flat foot",
+      "Bunions (hallux valgus)",
+      "Achilles tendon tears",
+      "ACL and meniscus injuries",
+      "Knee injuries",
+      "Arthroscopy"
+    ]
   },
   "brand": {
     "name": "Dr. Ahmed Samir Bashandy",
@@ -115,11 +147,11 @@
     },
     "services": {
       "eyebrow": "Services",
-      "title": "A complete range of medical services"
+      "title": "Complete orthopedic, foot & ankle care"
     },
     "articles": {
       "eyebrow": "Articles",
-      "title": "Discover the latest medical insights"
+      "title": "Insights on bone, foot & ankle health"
     },
     "contact": {
       "eyebrow": "Contact us",
@@ -129,14 +161,14 @@
   "services": {
     "section": {
       "eyebrow": "Our services",
-      "title": "A complete range of medical services",
+      "title": "Complete orthopedic, foot & ankle care",
       "viewAll": "View more"
     }
   },
   "articles": {
     "section": {
       "eyebrow": "Articles",
-      "title": "Discover the latest medical insights",
+      "title": "Insights on bone, foot & ankle health",
       "viewAll": "View more"
     },
     "empty": "No articles yet.",

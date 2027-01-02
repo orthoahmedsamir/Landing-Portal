@@ -49,16 +49,16 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const tab = tabFrom(query.type) ?? "content";
   const page = pageFrom(query.page) ?? 1;
   const qs = new URLSearchParams(queryFor(tab, page)).toString();
-  const [hero, tabs] = await Promise.all([
-    getTranslations({ locale, namespace: "pageHero.articles" }),
+  const [meta, tabs] = await Promise.all([
+    getTranslations({ locale, namespace: "meta.pages.articles" }),
     getTranslations({ locale, namespace: "articles.tabs" }),
   ]);
-  const name = tab === "video" ? tabs("video") : hero("eyebrow");
+  const name = tab === "video" ? tabs("video") : meta("title");
   return pageMetadata({
     locale,
     path: `/articles${qs ? `?${qs}` : ""}`,
     title: page > 1 ? `${name} – ${page}` : name,
-    description: hero("title"),
+    description: meta("description"),
   });
 }
 

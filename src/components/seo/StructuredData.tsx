@@ -34,6 +34,7 @@ export async function SiteStructuredData({ locale, contactInfo }: { locale: stri
         logo: absoluteUrl("/icons/icon-512.png"),
         telephone: contactInfo.phone.e164,
         medicalSpecialty: ["Musculoskeletal", "Podiatric", "Surgical"],
+        knowsAbout: t.raw("knowsAbout") as string[],
         address: {
           "@type": "PostalAddress",
           addressLocality: locale === "ar" ? "القاهرة" : "Cairo",

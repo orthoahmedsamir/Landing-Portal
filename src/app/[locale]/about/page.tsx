@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: "/about",
-    title: t("pageHero.about.eyebrow"),
-    description: t("about.description"),
+    title: t("meta.pages.about.title"),
+    description: t("meta.pages.about.description"),
     images: [site.images.aboutPagePrimary],
   });
 }

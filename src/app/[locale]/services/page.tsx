@@ -12,8 +12,8 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "pageHero.services" });
-  return pageMetadata({ locale, path: "/services", title: t("eyebrow"), description: t("title") });
+  const t = await getTranslations({ locale, namespace: "meta.pages.services" });
+  return pageMetadata({ locale, path: "/services", title: t("title"), description: t("description") });
 }
 
 export default async function ServicesPage({ params }: Props) {
