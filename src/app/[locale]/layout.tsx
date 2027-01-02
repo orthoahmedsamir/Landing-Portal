@@ -31,9 +31,9 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-/** Browser UI colour on mobile (matches the navy header). Favicons live in src/app (icon.svg, favicon.ico, apple-icon.png). */
+/** Browser UI colour on mobile (matches the white page edge around the light hero). Favicons live in src/app (icon.svg, favicon.ico, apple-icon.png). */
 export const viewport: Viewport = {
-  themeColor: "#1A3342",
+  themeColor: "#ffffff",
 };
 
 /** Pages are static but re-generated at most every 5 minutes, so Firestore contact changes go live. */

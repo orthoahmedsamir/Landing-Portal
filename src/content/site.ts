@@ -30,12 +30,12 @@ export const site = {
   ],
   images: {
     /**
-     * Hero cut-out photo, mirrored per language so the doctor faces the text
-     * (text is on the right in Arabic, on the left in English).
+     * Hero cut-out photo (doctor at an AAOS podium). Kept per language so each can get its own photo,
+     * but both use the same file: mirroring it for English would flip the AAOS lettering.
      */
     heroDoctor: {
-      ar: "/images/hero/doctor-ar.png",
-      en: "/images/hero/doctor-en.png",
+      ar: "/images/hero/doctor.webp",
+      en: "/images/hero/doctor.webp",
     } as Localized<string>,
     aboutHome: "/images/about/about-home.webp" as string | null,
     aboutPagePrimary: "/images/about/about-page-primary.webp" as string | null,
@@ -45,7 +45,7 @@ export const site = {
       ar: "/images/about/contact-banner.webp",
       en: "/images/about/contact-banner-en.webp",
     } as Localized<string>,
-    recoveryDoctor: "/images/recovery/dr-ahmed-scrubs.webp" as string | null,
+    recoveryDoctor: "/images/recovery/dr-ahmed-scrubs-teal.webp" as string | null,
     /** Doctor card on the About page (same banners as the contact page). Also the SEO doctor image. */
     doctorBio: {
       ar: "/images/about/contact-banner.webp",

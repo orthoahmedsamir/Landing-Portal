@@ -58,24 +58,33 @@
   }
 }
 
-/* Rounded dark hero frame (PRD §2.3 #3) */
+/* Rounded light hero frame (PRD §2.3 #3). Lightened from the original navy at the client's request ("option B"). */
 .hero-frame {
   background:
-    radial-gradient(90% 110% at 75% 0%, #2d6e72 0%, transparent 60%),
-    radial-gradient(70% 90% at 10% 100%, #1d5258 0%, transparent 65%),
-    linear-gradient(160deg, #1f4c55 0%, #18343f 55%, #132029 100%);
+    radial-gradient(70% 90% at 15% 0%, #ffffff 0%, transparent 60%),
+    linear-gradient(200deg, #fbfdfd 0%, var(--color-primary-50) 60%, var(--color-mint) 100%);
+}
+[dir="ltr"] .hero-frame {
+  background:
+    radial-gradient(70% 90% at 85% 0%, #ffffff 0%, transparent 60%),
+    linear-gradient(160deg, #fbfdfd 0%, var(--color-primary-50) 60%, var(--color-mint) 100%);
 }
 
-/* Teal "sticker" outline around the transparent hero cut-out photo */
+/* Teal band (conferences, doctor bio): replaces the old navy-800 blocks. */
+.band-teal {
+  background: linear-gradient(160deg, #3a9c9c 0%, #2f8585 50%, var(--color-primary-600) 100%);
+}
+
+/* White "sticker" outline around the transparent hero cut-out photo (it sits on a teal arch) */
 .hero-cutout {
   --o: 2.5px;
-  --c: var(--color-primary-400);
+  --c: #fff;
   filter:
     drop-shadow(var(--o) 0 0 var(--c))
     drop-shadow(calc(-1 * var(--o)) 0 0 var(--c))
     drop-shadow(0 var(--o) 0 var(--c))
     drop-shadow(0 calc(-1 * var(--o)) 0 var(--c))
-    drop-shadow(0 24px 40px rgb(0 0 0 / 0.35));
+    drop-shadow(0 24px 40px rgb(0 0 0 / 0.25));
 }
 
 /* Faded "echo" copy of section titles (PRD §2.3 #1) */

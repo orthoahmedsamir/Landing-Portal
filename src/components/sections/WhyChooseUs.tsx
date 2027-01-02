@@ -63,7 +63,7 @@ export async function WhyChooseUs({ variant = "overlap" }: Props) {
   }
 
   return (
-    <section className="relative z-10 -mt-28 sm:-mt-32 lg:-mt-36" aria-labelledby="why-us-title">
+    <section className="relative z-10 -mt-28 sm:-mt-32 lg:-mt-6" aria-labelledby="why-us-title">
       <Container>
         {/* Figma: pale-mint card on a crumpled-paper texture, overlapping the hero */}
         <div className="relative overflow-hidden rounded-[1.75rem] bg-[#e6f2f0] p-5 shadow-[var(--shadow-soft)] ring-1 ring-white sm:p-8 lg:p-10">

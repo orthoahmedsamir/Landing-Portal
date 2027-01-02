@@ -73,7 +73,7 @@ export function ConferencesTabs({ conferences: initial, labels }: { conferences:
             onClick={() => setViewing(c)}
             aria-label={labels.open.replace("{title}", c.title)}
             aria-haspopup="dialog"
-            className="group flex h-full w-full cursor-pointer flex-col rounded-[1.25rem] bg-white/[0.04] p-2 text-start ring-1 ring-inset ring-white/10 transition duration-300 hover:bg-white/[0.07] hover:ring-primary-400/50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-300"
+            className="group flex h-full w-full cursor-pointer flex-col rounded-[1.25rem] bg-white/10 p-2 text-start ring-1 ring-inset ring-white/20 transition duration-300 hover:bg-white/15 hover:ring-white/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             {/* Photo */}
             <span className="relative block overflow-hidden rounded-xl">
@@ -107,20 +107,20 @@ export function ConferencesTabs({ conferences: initial, labels }: { conferences:
             {/* Title + footer */}
             <span className="flex flex-1 flex-col px-2 pb-2 pt-4">
               <span className="line-clamp-2 min-h-[2lh] text-base font-semibold leading-snug text-white sm:text-lg">{c.title}</span>
-              <span className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
-                <span className="flex items-center gap-1.5 text-sm font-medium text-primary-300 transition-colors group-hover:text-primary-200">
+              <span className="mt-4 flex items-center justify-between gap-3 border-t border-white/20 pt-3">
+                <span className="flex items-center gap-1.5 text-sm font-medium text-primary-50 transition-colors group-hover:text-white">
                   {labels.view}
                   <ChevronIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" />
                 </span>
                 {extra.length > 0 && (
                   <span aria-hidden className="flex -space-x-2 rtl:space-x-reverse">
                     {extra.map((src) => (
-                      <span key={src} className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-navy-800">
+                      <span key={src} className="relative h-8 w-8 overflow-hidden rounded-full ring-2 ring-primary-600">
                         <Image src={src} alt="" fill sizes="32px" className="object-cover" />
                       </span>
                     ))}
                     {more > 0 && (
-                      <span className="relative grid h-8 w-8 place-items-center rounded-full bg-primary-600 text-[0.7rem] font-semibold text-white ring-2 ring-navy-800" dir="ltr">
+                      <span className="relative grid h-8 w-8 place-items-center rounded-full bg-navy-800 text-[0.7rem] font-semibold text-white ring-2 ring-primary-600" dir="ltr">
                         +{more}
                       </span>
                     )}
@@ -174,7 +174,7 @@ export function ConferencesTabs({ conferences: initial, labels }: { conferences:
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
                 "flex min-w-36 flex-col items-center gap-2 rounded-xl px-6 py-4 text-sm font-medium ring-1 ring-inset transition-colors sm:min-w-48",
-                selected ? "bg-primary-500/15 text-primary-300 ring-primary-400" : "bg-white/[0.04] text-white/70 ring-white/10 hover:bg-white/[0.08]",
+                selected ? "bg-white text-primary-700 ring-white" : "bg-white/10 text-white/90 ring-white/25 hover:bg-white/15",
               )}
             >
               <Icon className="h-6 w-6" />

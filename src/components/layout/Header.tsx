@@ -19,7 +19,7 @@ const links = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-/** Transparent header that sits inside the dark hero frame (PRD §3). */
+/** Transparent header that sits inside the light hero frame (PRD §3). */
 export function Header() {
   const t = useTranslations();
   const pathname = usePathname();
@@ -37,12 +37,12 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="relative z-30 text-white">
+    <header className="relative z-30 text-ink">
       <Container className="flex items-center justify-between gap-4 py-4 lg:py-6">
         <Link href="/" aria-label={t("brand.home")} className="flex shrink-0 flex-col items-center">
           {/* Figma logo: mark only on phones, full logo with the name from sm up */}
-          <LogoMark onDark className="h-11 sm:hidden" />
-          <Logo className="hidden h-[4.5rem] sm:block lg:h-20" />
+          <LogoMark className="h-11 sm:hidden" />
+          <Logo onDark={false} className="hidden h-[4.5rem] sm:block lg:h-20" />
         </Link>
 
         <nav aria-label={t("nav.label")} className="hidden lg:block">
@@ -53,8 +53,8 @@ export function Header() {
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
                   className={cn(
-                    "text-[15px] transition-colors hover:text-primary-300",
-                    isActive(l.href) ? "font-semibold text-primary-300" : "text-white/75",
+                    "text-[15px] transition-colors hover:text-primary-600",
+                    isActive(l.href) ? "font-semibold text-primary-600" : "text-navy-700",
                   )}
                 >
                   {t(`nav.${l.key}`)}
@@ -74,15 +74,15 @@ export function Header() {
               <PhoneRingIcon className="h-6 w-6" />
             </span>
             <span className="leading-tight">
-              <span className="block text-xs text-white/80">{t("header.callNow")}</span>
-              <span dir="ltr" className="block text-base font-bold text-primary-300">
+              <span className="block text-xs text-muted">{t("header.callNow")}</span>
+              <span dir="ltr" className="block text-base font-bold text-primary-600">
                 {phone.display}
               </span>
             </span>
           </a>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 ring-1 ring-inset ring-white/20 lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy-800 ring-1 ring-inset ring-navy-800/15 lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t("nav.closeMenu") : t("nav.openMenu")}
@@ -94,7 +94,7 @@ export function Header() {
       </Container>
 
       {open && (
-        <div id="mobile-menu" className="absolute inset-x-3 top-full rounded-3xl bg-navy-900/95 p-4 shadow-2xl ring-1 ring-white/10 backdrop-blur lg:hidden">
+        <div id="mobile-menu" className="absolute inset-x-3 top-full rounded-3xl bg-navy-800/95 p-4 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur lg:hidden">
           <nav aria-label={t("nav.label")}>
             <ul className="flex flex-col">
               {links.map((l) => (

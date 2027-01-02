@@ -18,11 +18,14 @@ export function LogoMark({ className, onDark = false }: { className?: string; on
   );
 }
 
-/** Full logo with the doctor's name (Figma layer "Layer 1", 10-6567). White — for the dark header/footer. */
-export function Logo({ className }: { className?: string }) {
+/**
+ * Full logo with the doctor's name (Figma layer "Layer 1", 10-6567).
+ * `onDark` (default) uses the white version for the footer; pass `onDark={false}` for the light hero header.
+ */
+export function Logo({ className, onDark = true }: { className?: string; onDark?: boolean }) {
   return (
     <img
-      src="/images/logo.svg"
+      src={onDark ? "/images/logo.svg" : "/images/logo-dark.svg"}
       alt=""
       aria-hidden="true"
       width={164}

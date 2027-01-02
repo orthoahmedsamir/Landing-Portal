@@ -42,7 +42,7 @@ export async function Footer() {
   return (
     <footer className="px-2 pb-2 sm:px-4 sm:pb-4">
       <div className="relative">
-        <div className="rounded-[1.75rem] bg-navy-800 text-white sm:rounded-[var(--radius-frame)]">
+        <div className="rounded-[1.75rem] bg-navy-700 text-white sm:rounded-[var(--radius-frame)]">
           <Container className="grid grid-cols-[minmax(0,1fr)] gap-10 pb-10 pt-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1.1fr_1.4fr] lg:gap-12 lg:pt-16">
             {/* Brand */}
             <div>
@@ -55,7 +55,7 @@ export async function Footer() {
 
             {/* Quick links */}
             <nav aria-labelledby="footer-links">
-              <h2 id="footer-links" className="text-base font-bold text-primary-300">
+              <h2 id="footer-links" className="text-base font-bold text-primary-200">
                 {t("footer.links")}
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm">
@@ -71,7 +71,7 @@ export async function Footer() {
 
             {/* Contact info */}
             <div>
-              <h2 className="text-base font-bold text-primary-300">{t("footer.contactInfo")}</h2>
+              <h2 className="text-base font-bold text-primary-200">{t("footer.contactInfo")}</h2>
               <ul className="mt-4 space-y-3 text-sm text-white/80">
                 {[contact.phone].map((p) => (
                   <li key={p.href}>
@@ -110,7 +110,7 @@ export async function Footer() {
 
             {/* Social links */}
             <div>
-              <h2 className="text-base font-bold text-primary-300">{t("footer.followUs")}</h2>
+              <h2 className="text-base font-bold text-primary-200">{t("footer.followUs")}</h2>
               <SocialLinks only={[...footerSocials]} className="mt-4 gap-3" />
             </div>
           </Container>
@@ -122,7 +122,7 @@ export async function Footer() {
                 {backToTop}
                 {contactButton}
               </div>
-              <p className="text-xs text-white/50 sm:text-sm">{t("footer.copyright", { year: String(year) })}</p>
+              <p className="text-xs text-white/65 sm:text-sm">{t("footer.copyright", { year: String(year) })}</p>
             </Container>
           </div>
         </div>

@@ -42,7 +42,7 @@ export function SectionHeading({
     >
       {showMark && <LogoMark onDark={dark} className="mb-1 h-12" />}
       {eyebrow && (
-        <p className={cn("text-base font-semibold sm:text-lg", dark ? "text-primary-300" : "text-primary-500")}>
+        <p className={cn("text-base font-semibold sm:text-lg", dark ? "text-primary-100" : "text-primary-500")}>
           {eyebrow}
         </p>
       )}

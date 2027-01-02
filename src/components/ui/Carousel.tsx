@@ -220,8 +220,11 @@ export function Carousel({
   // Figma: both arrows are solid teal circles; the unavailable direction is dimmed.
   const button = (_active: boolean) =>
     cn(
-      "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-primary-500 text-white shadow-[var(--shadow-button)] transition-colors hover:bg-primary-400 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none",
-      tone === "dark" && "disabled:bg-white/15",
+      "flex h-10 w-10 cursor-pointer items-center justify-center rounded-full shadow-[var(--shadow-button)] transition-colors disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none",
+      // On the teal band the arrows turn white so they don't blend into the background.
+      tone === "dark"
+        ? "bg-white text-primary-600 hover:bg-primary-50 disabled:bg-white/30"
+        : "bg-primary-500 text-white hover:bg-primary-400",
     );
 
   return (

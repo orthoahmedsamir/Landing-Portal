@@ -27,7 +27,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       data-track-label={next}
       onClick={() => startTransition(() => router.replace(pathname, { locale: next }))}
       className={cn(
-        "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-sm font-semibold text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white/20 disabled:opacity-60",
+        "inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 text-sm font-semibold text-navy-800 ring-1 ring-inset ring-navy-800/15 transition-colors hover:bg-primary-50 disabled:opacity-60",
         className,
       )}
     >

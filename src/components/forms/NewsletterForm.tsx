@@ -35,7 +35,7 @@ export function NewsletterForm() {
       </div>
       <div
         className={cn(
-          "flex items-center rounded-full bg-navy-700 p-1 ring-1 ring-inset transition-colors focus-within:ring-primary-400",
+          "flex items-center rounded-full bg-navy-800 p-1 ring-1 ring-inset transition-colors focus-within:ring-primary-400",
           error ? "ring-red-400" : "ring-white/10",
         )}
       >
